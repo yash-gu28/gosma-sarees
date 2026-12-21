@@ -84,7 +84,7 @@ export function HeritageSection() {
             rel="noopener noreferrer"
             className="w-full md:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-lg py-3 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface transition-colors duration-state-change ease-state-change"
           >
-            <WhatsAppIcon className="w-4 h-4 fill-current shrink-0 text-light-primary" />
+            <WhatsAppIcon />
             <span data-design-text-token="label-lg" className="font-label text-label-lg text-light-on-surface">
               Request Bridal &amp; Custom Tailoring
             </span>
