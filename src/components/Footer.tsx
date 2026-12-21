@@ -177,12 +177,12 @@ export function Footer({ onNavigateSection }: FooterProps) {
             <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
               Prefer a private video preview or custom weave inquiry? Message our stylists directly.
             </p>
-            <div className="flex flex-col items-start gap-gutter-sm w-full">
+            <div className="inline-grid grid-cols-1 gap-gutter-sm">
               <a
                 href={footerWhatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-terracotta transition-colors duration-state-change ease-state-change"
+                className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded border border-light-primary bg-light-primary text-light-on-primary hover:bg-terracotta hover:border-terracotta transition-colors duration-state-change ease-state-change"
               >
                 <WhatsAppIcon />
                 <span data-design-text-token="label-lg" className="font-label text-label-lg">
@@ -194,10 +194,10 @@ export function Footer({ onNavigateSection }: FooterProps) {
                 href={STUDIO_INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2 rounded border border-light-primary text-light-primary bg-light-surface hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
+                className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded border border-light-primary text-light-primary bg-light-surface hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
               >
                 <InstagramIcon />
-                <span data-design-text-token="label-md" className="font-label text-label-md">
+                <span data-design-text-token="label-lg" className="font-label text-label-lg">
                   {STUDIO_INSTAGRAM_HANDLE}
                 </span>
               </a>
