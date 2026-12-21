@@ -408,6 +408,12 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "",
     priceNum: 24500,
     swatchHexes: ["#F7F5F0"],
+    image: "/images/collection-1/noor-1.webp",
+    angles: [
+      { label: "Portrait View", src: "/images/collection-1/noor-1.webp" },
+      { label: "Brocade & Detail", src: "/images/collection-1/noor-2.webp" },
+      { label: "Editorial View", src: "/images/collection-1/noor-3.webp" },
+    ],
     displayOrder: 10,
   },
 
