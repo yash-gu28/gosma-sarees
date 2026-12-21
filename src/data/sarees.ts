@@ -307,6 +307,12 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Sequence, Moti",
     priceNum: 18500,
     swatchHexes: ["#B0D0E8"],
+    image: "/images/collection-1/2S0A9483.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/collection-1/2S0A9483.webp" },
+      { label: "Motif Close-up", src: "/images/collection-1/2S0A9474.webp" },
+      { label: "Editorial Trio", src: "/images/collection-1/2S0A9603.webp" },
+    ],
     displayOrder: 5,
   },
   {
@@ -402,12 +408,6 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "",
     priceNum: 24500,
     swatchHexes: ["#F7F5F0"],
-    image: "/images/collection-1/2S0A9483.webp",
-    angles: [
-      { label: "Full Drape", src: "/images/collection-1/2S0A9483.webp" },
-      { label: "Motif Close-up", src: "/images/collection-1/2S0A9474.webp" },
-      { label: "Editorial Trio", src: "/images/collection-1/2S0A9603.webp" },
-    ],
     displayOrder: 10,
   },
 
