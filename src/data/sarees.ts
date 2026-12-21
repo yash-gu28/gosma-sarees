@@ -484,6 +484,8 @@ const RAW_SAREES: RawSareeSeed[] = [
       "Warm coffee hues blending softly into white on fluid Diamond Chiffon, finished with subtle kerdana and moti handwork.",
     priceNum: 15500,
     swatchHexes: ["#6F4E37", "#F6F3EC"],
+    image: "/images/rangreza-party/the-saanjh-1.webp",
+    angles: [{ label: "Flat Lay & Border", src: "/images/rangreza-party/the-saanjh-1.webp" }],
     displayOrder: 12,
   },
   {
