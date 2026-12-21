@@ -518,6 +518,12 @@ const RAW_SAREES: RawSareeSeed[] = [
       "Vibrant turquoise meeting warm orange on Diamond Chiffon, elevated with intricate Calcutta zari work and artisanal heritage.",
     priceNum: 21500,
     swatchHexes: ["#28A9B0", "#E87A24"],
+    image: "/images/rangreza-party/kesariya-noor-1.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/kesariya-noor-1.webp" },
+      { label: "Side Drape", src: "/images/rangreza-party/kesariya-noor-2.webp" },
+      { label: "Zari Detail", src: "/images/rangreza-party/kesariya-noor-3.webp" },
+    ],
     displayOrder: 14,
   },
   {
