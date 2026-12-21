@@ -4,7 +4,7 @@ interface IconProps {
   className?: string;
 }
 
-export function WhatsAppIcon({ className = "w-4 h-4 shrink-0" }: IconProps) {
+export function WhatsAppIcon({ className = "w-5 h-5 shrink-0" }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
       <path
@@ -21,7 +21,7 @@ export function WhatsAppIcon({ className = "w-4 h-4 shrink-0" }: IconProps) {
   );
 }
 
-export function InstagramIcon({ className = "w-4 h-4 shrink-0" }: IconProps) {
+export function InstagramIcon({ className = "w-5 h-5 shrink-0" }: IconProps) {
   const gradientId = useId();
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">

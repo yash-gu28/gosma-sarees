@@ -62,7 +62,7 @@ export function HeroSection() {
               data-component-variant="secondary"
               className="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm px-gutter-sm md:px-gutter-lg py-3 rounded border border-light-primary text-light-primary bg-light-surface-container-low hover:bg-light-primary-container transition-colors duration-state-change ease-state-change text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
-              <WhatsAppIcon />
+              <WhatsAppIcon className="w-6 h-6 shrink-0" />
               <span data-design-text-token="label-md" className="font-label text-label-md md:hidden">
                 WhatsApp
               </span>
