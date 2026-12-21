@@ -5,3 +5,4 @@ dist
 *.local
 /collection-1/
 /*.JPEG
+/Photos/

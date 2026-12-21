@@ -432,6 +432,14 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Kerdana & moti",
     priceNum: 15500,
     swatchHexes: ["#6D1D3A", "#F6F3EC"],
+    image: "/images/rangreza-party/IMG_6835.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_6835.webp" },
+      { label: "Seated Drape", src: "/images/rangreza-party/IMG_6834.webp" },
+      { label: "Editorial View", src: "/images/rangreza-party/IMG_0007.webp" },
+      { label: "Sunny Look", src: "/images/rangreza-party/IMG_6832.webp" },
+      { label: "Border Detail", src: "/images/rangreza-party/IMG_6833.webp" },
+    ],
     displayOrder: 11,
   },
   {
@@ -460,6 +468,8 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Surai, white moti",
     priceNum: 18500,
     swatchHexes: ["#F2C94C", "#F6F3EC"],
+    image: "/images/rangreza-party/IMG_8817.webp",
+    angles: [{ label: "Border & Drape", src: "/images/rangreza-party/IMG_8817.webp" }],
     displayOrder: 13,
   },
   {
@@ -488,6 +498,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "resham & kerdana",
     priceNum: 11500,
     swatchHexes: ["#E57399", "#7C4D9C", "#3E7CB1"],
+    image: "/images/rangreza-party/IMG_8818.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_8818.webp" },
+      { label: "Portrait View", src: "/images/rangreza-party/IMG_8819.webp" },
+    ],
     displayOrder: 15,
   },
   {
@@ -502,6 +517,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "",
     priceNum: 13500,
     swatchHexes: ["#3D8B68", "#2B6CB0"],
+    image: "/images/rangreza-party/IMG_8820.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_8820.webp" },
+      { label: "Seated View", src: "/images/rangreza-party/IMG_8821.webp" },
+    ],
     displayOrder: 16,
   },
   {
@@ -516,6 +536,8 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "butterfly - sequence",
     priceNum: 13500,
     swatchHexes: ["#E8752A", "#C21E56"],
+    image: "/images/rangreza-party/IMG_8822.webp",
+    angles: [{ label: "Full Drape", src: "/images/rangreza-party/IMG_8822.webp" }],
     displayOrder: 17,
   },
   {
@@ -530,6 +552,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "",
     priceNum: 22500,
     swatchHexes: ["#92CBE8", "#F6F3EC"],
+    image: "/images/rangreza-party/IMG_6869.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_6869.webp" },
+      { label: "Border Detail", src: "/images/rangreza-party/IMG_6868.webp" },
+    ],
     displayOrder: 18,
   },
   {
@@ -544,6 +571,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "mirror work & resham",
     priceNum: 17500,
     swatchHexes: ["#4E936C", "#E4829C"],
+    image: "/images/rangreza-party/IMG_6849.webp",
+    angles: [
+      { label: "Duo Standing", src: "/images/rangreza-party/IMG_6849.webp" },
+      { label: "Duo Seated", src: "/images/rangreza-party/IMG_6847.webp" },
+    ],
     displayOrder: 19,
   },
   {
@@ -558,6 +590,13 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "mirror work & resham",
     priceNum: 17500,
     swatchHexes: ["#4E936C", "#3A78B5"],
+    image: "/images/rangreza-party/IMG_6846.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_6846.webp" },
+      { label: "Side Drape", src: "/images/rangreza-party/IMG_6848.webp" },
+      { label: "Duo Standing", src: "/images/rangreza-party/IMG_6849.webp" },
+      { label: "Duo Seated", src: "/images/rangreza-party/IMG_6847.webp" },
+    ],
     displayOrder: 20,
   },
 
@@ -576,6 +615,12 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Kerdana & Sequence",
     priceNum: 18500,
     swatchHexes: ["#6B3FA0"],
+    image: "/images/rangreza-party/IMG_8794.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_8794.webp" },
+      { label: "Back Drape", src: "/images/rangreza-party/IMG_8792.webp" },
+      { label: "Embroidery Detail", src: "/images/rangreza-party/IMG_8793.webp" },
+    ],
     displayOrder: 21,
   },
   {
@@ -590,6 +635,12 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Black beads - TUBELIGHT moti kerdana sequence",
     priceNum: 15500,
     swatchHexes: ["#691C32"],
+    image: "/images/rangreza-party/IMG_8801.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_8801.webp" },
+      { label: "Beadwork Detail", src: "/images/rangreza-party/IMG_8800.webp" },
+      { label: "Editorial View", src: "/images/rangreza-party/IMG_8802.webp" },
+    ],
     displayOrder: 22,
   },
   {
@@ -604,6 +655,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Fish - sequence, dabka, zari & kerdana",
     priceNum: 13500,
     swatchHexes: ["#B72424"],
+    image: "/images/rangreza-party/IMG_8810.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_8810.webp" },
+      { label: "Fish Motif Detail", src: "/images/rangreza-party/IMG_8809.webp" },
+    ],
     displayOrder: 23,
   },
   {
@@ -618,6 +674,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Dragonfly - kerdana salma and zari work",
     priceNum: 16500,
     swatchHexes: ["#F7F5F0"],
+    image: "/images/rangreza-party/IMG_8813.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_8813.webp" },
+      { label: "Duo View", src: "/images/rangreza-party/IMG_8814.webp" },
+    ],
     displayOrder: 24,
   },
   {
@@ -632,6 +693,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Snake - moti & kerdana",
     priceNum: 16500,
     swatchHexes: ["#85888D"],
+    image: "/images/rangreza-party/IMG_8812.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_8812.webp" },
+      { label: "Back Drape", src: "/images/rangreza-party/IMG_8811.webp" },
+    ],
     displayOrder: 25,
   },
   {
@@ -646,6 +712,12 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "moon - moti & kerdana",
     priceNum: 15500,
     swatchHexes: ["#C55E34"],
+    image: "/images/rangreza-party/IMG_8803.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_8803.webp" },
+      { label: "Back Drape", src: "/images/rangreza-party/IMG_8804.webp" },
+      { label: "Duo Seated", src: "/images/rangreza-party/IMG_8806.webp" },
+    ],
     displayOrder: 26,
   },
   {
@@ -660,6 +732,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Black beads - TUBELIGHT moti kerdana sequence",
     priceNum: 14500,
     swatchHexes: ["#5E6B38"],
+    image: "/images/rangreza-party/IMG_8807.webp",
+    angles: [
+      { label: "Border & Blouse", src: "/images/rangreza-party/IMG_8807.webp" },
+      { label: "Pleats & Border", src: "/images/rangreza-party/IMG_8808.webp" },
+    ],
     displayOrder: 27,
   },
   {
@@ -674,6 +751,12 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "white moti & floral",
     priceNum: 16500,
     swatchHexes: ["#DFD1B8"],
+    image: "/images/rangreza-party/IMG_8799.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_8799.webp" },
+      { label: "Side Drape", src: "/images/rangreza-party/IMG_8797.webp" },
+      { label: "Back Drape", src: "/images/rangreza-party/IMG_8798.webp" },
+    ],
     displayOrder: 28,
   },
   {
@@ -688,6 +771,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "tornado - kerdana & sequence",
     priceNum: 19500,
     swatchHexes: ["#1E1C1A"],
+    image: "/images/rangreza-party/IMG_8795.webp",
+    angles: [
+      { label: "Motif & Drape", src: "/images/rangreza-party/IMG_8795.webp" },
+      { label: "Back Drape", src: "/images/rangreza-party/IMG_8796.webp" },
+    ],
     displayOrder: 29,
   },
   {
@@ -702,6 +790,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "moon",
     priceNum: 15500,
     swatchHexes: ["#1C4E3A"],
+    image: "/images/rangreza-party/IMG_8805.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_8805.webp" },
+      { label: "Duo Seated", src: "/images/rangreza-party/IMG_8806.webp" },
+    ],
     displayOrder: 30,
   },
   {
@@ -716,6 +809,12 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "deer - Kerdana Work",
     priceNum: 16500,
     swatchHexes: ["#1C2E4A"],
+    image: "/images/rangreza-party/IMG_8816.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/rangreza-party/IMG_8816.webp" },
+      { label: "Deer Motif Detail", src: "/images/rangreza-party/IMG_8815.webp" },
+      { label: "Duo View", src: "/images/rangreza-party/IMG_8814.webp" },
+    ],
     displayOrder: 31,
   },
 
