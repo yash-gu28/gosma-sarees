@@ -24,6 +24,7 @@ export function MobileDrawer({
 
   const sectionLinks = [
     { id: "collections", label: "Curated Collections" },
+    { id: "our-story", label: "Nana's Story" },
     { id: "heritage", label: "Craft & Tailoring" },
     { id: "concierge", label: "WhatsApp Concierge" },
   ];

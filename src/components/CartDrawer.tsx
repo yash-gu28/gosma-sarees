@@ -60,7 +60,7 @@ export function CartDrawer({
     const lines = ["Hello Gomsa Sarees, I'd like to order:"];
     lineItems.forEach(({ item, saree, lineTotal }, position) => {
       const tailoringLabel = item.tailoring
-        ? " [With stitching / fall-pico inquiry — additional charges]"
+        ? " [With Blouse Stitching** — additional charges]"
         : " [Saree & blouse material only]";
       lines.push(
         `${position + 1}. ${saree.name} (${saree.code} · ${saree.sareeColor}, Blouse: ${saree.blouseMaterial}, x${item.qty}) - ${formatINR(lineTotal)}${tailoringLabel}`
@@ -165,7 +165,7 @@ export function CartDrawer({
                       </h3>
                       <p className="font-body text-body-sm text-light-on-surface-variant">
                         {item.tailoring
-                          ? "Stitching / Fall-Pico inquiry (additional charges)"
+                          ? "With Blouse Stitching** (additional charges)"
                           : `${saree.sareeMaterial} · ${saree.blouseMaterial} blouse`}
                       </p>
                     </div>

@@ -147,16 +147,16 @@ export function SareeQuickViewModal({
               >
                 {saree.price}
               </p>
-              <p className="font-body text-body-sm text-light-on-surface-variant">
-                Saree &amp; blouse material price · Shipping included Pan India (no stitching or fall-pico included).
-              </p>
-
               <p
                 id="modal-saree-desc"
                 data-design-text-token="body-md"
-                className="font-body text-body-sm md:text-body-md text-light-on-surface-variant text-pretty"
+                className="font-body text-body-sm md:text-body-md text-light-on-surface text-pretty"
               >
                 {saree.description}
+              </p>
+
+              <p className="font-body text-body-sm text-light-on-surface-variant">
+                Saree &amp; blouse material price · Shipping included Pan India (no stitching or fall-pico included).
               </p>
 
               <dl className="grid grid-cols-1 gap-gutter-xs md:gap-gutter-sm py-gutter-sm md:py-gutter-md border-y border-light-outline-variant">
@@ -196,20 +196,25 @@ export function SareeQuickViewModal({
                 )}
               </dl>
 
-              <div className="flex items-start gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant bg-light-surface">
-                <input
-                  id="modal-tailoring-toggle"
-                  type="checkbox"
-                  checked={tailoring}
-                  onChange={(e) => setTailoring(e.target.checked)}
-                  className="mt-0.5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
-                />
-                <label
-                  htmlFor="modal-tailoring-toggle"
-                  className="font-body text-body-sm text-light-on-surface cursor-pointer select-none"
-                >
-                  With stitching / fall-pico — get in touch (additional charges apply)
-                </label>
+              <div className="flex flex-col gap-1 p-gutter-sm rounded border border-light-outline-variant bg-light-surface">
+                <div className="flex items-start gap-gutter-sm">
+                  <input
+                    id="modal-tailoring-toggle"
+                    type="checkbox"
+                    checked={tailoring}
+                    onChange={(e) => setTailoring(e.target.checked)}
+                    className="mt-0.5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
+                  />
+                  <label
+                    htmlFor="modal-tailoring-toggle"
+                    className="font-body text-body-sm font-medium text-light-on-surface cursor-pointer select-none"
+                  >
+                    With Blouse Stitching**
+                  </label>
+                </div>
+                <p className="font-body text-label-sm text-light-on-surface-variant pl-6">
+                  **Blouse stitching &amp; fall-pico available on request — get in touch (additional charges apply).
+                </p>
               </div>
             </div>
 

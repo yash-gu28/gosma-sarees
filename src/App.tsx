@@ -14,6 +14,7 @@ import { Header } from "./components/Header";
 import { HeroSection } from "./components/HeroSection";
 import { CollectionsSection } from "./components/CollectionsSection";
 import { HeritageSection } from "./components/HeritageSection";
+import { NanaStorySection } from "./components/NanaStorySection";
 import { ConciergeSection } from "./components/ConciergeSection";
 import { Footer } from "./components/Footer";
 import { CategoryListingPage } from "./components/CategoryListingPage";
@@ -336,6 +337,7 @@ export function App() {
                 onSelectSaree={openSareeDetail}
                 onAddToCart={handleCardAddToCart}
               />
+              <NanaStorySection />
               <HeritageSection />
               <ConciergeSection />
             </>

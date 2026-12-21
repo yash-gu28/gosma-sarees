@@ -51,6 +51,13 @@ export function Footer({ onNavigateSection }: FooterProps) {
               Collections
             </a>
             <a
+              href="#our-story"
+              onClick={(e) => handleSectionClick(e, "our-story")}
+              className="font-body text-body-sm text-light-on-surface-variant"
+            >
+              Nana&apos;s Story
+            </a>
+            <a
               href="#heritage"
               onClick={(e) => handleSectionClick(e, "heritage")}
               className="font-body text-body-sm text-light-on-surface-variant"
@@ -132,6 +139,13 @@ export function Footer({ onNavigateSection }: FooterProps) {
               className="font-body text-body-md text-light-on-surface-variant hover:text-light-primary"
             >
               Collections
+            </a>
+            <a
+              href="#our-story"
+              onClick={(e) => handleSectionClick(e, "our-story")}
+              className="font-body text-body-md text-light-on-surface-variant hover:text-light-primary"
+            >
+              Nana&apos;s Story
             </a>
             <a
               href="#heritage"

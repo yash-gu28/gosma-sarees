@@ -259,10 +259,16 @@ export function SareeDetailPage({
                 </span>
               </div>
               <p
+                data-design-text-token="body-md"
+                className="font-body text-body-md text-light-on-surface mt-gutter-sm text-pretty"
+              >
+                {saree.description}
+              </p>
+              <p
                 data-design-text-token="body-sm"
                 className="font-body text-body-sm text-light-on-surface-variant mt-1"
               >
-                Saree &amp; unstitched blouse material price with shipping included Pan India — no stitching or fall-pico included. With stitching, get in touch for additional charges.
+                Saree &amp; unstitched blouse material price · Shipping included Pan India (no stitching or fall-pico included).
               </p>
             </div>
 
@@ -313,20 +319,25 @@ export function SareeDetailPage({
             </dl>
 
             {/* Tailoring Option */}
-            <div className="flex items-start gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low">
-              <input
-                id="pdp-tailoring-toggle"
-                type="checkbox"
-                checked={tailoring}
-                onChange={(e) => setTailoring(e.target.checked)}
-                className="mt-0.5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
-              />
-              <label
-                htmlFor="pdp-tailoring-toggle"
-                className="font-body text-body-sm text-light-on-surface cursor-pointer select-none"
-              >
-                With stitching / fall-pico — get in touch on WhatsApp (additional charges apply)
-              </label>
+            <div className="flex flex-col gap-1 p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low">
+              <div className="flex items-start gap-gutter-sm">
+                <input
+                  id="pdp-tailoring-toggle"
+                  type="checkbox"
+                  checked={tailoring}
+                  onChange={(e) => setTailoring(e.target.checked)}
+                  className="mt-0.5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
+                />
+                <label
+                  htmlFor="pdp-tailoring-toggle"
+                  className="font-body text-body-sm font-medium text-light-on-surface cursor-pointer select-none"
+                >
+                  With Blouse Stitching**
+                </label>
+              </div>
+              <p className="font-body text-label-sm text-light-on-surface-variant pl-6">
+                **Blouse stitching &amp; fall-pico available on request — get in touch on WhatsApp (additional charges apply).
+              </p>
             </div>
 
             {/* Qty + Add to Cart + Order on WhatsApp + Wishlist */}
