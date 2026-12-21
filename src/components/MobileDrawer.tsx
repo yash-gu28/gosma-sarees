@@ -1,5 +1,11 @@
-import { NAV_CATEGORIES, type NavCategorySlug } from "../data/sarees";
+import {
+  NAV_CATEGORIES,
+  STUDIO_INSTAGRAM_HANDLE,
+  STUDIO_INSTAGRAM_URL,
+  type NavCategorySlug,
+} from "../data/sarees";
 import { useDialogModal } from "../hooks/useDialogModal";
+import { InstagramIcon } from "./Icons";
 
 interface MobileDrawerProps {
   isOpen: boolean;
@@ -81,6 +87,16 @@ export function MobileDrawer({
               {link.label}
             </a>
           ))}
+
+          <a
+            href={STUDIO_INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-primary hover:text-terracotta pt-gutter-xs"
+          >
+            <InstagramIcon />
+            <span>Instagram {STUDIO_INSTAGRAM_HANDLE}</span>
+          </a>
         </div>
       </nav>
     </dialog>

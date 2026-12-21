@@ -1,6 +1,12 @@
 import type { MouseEvent } from "react";
-import { BRAND_IMAGES, STUDIO_WHATSAPP_PHONE, buildWhatsAppUrl } from "../data/sarees";
-import { WhatsAppIcon } from "./Icons";
+import {
+  BRAND_IMAGES,
+  STUDIO_INSTAGRAM_HANDLE,
+  STUDIO_INSTAGRAM_URL,
+  STUDIO_WHATSAPP_PHONE,
+  buildWhatsAppUrl,
+} from "../data/sarees";
+import { InstagramIcon, WhatsAppIcon } from "./Icons";
 
 interface FooterProps {
   onNavigateSection?: (sectionId?: string) => void;
@@ -68,18 +74,33 @@ export function Footer({ onNavigateSection }: FooterProps) {
           </div>
         </div>
 
-        <a
-          id="footer-whatsapp-cta"
-          href={footerWhatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary"
-        >
-          <WhatsAppIcon />
-          <span data-design-text-token="label-lg" className="font-label text-label-lg">
-            Message Studio on WhatsApp
-          </span>
-        </a>
+        <div className="flex flex-col gap-gutter-sm">
+          <a
+            id="footer-whatsapp-cta"
+            href={footerWhatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary"
+          >
+            <WhatsAppIcon />
+            <span data-design-text-token="label-lg" className="font-label text-label-lg">
+              Message Studio on WhatsApp
+            </span>
+          </a>
+
+          <a
+            id="footer-instagram-cta"
+            href={STUDIO_INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-primary text-light-primary bg-light-surface hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
+          >
+            <InstagramIcon />
+            <span data-design-text-token="label-lg" className="font-label text-label-lg">
+              Follow {STUDIO_INSTAGRAM_HANDLE}
+            </span>
+          </a>
+        </div>
 
         <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant pt-gutter-sm border-t border-light-outline-variant">
           © 2026 Gomsa Sarees (गोमसा) | Delivered by{" "}
@@ -156,17 +177,31 @@ export function Footer({ onNavigateSection }: FooterProps) {
             <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
               Prefer a private video preview or custom weave inquiry? Message our stylists directly.
             </p>
-            <a
-              href={footerWhatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-terracotta transition-colors duration-state-change ease-state-change"
-            >
-              <WhatsAppIcon />
-              <span data-design-text-token="label-lg" className="font-label text-label-lg">
-                Message Studio
-              </span>
-            </a>
+            <div className="flex flex-col items-start gap-gutter-sm w-full">
+              <a
+                href={footerWhatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-terracotta transition-colors duration-state-change ease-state-change"
+              >
+                <WhatsAppIcon />
+                <span data-design-text-token="label-lg" className="font-label text-label-lg">
+                  Message Studio
+                </span>
+              </a>
+
+              <a
+                href={STUDIO_INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2 rounded border border-light-primary text-light-primary bg-light-surface hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
+              >
+                <InstagramIcon />
+                <span data-design-text-token="label-md" className="font-label text-label-md">
+                  {STUDIO_INSTAGRAM_HANDLE}
+                </span>
+              </a>
+            </div>
           </div>
         </div>
 

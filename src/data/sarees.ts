@@ -1,4 +1,7 @@
 export const STUDIO_WHATSAPP_PHONE = "919928142660";
+export const STUDIO_INSTAGRAM_URL =
+  "https://www.instagram.com/gomsa.sarees?bqrl=aXJwNXcxemJldG40&utm_source=qr";
+export const STUDIO_INSTAGRAM_HANDLE = "@gomsa.sarees";
 
 export const BRAND_IMAGES = {
   wordmark: "/gomsa-wordmark.png",
