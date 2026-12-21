@@ -28,7 +28,10 @@ export function CartDrawer({
   onRemoveItem,
 }: CartDrawerProps) {
   const [customerName, setCustomerName] = useState("");
+  const [customerAddress, setCustomerAddress] = useState("");
   const [customerCity, setCustomerCity] = useState("");
+  const [customerState, setCustomerState] = useState("");
+  const [customerPincode, setCustomerPincode] = useState("");
   const [tailoringNotes, setTailoringNotes] = useState("");
 
   const dialogRef = useDialogModal(isOpen, onClose);
@@ -66,9 +69,12 @@ export function CartDrawer({
 
     lines.push(`\nEstimated Subtotal: ${formatINR(subtotal)}`);
 
-    if (customerName.trim()) lines.push(`Name: ${customerName.trim()}`);
-    if (customerCity.trim()) lines.push(`Delivery City / Pincode: ${customerCity.trim()}`);
-    if (tailoringNotes.trim()) lines.push(`Tailoring Notes: ${tailoringNotes.trim()}`);
+    if (customerName.trim()) lines.push(`Customer Name: ${customerName.trim()}`);
+    if (customerAddress.trim()) lines.push(`Address: ${customerAddress.trim()}`);
+    if (customerCity.trim()) lines.push(`City: ${customerCity.trim()}`);
+    if (customerState.trim()) lines.push(`State: ${customerState.trim()}`);
+    if (customerPincode.trim()) lines.push(`Pincode: ${customerPincode.trim()}`);
+    if (tailoringNotes.trim()) lines.push(`Stitching / Fall-Pico Notes: ${tailoringNotes.trim()}`);
 
     return buildWhatsAppUrl(STUDIO_WHATSAPP_PHONE, lines.join("\n"));
   };
@@ -212,32 +218,91 @@ export function CartDrawer({
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="cart-customer-name"
-                className="sr-only md:not-sr-only font-label text-label-sm text-light-on-surface-variant"
+                className="font-label text-label-sm text-light-on-surface-variant"
               >
-                Customer Name (Optional)
+                Customer Name
               </label>
               <input
                 id="cart-customer-name"
                 type="text"
+                autoComplete="name"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
-                placeholder="Customer Name (Optional)"
+                placeholder="Full Name"
                 className="w-full rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-gutter-sm py-2 focus:border-light-primary focus:ring-light-primary"
               />
             </div>
             <div className="flex flex-col gap-1">
               <label
-                htmlFor="cart-customer-city"
-                className="sr-only md:not-sr-only font-label text-label-sm text-light-on-surface-variant"
+                htmlFor="cart-customer-pincode"
+                className="font-label text-label-sm text-light-on-surface-variant"
               >
-                Delivery City / Pincode
+                Pincode
+              </label>
+              <input
+                id="cart-customer-pincode"
+                type="text"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                maxLength={6}
+                value={customerPincode}
+                onChange={(e) => setCustomerPincode(e.target.value.replace(/[^0-9]/g, ""))}
+                placeholder="6-digit Pincode"
+                className="w-full rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-gutter-sm py-2 focus:border-light-primary focus:ring-light-primary"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label
+              htmlFor="cart-customer-address"
+              className="font-label text-label-sm text-light-on-surface-variant"
+            >
+              Address
+            </label>
+            <textarea
+              id="cart-customer-address"
+              rows={2}
+              autoComplete="street-address"
+              value={customerAddress}
+              onChange={(e) => setCustomerAddress(e.target.value)}
+              placeholder="House / Flat No., Building, Street, Area, Landmark"
+              className="w-full rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm p-gutter-sm focus:border-light-primary focus:ring-light-primary"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-gutter-sm">
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="cart-customer-city"
+                className="font-label text-label-sm text-light-on-surface-variant"
+              >
+                City
               </label>
               <input
                 id="cart-customer-city"
                 type="text"
+                autoComplete="address-level2"
                 value={customerCity}
                 onChange={(e) => setCustomerCity(e.target.value)}
-                placeholder="Delivery City / Pincode"
+                placeholder="City"
+                className="w-full rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-gutter-sm py-2 focus:border-light-primary focus:ring-light-primary"
+              />
+            </div>
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="cart-customer-state"
+                className="font-label text-label-sm text-light-on-surface-variant"
+              >
+                State
+              </label>
+              <input
+                id="cart-customer-state"
+                type="text"
+                autoComplete="address-level1"
+                value={customerState}
+                onChange={(e) => setCustomerState(e.target.value)}
+                placeholder="State"
                 className="w-full rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-gutter-sm py-2 focus:border-light-primary focus:ring-light-primary"
               />
             </div>
@@ -246,7 +311,7 @@ export function CartDrawer({
           <div className="flex flex-col gap-1">
               <label
                 htmlFor="cart-tailoring-notes"
-                className="sr-only md:not-sr-only font-label text-label-sm text-light-on-surface-variant"
+                className="font-label text-label-sm text-light-on-surface-variant"
               >
                 Stitching / Fall-Pico Notes (Additional Charges)
               </label>
