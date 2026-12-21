@@ -77,8 +77,8 @@ export function HeroSection() {
           <div className="aspect-[4/3] w-full overflow-hidden rounded-none shadow-md">
             <img
               src={BRAND_IMAGES.heroEditorial}
-              alt="Featured Gomsa Sarees editorial drape beside a sunlit heritage arch"
-              className="w-full h-full object-cover"
+              alt="Three women draped in Gomsa Diamond Chiffon sarees in ivory white, royal blue, and shaded peacock blue inside a sunlit heritage arch"
+              className="w-full h-full object-cover object-top"
             />
           </div>
         </div>
