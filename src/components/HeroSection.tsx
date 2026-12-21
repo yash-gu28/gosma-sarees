@@ -39,13 +39,13 @@ export function HeroSection() {
             <span className="hidden md:inline">, live drape videos,</span> and confirmation.
           </p>
 
-          <div className="grid grid-cols-2 gap-gutter-sm w-full md:w-auto md:flex md:flex-wrap md:items-center md:gap-gutter-md md:pt-gutter-xs">
+          <div className="grid grid-cols-2 gap-gutter-sm w-full md:inline-grid md:grid-cols-2 md:w-auto md:gap-gutter-md md:pt-gutter-xs items-stretch">
             <a
               href="#collections"
               data-component-id="button-primary"
               data-component-type="button"
               data-component-variant="primary"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary hover:bg-terracotta transition-colors duration-state-change ease-state-change text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              className="h-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-lg py-3 rounded border border-light-primary bg-light-primary text-light-on-primary hover:bg-terracotta hover:border-terracotta transition-colors duration-state-change ease-state-change text-center whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
               <span data-design-text-token="label-lg" className="font-label text-label-lg">
                 Explore Sarees
@@ -60,7 +60,7 @@ export function HeroSection() {
               data-component-id="button-secondary"
               data-component-type="button"
               data-component-variant="secondary"
-              className="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm px-gutter-sm md:px-gutter-lg py-3 rounded border border-light-primary text-light-primary bg-light-surface-container-low hover:bg-light-primary-container transition-colors duration-state-change ease-state-change text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              className="h-full inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm px-gutter-sm md:px-gutter-lg py-3 rounded border border-light-primary text-light-primary bg-light-surface-container-low hover:bg-light-primary-container transition-colors duration-state-change ease-state-change text-center whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
               <WhatsAppIcon className="w-6 h-6 shrink-0" />
               <span data-design-text-token="label-md" className="font-label text-label-md md:hidden">
