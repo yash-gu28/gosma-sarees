@@ -42,7 +42,7 @@ export function Header({
       {/* Top Announcement Strip */}
       <div className="bg-terracotta-deep text-light-on-primary py-1.5 px-gutter-md text-center">
         <p data-design-text-token="body-sm" className="font-body text-body-sm">
-          Diamond Chiffon Sarees · Personal WhatsApp Studio Concierge
+          Shipping Included Pan India · Diamond Chiffon Sarees · Personal WhatsApp Concierge
         </p>
       </div>
 

@@ -195,7 +195,8 @@ function createSaree(seed: RawSareeSeed): Saree {
       "Dry clean only; avoid ironing directly over handwork, beads, or sequence",
     ],
     shippingDetails: [
-      "Listed price covers saree & unstitched blouse material only (no stitching or fall-pico included)",
+      "Shipping included Pan India — no extra delivery charges",
+      "Listed price covers saree & unstitched blouse material + Pan-India shipping (no stitching or fall-pico included)",
       "With stitching or fall-pico finishing: get in touch on WhatsApp — additional charges apply",
       "Made and finished to order; dispatch timeline, Cash on Delivery & UPI confirmed via WhatsApp Concierge",
     ],

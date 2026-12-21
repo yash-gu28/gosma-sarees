@@ -280,7 +280,7 @@ export function CartDrawer({
             data-design-text-token="body-sm"
             className="font-body text-body-sm text-light-on-surface-variant"
           >
-            Prices are for saree &amp; unstitched blouse material only (no stitching or fall-pico included). For stitching, get in touch on WhatsApp — additional charges apply.
+            Prices cover saree &amp; unstitched blouse material with shipping included Pan India (no stitching or fall-pico included; for stitching, get in touch on WhatsApp — additional charges apply).
           </p>
 
           <a

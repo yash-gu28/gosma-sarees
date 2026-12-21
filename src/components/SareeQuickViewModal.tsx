@@ -148,7 +148,7 @@ export function SareeQuickViewModal({
                 {saree.price}
               </p>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                Saree &amp; blouse material price (no stitching or fall-pico included).
+                Saree &amp; blouse material price · Shipping included Pan India (no stitching or fall-pico included).
               </p>
 
               <p

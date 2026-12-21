@@ -39,7 +39,7 @@ export function SareeDetailPage({
   }>({
     valid: true,
     message:
-      "Estimated delivery in 3–5 business days. Cash on Delivery & insured shipping available.",
+      "Shipping included Pan India · Estimated delivery in 3–5 business days. Cash on Delivery available.",
   });
   const [activeTab, setActiveTab] = useState<DetailTabId>("description");
   const [isZoomOpen, setIsZoomOpen] = useState(false);
@@ -91,8 +91,8 @@ export function SareeDetailPage({
     setDeliveryStatus({
       valid: true,
       message: metro
-        ? `Estimated delivery to ${clean} in 2–4 business days. Complimentary insured shipping & COD available.`
-        : `Estimated delivery to ${clean} in 4–6 business days. Complimentary insured shipping & COD available.`,
+        ? `Shipping included Pan India — estimated delivery to ${clean} in 2–4 business days. COD available.`
+        : `Shipping included Pan India — estimated delivery to ${clean} in 4–6 business days. COD available.`,
     });
   };
 
@@ -262,7 +262,7 @@ export function SareeDetailPage({
                 data-design-text-token="body-sm"
                 className="font-body text-body-sm text-light-on-surface-variant mt-1"
               >
-                Saree &amp; unstitched blouse material price only — no stitching or fall-pico included. With stitching, get in touch for additional charges.
+                Saree &amp; unstitched blouse material price with shipping included Pan India — no stitching or fall-pico included. With stitching, get in touch for additional charges.
               </p>
             </div>
 

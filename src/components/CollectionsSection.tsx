@@ -81,7 +81,7 @@ export function CollectionsSection({
               data-design-text-token="body-sm"
               className="font-body text-body-sm text-light-on-surface-variant"
             >
-              All sarees in {SAREE_MATERIAL} with distinct blouse materials. Prices cover saree &amp; blouse material only (no stitching or fall-pico included; with stitching, get in touch for additional charges).
+              All sarees in {SAREE_MATERIAL} with distinct blouse materials. Shipping included Pan India (no stitching or fall-pico included; with stitching, get in touch for additional charges).
             </p>
           </div>
 
