@@ -45,6 +45,8 @@ export function SareeVisual({
       <img
         src={imageSrc}
         alt={alt ?? `${saree.name} — ${saree.sareeColor}`}
+        loading="lazy"
+        decoding="async"
         className={className}
       />
     );

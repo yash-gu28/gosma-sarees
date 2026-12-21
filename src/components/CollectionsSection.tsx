@@ -232,7 +232,7 @@ export function CollectionsSection({
                       >
                         <SareeVisual
                           saree={saree}
-                          className="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
+                          className="w-full h-full object-cover object-top transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
                         />
                       </button>
 

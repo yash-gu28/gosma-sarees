@@ -187,7 +187,7 @@ export function SareeDetailPage({
                 saree={saree}
                 src={currentAngle?.src}
                 alt={`${saree.name} — ${saree.sareeColor}`}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
               {saree.image && (
                 <button
@@ -557,7 +557,7 @@ export function SareeDetailPage({
               <div className="aspect-[3/4] w-full overflow-hidden rounded-sm bg-light-surface-container mb-gutter-sm">
                 <SareeVisual
                   saree={item}
-                  className="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
+                  className="w-full h-full object-cover object-top transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
                 />
               </div>
               <span className="font-mono text-mono-sm text-light-primary">

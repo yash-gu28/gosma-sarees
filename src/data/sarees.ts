@@ -161,6 +161,8 @@ interface RawSareeSeed {
   priceNum: number;
   swatchHexes: string[];
   displayOrder: number;
+  image?: string;
+  angles?: SareeAngle[];
 }
 
 function createSaree(seed: RawSareeSeed): Saree {
@@ -202,8 +204,11 @@ function createSaree(seed: RawSareeSeed): Saree {
     ],
     swatchHexes: seed.swatchHexes,
     colorOptions: [{ name: seed.sareeColor, hex: seed.swatchHexes[0] }],
-    image: "",
-    angles: [{ label: "Studio Preview", src: "" }],
+    image: seed.image ?? "",
+    angles:
+      seed.angles && seed.angles.length > 0
+        ? seed.angles
+        : [{ label: "Studio Preview", src: seed.image ?? "" }],
     displayOrder: seed.displayOrder,
   };
 }
@@ -224,6 +229,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "sequence, kerdana, threads jaal",
     priceNum: 21500,
     swatchHexes: ["#F2C6CE"],
+    image: "/images/collection-1/2S0A9528.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/collection-1/2S0A9528.webp" },
+      { label: "Embroidery Detail", src: "/images/collection-1/2S0A9551.webp" },
+    ],
     displayOrder: 1,
   },
   {
@@ -238,6 +248,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Zardozi, sequence, zari jaali",
     priceNum: 23500,
     swatchHexes: ["#C21E56"],
+    image: "/images/collection-1/2S0A9423.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/collection-1/2S0A9423.webp" },
+      { label: "Zari Jaali Detail", src: "/images/collection-1/2S0A9433.webp" },
+    ],
     displayOrder: 2,
   },
   {
@@ -252,6 +267,11 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Sequence",
     priceNum: 19500,
     swatchHexes: ["#E47B9A", "#F4BAC9"],
+    image: "/images/collection-1/2S0A9412.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/collection-1/2S0A9412.webp" },
+      { label: "Portrait View", src: "/images/collection-1/2S0A9403.webp" },
+    ],
     displayOrder: 3,
   },
   {
@@ -266,6 +286,13 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Jari, Sequence, kerdana",
     priceNum: 24500,
     swatchHexes: ["#1E5AF0"],
+    image: "/images/collection-1/2S0A9572.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/collection-1/2S0A9572.webp" },
+      { label: "Portrait View", src: "/images/collection-1/2S0A9565.webp" },
+      { label: "Border & Motifs", src: "/images/collection-1/2S0A9570.webp" },
+      { label: "Editorial Trio", src: "/images/collection-1/2S0A9595.webp" },
+    ],
     displayOrder: 4,
   },
   {
@@ -294,6 +321,12 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "Sequence",
     priceNum: 19500,
     swatchHexes: ["#146B78", "#1E4B8A"],
+    image: "/images/collection-1/2S0A9594.webp",
+    angles: [
+      { label: "Portrait View", src: "/images/collection-1/2S0A9594.webp" },
+      { label: "Sequence Detail", src: "/images/collection-1/2S0A9587.webp" },
+      { label: "Full Drape Look", src: "/images/collection-1/2S0A9595.webp" },
+    ],
     displayOrder: 6,
   },
   {
@@ -308,6 +341,13 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "moti work & sequence",
     priceNum: 16500,
     swatchHexes: ["#F4DC82"],
+    image: "/images/collection-1/2S0A8885.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/collection-1/2S0A8885.webp" },
+      { label: "Portrait View", src: "/images/collection-1/2S0A8889.webp" },
+      { label: "Duo Lookbook", src: "/images/collection-1/2S0A8919.webp" },
+      { label: "Close-up Duo", src: "/images/collection-1/2S0A8930.webp" },
+    ],
     displayOrder: 7,
   },
   {
@@ -322,6 +362,12 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "moti work & sequence",
     priceNum: 16500,
     swatchHexes: ["#6BB7A0"],
+    image: "/images/collection-1/2S0A9004.webp",
+    angles: [
+      { label: "Portrait View", src: "/images/collection-1/2S0A9004.webp" },
+      { label: "Duo Lookbook", src: "/images/collection-1/2S0A8919.webp" },
+      { label: "Close-up Duo", src: "/images/collection-1/2S0A8930.webp" },
+    ],
     displayOrder: 8,
   },
   {
@@ -336,6 +382,12 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "sequence & kerdana threads",
     priceNum: 18000,
     swatchHexes: ["#B22222"],
+    image: "/images/collection-1/2S0A9622.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/collection-1/2S0A9622.webp" },
+      { label: "Evening Look", src: "/images/collection-1/2S0A9659.webp" },
+      { label: "Border Detail", src: "/images/collection-1/2S0A9670.webp" },
+    ],
     displayOrder: 9,
   },
   {
@@ -350,6 +402,12 @@ const RAW_SAREES: RawSareeSeed[] = [
     workDescription: "",
     priceNum: 24500,
     swatchHexes: ["#F7F5F0"],
+    image: "/images/collection-1/2S0A9483.webp",
+    angles: [
+      { label: "Full Drape", src: "/images/collection-1/2S0A9483.webp" },
+      { label: "Motif Close-up", src: "/images/collection-1/2S0A9474.webp" },
+      { label: "Editorial Trio", src: "/images/collection-1/2S0A9603.webp" },
+    ],
     displayOrder: 10,
   },
 
