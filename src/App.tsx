@@ -78,6 +78,11 @@ function getCategoryFromUrl(): NavCategorySlug | null {
     : null;
 }
 
+function getSearchFromUrl(): string {
+  if (typeof window === "undefined") return "";
+  return new URLSearchParams(window.location.search).get("q") ?? "";
+}
+
 export function App() {
   const [activeSareeId, setActiveSareeId] = useState<string | null>(() => getSareeIdFromUrl());
   const [activeCategory, setActiveCategory] = useState<NavCategorySlug | null>(() =>
@@ -85,7 +90,7 @@ export function App() {
   );
   const [selectedCollection, setSelectedCollection] = useState<NavCategorySlug>("all");
   const [selectedBlouse, setSelectedBlouse] = useState<BlouseMaterial | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(() => getSearchFromUrl());
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => loadInitialWishlist());
   const [quickViewSaree, setQuickViewSaree] = useState<Saree | null>(null);
   const [cart, setCart] = useState<CartItem[]>(() => loadInitialCart());
@@ -120,22 +125,48 @@ export function App() {
 
   useEffect(() => {
     const metaDesc = document.querySelector('meta[name="description"]');
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    const ogImage = document.querySelector('meta[property="og:image"]');
+
     if (activeSaree) {
-      document.title = `${activeSaree.name} (${activeSaree.code}) — Gomsa Sarees (गोमसा)`;
-      metaDesc?.setAttribute(
-        "content",
-        `${activeSaree.name} — ${activeSaree.sareeMaterial} in ${activeSaree.sareeColor} (${activeSaree.price}). ${activeSaree.description}`
-      );
+      const title = `${activeSaree.name} (${activeSaree.code}) — ${activeSaree.sareeColor} ${activeSaree.sareeMaterial} Saree | Gomsa Sarees`;
+      const desc = `${activeSaree.name} (${activeSaree.price}) — ${activeSaree.description} Blouse material: ${activeSaree.blouseMaterial}. Shipping included Pan India.`;
+      const pageUrl = `https://gomsasarees.com/?saree=${activeSaree.id}`;
+      const imageUrl = activeSaree.image
+        ? `https://gomsasarees.com${activeSaree.image}`
+        : "https://gomsasarees.com/hero-saree-editorial.jpg";
+      document.title = title;
+      metaDesc?.setAttribute("content", desc);
+      canonical?.setAttribute("href", pageUrl);
+      ogTitle?.setAttribute("content", title);
+      ogDesc?.setAttribute("content", desc);
+      ogUrl?.setAttribute("content", pageUrl);
+      ogImage?.setAttribute("content", imageUrl);
     } else if (activeCategoryMeta) {
-      document.title = `${activeCategoryMeta.title} — Gomsa Sarees (गोमसा)`;
+      const title = `${activeCategoryMeta.title} — Gomsa Sarees (गोमसा)`;
+      const pageUrl = `https://gomsasarees.com/?category=${activeCategoryMeta.slug}`;
+      document.title = title;
       metaDesc?.setAttribute("content", activeCategoryMeta.subtitle);
+      canonical?.setAttribute("href", pageUrl);
+      ogTitle?.setAttribute("content", title);
+      ogDesc?.setAttribute("content", activeCategoryMeta.subtitle);
+      ogUrl?.setAttribute("content", pageUrl);
+      ogImage?.setAttribute("content", "https://gomsasarees.com/hero-saree-editorial.jpg");
     } else {
-      document.title =
-        "Gomsa Sarees (गोमसा) — Diamond Chiffon Sarees | OG Collection, Rangreza, Party Edit & Lehariya";
-      metaDesc?.setAttribute(
-        "content",
-        "Explore Gomsa Sarees (गोमसा) — Diamond Chiffon sarees across The OG Collection, Rangreza, Party Edit, and Lehariya Season with custom blouse tailoring and personal WhatsApp concierge."
-      );
+      const title =
+        "Gomsa Sarees (गोमसा) — Handcrafted Diamond Chiffon, Lehariya & Party Wear Sarees | Jaipur & Jodhpur";
+      const desc =
+        "Shop handcrafted Diamond Chiffon sarees by Gomsa Sarees (गोमसा) — Jaipur & Jodhpur. Explore The OG Collection, Rangreza, Party Edit & Lehariya Season with Zardozi, Kerdana, Moti, Sequin & Mirror Work, Shipping Included Pan India.";
+      document.title = title;
+      metaDesc?.setAttribute("content", desc);
+      canonical?.setAttribute("href", "https://gomsasarees.com/");
+      ogTitle?.setAttribute("content", title);
+      ogDesc?.setAttribute("content", desc);
+      ogUrl?.setAttribute("content", "https://gomsasarees.com/");
+      ogImage?.setAttribute("content", "https://gomsasarees.com/hero-saree-editorial.jpg");
     }
   }, [activeSaree, activeCategoryMeta]);
 
@@ -193,10 +224,12 @@ export function App() {
   }, []);
 
   const handleSearchSubmit = useCallback(() => {
-    if (!activeCategory) {
+    if (activeSaree) {
+      navigateHomeSection("collections");
+    } else if (!activeCategory) {
       navigateHomeSection("collections");
     }
-  }, [activeCategory, navigateHomeSection]);
+  }, [activeSaree, activeCategory, navigateHomeSection]);
 
   const handleClearExtraFilters = useCallback(() => {
     setSelectedCollection("all");
@@ -292,6 +325,7 @@ export function App() {
           onSearchChange={handleSearchChange}
           onSearchSubmit={handleSearchSubmit}
           onSelectCategory={openCategoryPage}
+          onSelectSaree={openSareeDetail}
           onNavigateSection={navigateHomeSection}
           onOpenWishlist={() => setIsWishlistOpen(true)}
           onOpenCart={() => setIsCartOpen(true)}

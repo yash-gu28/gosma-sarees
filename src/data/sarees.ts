@@ -149,6 +149,115 @@ export function buildWhatsAppUrl(phone: string, message: string): string {
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 }
 
+const SEARCH_SYNONYMS: Record<string, string[]> = {
+  sequin: ["sequence"],
+  sequins: ["sequence"],
+  sitara: ["sequence"],
+  sequence: ["sequin", "sequins"],
+  kardana: ["kerdana"],
+  katdana: ["kerdana"],
+  cutdana: ["kerdana"],
+  kerdana: ["kardana", "katdana", "cutdana"],
+  pearl: ["moti"],
+  pearls: ["moti"],
+  moti: ["pearl", "pearls"],
+  modal: ["modale"],
+  modale: ["modal"],
+  leheria: ["lehariya"],
+  lahariya: ["lehariya"],
+  lehariya: ["leheria", "lahariya"],
+  zari: ["jari"],
+  jari: ["zari"],
+  chiffon: ["diamond chiffon"],
+  georgette: ["georgette 40gsm"],
+  crepe: ["pure crepe"],
+  brocade: ["brocade"],
+  cotton: ["swiss cotton", "cotton"],
+  silk: ["pure silk", "modale silk"],
+  chaandni: ["chandni"],
+  chandni: ["chaandni"],
+  raatrani: ["ratrani", "raat rani"],
+  gulmohar: ["gul mohar"],
+  titli: ["titliii"],
+  titliii: ["titli"],
+  crimson: ["red"],
+  maroon: ["wine"],
+  burgundy: ["wine"],
+  teal: ["peacock", "sea green"],
+  cyan: ["turquoise"],
+  aqua: ["turquoise", "firoza"],
+  beige: ["cream", "ivory"],
+  ivory: ["white", "beige"],
+};
+
+function expandTokenVariants(token: string): string[] {
+  const variants = new Set<string>([token]);
+  const mapped = SEARCH_SYNONYMS[token];
+  if (mapped) {
+    mapped.forEach((v) => variants.add(v));
+  }
+  return Array.from(variants);
+}
+
+export function searchSarees(sarees: Saree[], rawQuery: string): Saree[] {
+  const normalized = rawQuery.trim().toLowerCase().replace(/[,₹]/g, "");
+  if (!normalized) return sarees;
+
+  const tokens = normalized.split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return sarees;
+
+  const scored: { saree: Saree; score: number }[] = [];
+
+  for (const saree of sarees) {
+    const nameLower = saree.name.toLowerCase();
+    const codeLower = saree.code.toLowerCase();
+    const colorLower = saree.sareeColor.toLowerCase();
+    const blouseLower = saree.blouseMaterial.toLowerCase();
+    const workLower = saree.workDescription.toLowerCase();
+    const collectionLower = saree.collectionLabel.toLowerCase();
+    const descLower = saree.description.toLowerCase();
+    const priceDigits = String(saree.priceNum);
+
+    const fullHaystack = `${nameLower} ${codeLower} ${collectionLower} ${colorLower} ${blouseLower} ${workLower} ${saree.sareeMaterial.toLowerCase()} ${descLower} ${priceDigits}`;
+
+    let allTokensMatch = true;
+    let score = 0;
+
+    for (const token of tokens) {
+      const variants = expandTokenVariants(token);
+      let tokenMatched = false;
+
+      for (const variant of variants) {
+        if (fullHaystack.includes(variant)) {
+          tokenMatched = true;
+          if (nameLower === variant || codeLower === variant) score += 100;
+          else if (nameLower.startsWith(variant) || codeLower.startsWith(variant)) score += 60;
+          else if (nameLower.includes(variant)) score += 45;
+          else if (colorLower.includes(variant)) score += 30;
+          else if (workLower.includes(variant)) score += 25;
+          else if (blouseLower.includes(variant)) score += 20;
+          else if (collectionLower.includes(variant)) score += 15;
+          else if (priceDigits.includes(variant)) score += 15;
+          else score += 5;
+        }
+      }
+
+      if (!tokenMatched) {
+        allTokensMatch = false;
+        break;
+      }
+    }
+
+    if (allTokensMatch) {
+      if (nameLower.includes(normalized)) score += 50;
+      scored.push({ saree, score });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score || a.saree.displayOrder - b.saree.displayOrder);
+  return scored.map((entry) => entry.saree);
+}
+
 interface RawSareeSeed {
   id: string;
   code: string;

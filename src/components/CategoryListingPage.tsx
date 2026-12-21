@@ -4,6 +4,7 @@ import {
   NAV_CATEGORIES,
   SAREE_MATERIAL,
   formatINR,
+  searchSarees,
   type BlouseMaterial,
   type CategoryPageMeta,
   type CollectionSlug,
@@ -60,7 +61,7 @@ export function CategoryListingPage({
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
   const filteredAndSortedSarees = useMemo(() => {
-    const filtered = baseCategorySarees.filter((saree) => {
+    const preFiltered = baseCategorySarees.filter((saree) => {
       if (
         selectedCollections.length > 0 &&
         !selectedCollections.includes(saree.collectionSlug)
@@ -74,14 +75,16 @@ export function CategoryListingPage({
         return false;
       }
       if (saree.priceNum > maxPrice) return false;
-      if (trimmedQuery) {
-        const searchable = `${saree.name} ${saree.code} ${saree.collectionLabel} ${saree.sareeColor} ${saree.blouseMaterial} ${saree.workDescription} ${saree.sareeMaterial}`.toLowerCase();
-        if (!searchable.includes(trimmedQuery)) return false;
-      }
       return true;
     });
 
-    const sorted = [...filtered];
+    const searched = trimmedQuery ? searchSarees(preFiltered, searchQuery) : preFiltered;
+
+    if (trimmedQuery && sortBy === "order") {
+      return searched;
+    }
+
+    const sorted = [...searched];
     if (sortBy === "price-asc") {
       sorted.sort((a, b) => a.priceNum - b.priceNum);
     } else if (sortBy === "price-desc") {
@@ -97,6 +100,7 @@ export function CategoryListingPage({
     selectedBlouses,
     maxPrice,
     trimmedQuery,
+    searchQuery,
     sortBy,
   ]);
 

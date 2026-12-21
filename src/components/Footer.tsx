@@ -76,8 +76,8 @@ export function Footer({ onNavigateSection }: FooterProps) {
             <h3 data-design-text-token="label-md" className="font-label text-label-md text-light-on-surface uppercase tracking-wider">
               Atelier
             </h3>
-            <p className="font-body text-body-sm text-light-on-surface-variant">Kala Ghoda, Mumbai</p>
-            <p className="font-body text-body-sm text-light-on-surface-variant">Tue–Sun · 11am–7pm</p>
+            <p className="font-body text-body-sm text-light-on-surface-variant">Jaipur &amp; Jodhpur, Rajasthan</p>
+            <p className="font-body text-body-sm text-light-on-surface-variant">Mon–Sun · 11am–7pm</p>
           </div>
         </div>
 
@@ -175,12 +175,12 @@ export function Footer({ onNavigateSection }: FooterProps) {
               Atelier &amp; Hours
             </h3>
             <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant">
-              14 Rope Walk Lane, Kala Ghoda
+              Handcrafted in Jodhpur &amp; Jaipur
               <br />
-              Mumbai 400001, India
+              Rajasthan, India
             </p>
             <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
-              Tue – Sun · 11:00 AM – 7:00 PM IST
+              Pan-India Shipping Included · WhatsApp Studio Concierge
             </p>
           </div>
 

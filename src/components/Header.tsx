@@ -1,9 +1,13 @@
-import type { FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   BRAND_IMAGES,
   NAV_CATEGORIES,
+  SAREES,
+  searchSarees,
   type NavCategorySlug,
+  type Saree,
 } from "../data/sarees";
+import { SareeVisual } from "./SareeVisual";
 
 interface HeaderProps {
   totalItems: number;
@@ -13,6 +17,7 @@ interface HeaderProps {
   onSearchChange: (query: string) => void;
   onSearchSubmit: () => void;
   onSelectCategory: (slug: NavCategorySlug) => void;
+  onSelectSaree: (saree: Saree) => void;
   onNavigateSection: (sectionId?: string) => void;
   onOpenWishlist: () => void;
   onOpenCart: () => void;
@@ -27,14 +32,112 @@ export function Header({
   onSearchChange,
   onSearchSubmit,
   onSelectCategory,
+  onSelectSaree,
   onNavigateSection,
   onOpenWishlist,
   onOpenCart,
   onOpenMobileMenu,
 }: HeaderProps) {
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const desktopSearchRef = useRef<HTMLDivElement>(null);
+  const mobileSearchRef = useRef<HTMLDivElement>(null);
+
+  const trimmed = searchQuery.trim();
+  const quickMatches = useMemo(
+    () => (trimmed ? searchSarees(SAREES, trimmed) : []),
+    [trimmed]
+  );
+
+  const showDropdown = isSearchFocused && trimmed.length > 0;
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (
+        desktopSearchRef.current?.contains(target) ||
+        mobileSearchRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setIsSearchFocused(false);
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsSearchFocused(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    setIsSearchFocused(false);
     onSearchSubmit();
+  };
+
+  const renderSearchResults = () => {
+    if (!showDropdown) return null;
+    const topResults = quickMatches.slice(0, 6);
+    return (
+      <div
+        role="listbox"
+        aria-label="Search suggestions"
+        className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-md border border-light-outline-variant bg-light-surface-container-low shadow-lg overflow-hidden"
+      >
+        {topResults.length === 0 ? (
+          <div className="p-gutter-md text-center font-body text-body-sm text-light-on-surface-variant">
+            No sarees found for &ldquo;{trimmed}&rdquo;. Try searching a color, name, work (zardozi, moti, sequin), or blouse fabric.
+          </div>
+        ) : (
+          <>
+            <ul className="divide-y divide-light-outline-variant max-h-80 overflow-y-auto">
+              {topResults.map((saree) => (
+                <li key={saree.id}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsSearchFocused(false);
+                      onSelectSaree(saree);
+                    }}
+                    className="w-full flex items-center gap-gutter-sm p-2.5 text-left hover:bg-light-surface-container transition-colors duration-state-change"
+                  >
+                    <div className="w-10 h-12 rounded-sm overflow-hidden shrink-0">
+                      <SareeVisual saree={saree} compact className="w-full h-full object-cover" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-headline text-body-md font-medium text-light-on-surface truncate">
+                          {saree.name}
+                        </span>
+                        <span className="font-body text-body-sm font-medium text-light-primary tabular-nums shrink-0">
+                          {saree.price}
+                        </span>
+                      </div>
+                      <p className="font-body text-label-sm text-light-on-surface-variant truncate">
+                        {saree.collectionLabel} · {saree.sareeColor} · {saree.blouseMaterial}
+                      </p>
+                    </div>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              onClick={() => {
+                setIsSearchFocused(false);
+                onSearchSubmit();
+              }}
+              className="w-full px-3 py-2 bg-light-surface border-t border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-surface-container text-center"
+            >
+              View all {quickMatches.length} matching {quickMatches.length === 1 ? "saree" : "sarees"}
+            </button>
+          </>
+        )}
+      </div>
+    );
   };
 
   return (
@@ -89,34 +192,41 @@ export function Header({
 
         <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm md:gap-gutter-md">
           {/* Desktop Search Input */}
-          <form onSubmit={handleSubmit} className="hidden lg:flex items-center relative w-56 xl:w-64">
-            <span
-              className="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none"
-              aria-hidden="true"
-            >
-              search
-            </span>
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search saree, color, blouse..."
-              aria-label="Search sarees by name, color, blouse material, or code"
-              className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant/75 font-body text-body-sm pl-9 pr-8 py-1.5 focus:border-light-primary focus:ring-light-primary"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => onSearchChange("")}
-                aria-label="Clear search"
-                className="absolute right-2.5 text-light-on-surface-variant hover:text-light-on-surface"
+          <div ref={desktopSearchRef} className="hidden lg:block relative w-60 xl:w-72">
+            <form onSubmit={handleSubmit} className="flex items-center relative">
+              <span
+                className="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none"
+                aria-hidden="true"
               >
-                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                  close
-                </span>
-              </button>
-            )}
-          </form>
+                search
+              </span>
+              <input
+                type="search"
+                value={searchQuery}
+                onFocus={() => setIsSearchFocused(true)}
+                onChange={(e) => {
+                  onSearchChange(e.target.value);
+                  setIsSearchFocused(true);
+                }}
+                placeholder="Search name, color, work, blouse..."
+                aria-label="Search sarees by name, color, work, blouse material, or price"
+                className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant/75 font-body text-body-sm pl-9 pr-8 py-1.5 focus:border-light-primary focus:ring-light-primary"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 text-light-on-surface-variant hover:text-light-on-surface"
+                >
+                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                    close
+                  </span>
+                </button>
+              )}
+            </form>
+            {renderSearchResults()}
+          </div>
 
           {/* Circular Wishlist Button */}
           <button
@@ -173,7 +283,7 @@ export function Header({
       </div>
 
       {/* Mobile & Tablet Search Bar */}
-      <div className="lg:hidden max-w-7xl mx-auto px-gutter-md md:px-gutter-lg pb-2.5">
+      <div ref={mobileSearchRef} className="lg:hidden max-w-7xl mx-auto px-gutter-md md:px-gutter-lg pb-2.5 relative">
         <form onSubmit={handleSubmit} className="relative flex items-center">
           <span
             className="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none"
@@ -184,9 +294,13 @@ export function Header({
           <input
             type="search"
             value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search saree, color, blouse..."
-            aria-label="Search sarees by name, color, blouse material, or code"
+            onFocus={() => setIsSearchFocused(true)}
+            onChange={(e) => {
+              onSearchChange(e.target.value);
+              setIsSearchFocused(true);
+            }}
+            placeholder="Search name, color, work, blouse..."
+            aria-label="Search sarees by name, color, work, blouse material, or price"
             className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant/75 font-body text-body-sm pl-9 pr-9 py-1.5 focus:border-light-primary focus:ring-light-primary"
           />
           {searchQuery && (
@@ -202,6 +316,7 @@ export function Header({
             </button>
           )}
         </form>
+        {renderSearchResults()}
       </div>
     </header>
   );

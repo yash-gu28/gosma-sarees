@@ -2,6 +2,7 @@ import {
   BLOUSE_MATERIALS,
   NAV_CATEGORIES,
   SAREE_MATERIAL,
+  searchSarees,
   type BlouseMaterial,
   type NavCategorySlug,
   type Saree,
@@ -39,19 +40,17 @@ export function CollectionsSection({
 }: CollectionsSectionProps) {
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
-  const filteredSarees = sarees.filter((saree) => {
+  const preFiltered = sarees.filter((saree) => {
     if (selectedCollection !== "all" && saree.collectionSlug !== selectedCollection) {
       return false;
     }
     if (selectedBlouse && saree.blouseMaterial !== selectedBlouse) {
       return false;
     }
-    if (trimmedQuery) {
-      const searchable = `${saree.name} ${saree.code} ${saree.collectionLabel} ${saree.sareeColor} ${saree.blouseMaterial} ${saree.workDescription} ${saree.sareeMaterial}`.toLowerCase();
-      if (!searchable.includes(trimmedQuery)) return false;
-    }
     return true;
   });
+
+  const filteredSarees = trimmedQuery ? searchSarees(preFiltered, searchQuery) : preFiltered;
 
   const hasExtraFilters = Boolean(
     selectedCollection !== "all" || selectedBlouse || trimmedQuery
