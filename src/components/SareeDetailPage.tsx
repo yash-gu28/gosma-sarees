@@ -39,7 +39,7 @@ export function SareeDetailPage({
   }>({
     valid: true,
     message:
-      "Shipping included Pan India · Estimated delivery in 3–5 business days. Cash on Delivery available.",
+      "Shipping included Pan India · Estimated delivery in 3–5 business days.",
   });
   const [activeTab, setActiveTab] = useState<DetailTabId>("description");
   const [isZoomOpen, setIsZoomOpen] = useState(false);
@@ -91,8 +91,8 @@ export function SareeDetailPage({
     setDeliveryStatus({
       valid: true,
       message: metro
-        ? `Shipping included Pan India — estimated delivery to ${clean} in 2–4 business days. COD available.`
-        : `Shipping included Pan India — estimated delivery to ${clean} in 4–6 business days. COD available.`,
+        ? `Shipping included Pan India — estimated delivery to ${clean} in 2–4 business days.`
+        : `Shipping included Pan India — estimated delivery to ${clean} in 4–6 business days.`,
     });
   };
 
@@ -402,10 +402,10 @@ export function SareeDetailPage({
             </div>
 
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              No online payment gateway required — confirm availability, blouse stitching, and UPI or COD directly on WhatsApp.
+              Confirm availability, blouse stitching, and payment directly with our studio on WhatsApp.
             </p>
 
-            {/* Delivery & COD Availability Check */}
+            {/* Delivery Availability Check */}
             <form
               onSubmit={handleCheckPincode}
               className="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm"
@@ -417,7 +417,7 @@ export function SareeDetailPage({
                 >
                   local_shipping
                 </span>
-                <span>Check Delivery &amp; COD Availability</span>
+                <span>Check Delivery Availability</span>
               </div>
               <div className="flex gap-gutter-sm">
                 <input

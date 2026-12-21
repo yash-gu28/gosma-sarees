@@ -200,7 +200,7 @@ function createSaree(seed: RawSareeSeed): Saree {
       "Shipping included Pan India — no extra delivery charges",
       "Listed price covers saree & unstitched blouse material + Pan-India shipping (no stitching or fall-pico included)",
       "With stitching or fall-pico finishing: get in touch on WhatsApp — additional charges apply",
-      "Made and finished to order; dispatch timeline, Cash on Delivery & UPI confirmed via WhatsApp Concierge",
+      "Made and finished to order; dispatch timeline & prepaid payment confirmed via WhatsApp Concierge",
     ],
     swatchHexes: seed.swatchHexes,
     colorOptions: [{ name: seed.sareeColor, hex: seed.swatchHexes[0] }],

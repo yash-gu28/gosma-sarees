@@ -348,6 +348,13 @@ export function CartDrawer({
             Prices cover saree &amp; unstitched blouse material with shipping included Pan India (no stitching or fall-pico included; for stitching, get in touch on WhatsApp — additional charges apply).
           </p>
 
+          <p
+            data-design-text-token="body-sm"
+            className="font-body text-body-sm font-medium text-light-on-surface"
+          >
+            No Cash on Delivery — prepaid orders are confirmed directly on WhatsApp.
+          </p>
+
           <a
             id="cart-whatsapp-checkout"
             href={buildCheckoutUrl()}
