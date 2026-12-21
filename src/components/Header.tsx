@@ -42,7 +42,7 @@ export function Header({
       {/* Top Announcement Strip */}
       <div className="bg-terracotta-deep text-light-on-primary py-1.5 px-gutter-md text-center">
         <p data-design-text-token="body-sm" className="font-body text-body-sm">
-          Free shipping above ₹1999 | COD available
+          Diamond Chiffon Sarees · Personal WhatsApp Studio Concierge
         </p>
       </div>
 
@@ -66,7 +66,6 @@ export function Header({
         <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-gutter-md lg:gap-gutter-xl">
           {NAV_CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.slug;
-            const isSale = cat.slug === "sale";
             return (
               <a
                 key={cat.slug}
@@ -79,8 +78,6 @@ export function Header({
                 className={`font-body text-body-md transition-colors duration-state-change ease-state-change whitespace-nowrap ${
                   isActive
                     ? "text-light-primary underline underline-offset-4"
-                    : isSale
-                    ? "text-light-primary hover:text-terracotta"
                     : "text-light-on-surface hover:text-light-primary"
                 }`}
               >
@@ -103,8 +100,8 @@ export function Header({
               type="search"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search Banarasi, Kanjeevaram..."
-              aria-label="Search sarees by weave, name, or code"
+              placeholder="Search saree, color, blouse..."
+              aria-label="Search sarees by name, color, blouse material, or code"
               className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant/75 font-body text-body-sm pl-9 pr-8 py-1.5 focus:border-light-primary focus:ring-light-primary"
             />
             {searchQuery && (
@@ -188,8 +185,8 @@ export function Header({
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search Banarasi, Kanjeevaram, Cotton..."
-            aria-label="Search sarees by weave, name, or code"
+            placeholder="Search saree, color, blouse..."
+            aria-label="Search sarees by name, color, blouse material, or code"
             className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant/75 font-body text-body-sm pl-9 pr-9 py-1.5 focus:border-light-primary focus:ring-light-primary"
           />
           {searchQuery && (

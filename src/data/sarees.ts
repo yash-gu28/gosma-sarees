@@ -7,13 +7,19 @@ export const BRAND_IMAGES = {
   heroEditorial: "/hero-saree-editorial.jpg",
 } as const;
 
-export type SareeCategory = "handloom" | "festive" | "heirloom";
-export type CollectionFilter = "all" | SareeCategory;
-export type FabricId = "banarasi" | "kanjeevaram" | "chanderi" | "tussar" | "organza" | "paithani" | "cotton";
-export type OccasionId = "wedding" | "festive" | "daywear" | "evening";
-export type NavCategorySlug = "all" | "new-arrivals" | "silk" | "cotton" | "bridal" | "festive" | "sale";
-export type ColorFamily = "terracotta" | "espresso" | "ivory" | "ochre" | "crimson";
-export type WeaveType = "Kadhua Zari Brocade" | "Korvai Temple Border" | "Handspun Selvedge" | "Tapestry Paithani" | "Dhakai & Handloom";
+export const SAREE_MATERIAL = "Diamond Chiffon";
+
+export type CollectionSlug = "og-collection" | "rangreza" | "party-edit" | "lehariya-season";
+export type NavCategorySlug = "all" | CollectionSlug;
+
+export type BlouseMaterial =
+  | "Brocade"
+  | "Pure Crepe"
+  | "Swiss Cotton"
+  | "Pure Silk"
+  | "Modale Silk"
+  | "Georgette 40gsm"
+  | "Cotton";
 
 export interface SareeAngle {
   label: string;
@@ -28,71 +34,33 @@ export interface SareeColorOption {
 export interface Saree {
   id: string;
   code: string;
+  serialNo: number;
   name: string;
-  category: SareeCategory[];
-  navCollections: NavCategorySlug[];
-  fabricId: FabricId;
-  occasions: OccasionId[];
-  colorFamily: ColorFamily;
-  weaveType: WeaveType;
-  popularityRank: number;
-  isNewArrival?: boolean;
-  discountPercent?: number;
-  originalPriceNum?: number;
-  originalPrice?: string;
-  tag: string;
-  certification: string;
-  rating: number;
-  reviewCount: number;
-  fabric: string;
+  collectionSlug: CollectionSlug;
+  collectionLabel: string;
+  sareeColor: string;
+  sareeMaterial: string;
+  blouseMaterial: BlouseMaterial;
+  workDescription: string;
   length: string;
   priceNum: number;
   price: string;
   blouse: string;
   care: string;
   description: string;
-  storyDetails: string;
   fabricCareDetails: string[];
   shippingDetails: string[];
+  swatchHexes: string[];
   colorOptions: SareeColorOption[];
   image: string;
   angles: SareeAngle[];
+  displayOrder: number;
 }
 
 export interface CartItem {
   id: string;
   qty: number;
   tailoring: boolean;
-}
-
-export interface FabricOption {
-  id: FabricId;
-  name: string;
-  subtitle: string;
-  image: string;
-}
-
-export interface OccasionOption {
-  id: OccasionId;
-  name: string;
-  subtitle: string;
-  image: string;
-}
-
-export interface PatronReview {
-  id: string;
-  rating: number;
-  quote: string;
-  patronName: string;
-  city: string;
-  sareeName: string;
-}
-
-export interface CommunityPhoto {
-  id: string;
-  image: string;
-  alt: string;
-  caption: string;
 }
 
 export interface CategoryPageMeta {
@@ -107,637 +75,725 @@ export const ALL_SAREES_META: CategoryPageMeta = {
   slug: "all",
   navLabel: "All Sarees",
   breadcrumb: "All Sarees",
-  title: "All Handloom Sarees",
-  subtitle: "Explore every handwoven silk, cotton, bridal, and festive drape in the Gomsa studio.",
+  title: "All Diamond Chiffon Sarees",
+  subtitle:
+    "Explore all 41 Diamond Chiffon sarees across The OG Collection, Rangreza, Party Edit, and Lehariya Season.",
 };
 
 export const NAV_CATEGORIES: CategoryPageMeta[] = [
   {
-    slug: "new-arrivals",
-    navLabel: "New Arrivals",
-    breadcrumb: "New Arrivals",
-    title: "New Arrivals",
-    subtitle: "Fresh off our partner pit looms — small-batch weaves added this season.",
+    slug: "all",
+    navLabel: "All Sarees",
+    breadcrumb: "All Sarees",
+    title: "All Diamond Chiffon Sarees",
+    subtitle:
+      "Explore every Diamond Chiffon drape across The OG Collection, Rangreza, Party Edit, and Lehariya Season.",
   },
   {
-    slug: "silk",
-    navLabel: "Silk",
-    breadcrumb: "Handloom & Silk Sarees",
-    title: "Handloom & Silk Sarees",
-    subtitle: "Pure Katan Banarasi, Kanjeevaram mulberry, raw Tussar, and Yeola Paithani silks.",
+    slug: "og-collection",
+    navLabel: "The OG Collection",
+    breadcrumb: "The OG Collection",
+    title: "The OG Collection — 1st",
+    subtitle:
+      "Signature Diamond Chiffon sarees paired with Brocade and Pure Crepe blouses, finished with zardozi, sequence, kerdana, and moti work.",
   },
   {
-    slug: "cotton",
-    navLabel: "Cotton",
-    breadcrumb: "Handspun Cotton Sarees",
-    title: "Handloom Cotton Sarees",
-    subtitle: "Breathable Jamdani, Mangalgiri, and Chanderi silk-cotton weaves for everyday poise.",
+    slug: "rangreza",
+    navLabel: "Rangreza",
+    breadcrumb: "Rangreza",
+    title: "2nd Collection — Rangreza",
+    subtitle:
+      "Expressive dual and multi-tone Diamond Chiffon drapes with Swiss Cotton, Pure Silk, and Modale Silk blouses.",
   },
   {
-    slug: "bridal",
-    navLabel: "Bridal",
-    breadcrumb: "Bridal & Heirloom Trousseau",
-    title: "Bridal & Heirloom Sarees",
-    subtitle: "Ceremonial weaves crafted with tested zari for weddings and sacred rituals.",
+    slug: "party-edit",
+    navLabel: "Party Edit",
+    breadcrumb: "Party Edit",
+    title: "3rd Collection — Party Edit",
+    subtitle:
+      "Statement Diamond Chiffon sarees with 40gsm Georgette blouses and hand-crafted motif embroidery.",
   },
   {
-    slug: "festive",
-    navLabel: "Festive",
-    breadcrumb: "Festive & Puja Sarees",
-    title: "Festive & Puja Drapes",
-    subtitle: "Luminous organzas, zari-edged silks, and hand-painted drapes for celebrations.",
-  },
-  {
-    slug: "sale",
-    navLabel: "Sale",
-    breadcrumb: "Atelier Archive & Sale",
-    title: "Atelier Archive & Festive Sale",
-    subtitle: "Limited-piece studio editions and archival weaves at special patron pricing.",
+    slug: "lehariya-season",
+    navLabel: "Lehariya Season",
+    breadcrumb: "Lehariya Season",
+    title: "Lehariya Season",
+    subtitle:
+      "Breezy Diamond Chiffon Lehariya drapes paired with Modale Silk, Cotton, Swiss Cotton, and Pure Crepe blouses.",
   },
 ];
 
-export const COLLECTION_TABS: { id: CollectionFilter; label: string }[] = [
-  { id: "all", label: "All Sarees" },
-  { id: "handloom", label: "Handloom & Silk" },
-  { id: "festive", label: "Festive Drapes" },
-  { id: "heirloom", label: "Heirloom Edit" },
+export const BLOUSE_MATERIALS: BlouseMaterial[] = [
+  "Brocade",
+  "Pure Crepe",
+  "Swiss Cotton",
+  "Pure Silk",
+  "Modale Silk",
+  "Georgette 40gsm",
+  "Cotton",
 ];
 
 export const INITIAL_CART: CartItem[] = [];
-
 export const INITIAL_WISHLIST: string[] = [];
 
-export const COLOR_SWATCH_FILTERS: { id: ColorFamily; label: string; hex: string }[] = [
-  { id: "terracotta", label: "Terracotta", hex: "#9E4B32" },
-  { id: "ochre", label: "Antique Gold", hex: "#C8923E" },
-  { id: "ivory", label: "Ivory", hex: "#ECE3CE" },
-  { id: "crimson", label: "Crimson", hex: "#8B2E24" },
-  { id: "espresso", label: "Espresso", hex: "#2A1E19" },
-];
-
-export const WEAVE_TYPE_FILTERS: WeaveType[] = [
-  "Kadhua Zari Brocade",
-  "Korvai Temple Border",
-  "Handspun Selvedge",
-  "Tapestry Paithani",
-  "Dhakai & Handloom",
-];
-
-export const SAREES: Saree[] = [
-  {
-    id: "gms-101",
-    code: "GMS-101",
-    name: "Sindoori Katan Banarasi",
-    category: ["handloom", "heirloom"],
-    navCollections: ["new-arrivals", "silk", "bridal", "festive"],
-    fabricId: "banarasi",
-    occasions: ["wedding", "festive"],
-    colorFamily: "terracotta",
-    weaveType: "Kadhua Zari Brocade",
-    popularityRank: 1,
-    isNewArrival: true,
-    tag: "Pure Silk",
-    certification: "SILK MARK CERTIFIED",
-    rating: 4.9,
-    reviewCount: 128,
-    fabric: "Pure Katan Silk · Antique Zari",
-    length: "5.5 meters + 0.9m Blouse",
-    priceNum: 24500,
-    price: "₹24,500",
-    blouse: "0.9m unstitched matching Katan silk",
-    care: "Dry clean only · Store in cotton muslin",
-    description:
-      "Handwoven in Varanasi on a traditional pit loom, this terracotta-rust Katan silk saree features delicate kadhua floral bootis and an heirloom antique gold zari pallu.",
-    storyDetails:
-      "Finished with hand-knotted tassels on the pallu and accompanied by a matching unstitched Katan silk blouse piece with a fine zari border. Every piece ships with a Silk Mark authenticity tag and breathable cotton muslin storage bag.",
-    fabricCareDetails: [
-      "100% pure mulberry Katan warp & weft with tested antique zari",
-      "Dry clean only; avoid direct perfume or steam directly over metallic zari",
-      "Refold every 3 months and store wrapped in the complimentary unbleached cotton muslin bag",
-    ],
-    shippingDetails: [
-      "Complimentary insured express shipping across India (dispatched within 2–3 business days)",
-      "Add 3–5 days if opting for complimentary Fall-Pico or custom studio blouse stitching",
-      "Cash on Delivery & UPI confirmation handled personally via WhatsApp Concierge",
-    ],
-    colorOptions: [
-      { name: "Terracotta Rust & Antique Gold", hex: "#9E4B32" },
-      { name: "Deep Espresso & Copper", hex: "#2A1E19" },
-      { name: "Sindoori Crimson & Zari", hex: "#7A1E1E" },
-    ],
-    image: "/hero-saree-editorial.jpg",
-    angles: [
-      { label: "Full Drape", src: "/hero-saree-editorial.jpg" },
-      { label: "Editorial Styling", src: "/images/occasion-wedding.jpg" },
-      { label: "Border & Zari", src: "/images/fabric-kanjeevaram.jpg" },
-    ],
-  },
-  {
-    id: "gms-104",
-    code: "GMS-104",
-    name: "Nirmal Ivory Chanderi",
-    category: ["handloom"],
-    navCollections: ["new-arrivals", "silk", "cotton", "festive", "sale"],
-    fabricId: "chanderi",
-    occasions: ["daywear", "festive"],
-    colorFamily: "ivory",
-    weaveType: "Handspun Selvedge",
-    popularityRank: 3,
-    isNewArrival: true,
-    discountPercent: 15,
-    originalPriceNum: 17400,
-    originalPrice: "₹17,400",
-    tag: "Handspun",
-    certification: "HANDLOOM MARK",
-    rating: 4.9,
-    reviewCount: 94,
-    fabric: "Chanderi Silk-Cotton · Gold Selvedge",
-    length: "5.5 meters + 0.9m Blouse",
-    priceNum: 14800,
-    price: "₹14,800",
-    blouse: "0.9m ivory Chanderi silk-cotton",
-    care: "Gentle dry clean · Steam press on low",
-    description:
-      "Featherlight handspun Chanderi in warm parchment ivory, framed with a fine matte-gold zari selvedge for effortless daytime gatherings and intimate ceremonies.",
-    storyDetails:
-      "Woven by master artisans in Chanderi, Madhya Pradesh, the sheer silk warp paired with fine combed cotton weft creates a luminous, breathable drape ideal for warm afternoon pujas and gallery evenings.",
-    fabricCareDetails: [
-      "Pure silk warp & handspun cotton weft with subtle gold zari selvedge",
-      "Gentle dry clean recommended; steam press on low heat with a cotton press cloth",
-      "Store flat in breathable cotton muslin away from direct sunlight",
-    ],
-    shippingDetails: [
-      "Ready to ship within 48 hours with complimentary insured delivery across India",
-      "Complimentary Fall-Pico finishing available upon request",
-      "7-day unworn exchange guarantee via our Mumbai studio",
-    ],
-    colorOptions: [
-      { name: "Parchment Ivory & Matte Gold", hex: "#ECE3CE" },
-      { name: "Warm Sand & Terracotta", hex: "#D8CBB0" },
-    ],
-    image: "/images/fabric-chanderi.jpg",
-    angles: [
-      { label: "Full Drape", src: "/images/fabric-chanderi.jpg" },
-      { label: "Selvedge Detail", src: "/images/fabric-tussar.jpg" },
-      { label: "Studio View", src: "/images/fabric-organza.jpg" },
-    ],
-  },
-  {
-    id: "gms-108",
-    code: "GMS-108",
-    name: "Kovil Espresso Kanjeevaram",
-    category: ["heirloom", "handloom"],
-    navCollections: ["silk", "bridal"],
-    fabricId: "kanjeevaram",
-    occasions: ["wedding", "evening"],
-    colorFamily: "espresso",
-    weaveType: "Korvai Temple Border",
-    popularityRank: 2,
-    tag: "Heirloom",
-    certification: "SILK MARK CERTIFIED",
-    rating: 5.0,
-    reviewCount: 76,
-    fabric: "Mulberry Kanjeevaram · Temple Border",
-    length: "5.5 meters + 1.0m Blouse",
-    priceNum: 36000,
-    price: "₹36,000",
-    blouse: "1.0m rich espresso mulberry silk",
-    care: "Dry clean only · Refold every 3 months",
-    description:
-      "Three-ply twisted mulberry silk in deep roasted espresso, anchored by burnt-copper temple borders and a korvai-joined pallu woven over 18 days.",
-    storyDetails:
-      "Interlocked using the classic three-shuttle korvai technique in Kanchipuram, this heirloom drape balances rich architectural temple motifs with a fluid, structured fall that holds crisp pleats all evening.",
-    fabricCareDetails: [
-      "Heavyweight 3-ply twisted Kanchipuram mulberry silk with korvai zari borders",
-      "Dry clean only with a trusted silk specialist",
-      "Refold along alternate creases every 3 months in the provided muslin pouch",
-    ],
-    shippingDetails: [
-      "Insured priority courier included; live natural-light video shared before dispatch",
-      "Complimentary hand-knotted tassels (kuchus) & fall-pico on request",
-      "Personal studio fitting & blouse tailoring consultation via WhatsApp",
-    ],
-    colorOptions: [
-      { name: "Roasted Espresso & Burnt Copper", hex: "#2A1E19" },
-      { name: "Terracotta Rust & Gold", hex: "#9E4B32" },
-    ],
-    image: "/images/fabric-kanjeevaram.jpg",
-    angles: [
-      { label: "Full Drape", src: "/images/fabric-kanjeevaram.jpg" },
-      { label: "Temple Border", src: "/hero-saree-editorial.jpg" },
-      { label: "Pallu View", src: "/images/occasion-wedding.jpg" },
-    ],
-  },
-  {
-    id: "gms-112",
-    code: "GMS-112",
-    name: "Sona Ochre Tussar",
-    category: ["handloom"],
-    navCollections: ["silk", "festive", "sale"],
-    fabricId: "tussar",
-    occasions: ["daywear", "festive"],
-    colorFamily: "ochre",
-    weaveType: "Handspun Selvedge",
-    popularityRank: 5,
-    discountPercent: 18,
-    originalPriceNum: 19800,
-    originalPrice: "₹19,800",
-    tag: "Hand-Painted",
-    certification: "HANDLOOM MARK",
-    rating: 4.8,
-    reviewCount: 64,
-    fabric: "Raw Bhagalpuri Tussar · Hand-Painted",
-    length: "5.5 meters + 0.9m Blouse",
-    priceNum: 16200,
-    price: "₹16,200",
-    blouse: "0.9m raw Tussar with border",
-    care: "Dry clean recommended · Air in shade",
-    description:
-      "Textured wild Tussar silk in sun-warmed ochre, embellished with earthy terracotta botanical motifs painted freehand using natural mineral pigments.",
-    storyDetails:
-      "Each Sona Tussar saree carries the organic slub texture of wild Bhagalpuri silk, adorned by folk artists over five days with fine brushwork along the pallu and border.",
-    fabricCareDetails: [
-      "100% wild Bhagalpuri ghicha & kosa Tussar silk with natural pigment artwork",
-      "Dry clean recommended; iron inside-out on medium heat without direct steam",
-      "Air in indirect shade after wear before folding into cotton muslin",
-    ],
-    shippingDetails: [
-      "Dispatched in 2 business days in breathable muslin & archival box",
-      "Complimentary fall-pico & custom blouse tailoring option",
-      "Live WhatsApp preview available before shipping",
-    ],
-    colorOptions: [
-      { name: "Sun-Warmed Ochre & Terracotta", hex: "#C8923E" },
-      { name: "Warm Parchment & Rust", hex: "#ECE3CE" },
-    ],
-    image: "/images/fabric-tussar.jpg",
-    angles: [
-      { label: "Full Drape", src: "/images/fabric-tussar.jpg" },
-      { label: "Motif Close-up", src: "/images/occasion-festive.jpg" },
-      { label: "Drape Fall", src: "/images/fabric-chanderi.jpg" },
-    ],
-  },
-  {
-    id: "gms-115",
-    code: "GMS-115",
-    name: "Gulab Terracotta Organza",
-    category: ["festive"],
-    navCollections: ["new-arrivals", "silk", "festive", "sale"],
-    fabricId: "organza",
-    occasions: ["evening", "festive"],
-    colorFamily: "terracotta",
-    weaveType: "Kadhua Zari Brocade",
-    popularityRank: 4,
-    isNewArrival: true,
-    discountPercent: 12,
-    originalPriceNum: 24500,
-    originalPrice: "₹24,500",
-    tag: "Zardozi Edit",
-    certification: "STUDIO HAND-EMBROIDERED",
-    rating: 4.9,
-    reviewCount: 82,
-    fabric: "Pure Silk Organza · Zardozi Floral",
-    length: "5.5 meters + 0.9m Blouse",
-    priceNum: 21500,
-    price: "₹21,500",
-    blouse: "0.9m raw silk matching blouse",
-    care: "Dry clean only · Hang on padded hanger",
-    description:
-      "Translucent blush-terracotta silk organza edged with hand-worked dabka and zardozi scallops—crafted for sunlit wedding afternoons and evening receptions.",
-    storyDetails:
-      "Hand-embroidered on an adda frame at our atelier using antique metallic dabka, resham thread, and pearl-cut beads, paired with an opaque raw silk blouse piece.",
-    fabricCareDetails: [
-      "100% pure mulberry silk organza with hand-embroidered zardozi border",
-      "Spot or dry clean only; never wring or iron directly over embroidery",
-      "Hang on a cushioned hanger or store flat with tissue paper between folds",
-    ],
-    shippingDetails: [
-      "Ships in 3–4 business days with insured express delivery",
-      "Optional bespoke blouse embroidery matching the scalloped border",
-      "Verified availability & sizing assistance via WhatsApp Concierge",
-    ],
-    colorOptions: [
-      { name: "Blush Terracotta & Gold", hex: "#B96A52" },
-      { name: "Soft Rose Parchment", hex: "#E6C7BA" },
-    ],
-    image: "/images/fabric-organza.jpg",
-    angles: [
-      { label: "Full Drape", src: "/images/fabric-organza.jpg" },
-      { label: "Zardozi Edge", src: "/hero-saree-editorial.jpg" },
-      { label: "Sheer Weave", src: "/images/fabric-chanderi.jpg" },
-    ],
-  },
-  {
-    id: "gms-119",
-    code: "GMS-119",
-    name: "Rajwada Crimson Paithani",
-    category: ["festive", "heirloom"],
-    navCollections: ["silk", "bridal", "festive"],
-    fabricId: "paithani",
-    occasions: ["wedding", "evening"],
-    colorFamily: "crimson",
-    weaveType: "Tapestry Paithani",
-    popularityRank: 6,
-    tag: "Collector's",
-    certification: "SILK MARK CERTIFIED",
-    rating: 5.0,
-    reviewCount: 51,
-    fabric: "Yeola Paithani Silk · Peacock Pallu",
-    length: "5.5 meters + 1.0m Blouse",
-    priceNum: 42000,
-    price: "₹42,000",
-    blouse: "1.0m handloom Paithani silk",
-    care: "Dry clean only · Store in muslin",
-    description:
-      "A collector's Yeola Paithani in deep rust-crimson, featuring tapestry-woven mor-bangadi peacock motifs in pure tested zari along the ceremonial pallu.",
-    storyDetails:
-      "Handwoven in Yeola, Maharashtra without mechanical jacquards—each peacock inside a bangle motif is inlaid needle-by-needle by master weavers over four weeks, creating identical beauty on both sides of the fabric.",
-    fabricCareDetails: [
-      "Pure Bangalore mulberry silk with hand-inlaid tapestry zari pallu",
-      "Dry clean only; store wrapped in unbleached muslin with silica packet",
-      "Avoid snagging jewelry against the open-weave tapestry motifs",
-    ],
-    shippingDetails: [
-      "Complimentary armored/insured courier delivery across India & worldwide",
-      "Includes private WhatsApp video walkthrough with our curator before dispatch",
-      "Complimentary traditional fall-pico and heirloom blouse tailoring guidance",
-    ],
-    colorOptions: [
-      { name: "Rust Crimson & Peacock Gold", hex: "#8B2E24" },
-      { name: "Terracotta Deep & Zari", hex: "#9E4B32" },
-    ],
-    image: "/images/occasion-wedding.jpg",
-    angles: [
-      { label: "Full Drape", src: "/images/occasion-wedding.jpg" },
-      { label: "Peacock Pallu", src: "/hero-saree-editorial.jpg" },
-      { label: "Zari Border", src: "/images/fabric-kanjeevaram.jpg" },
-    ],
-  },
-  {
-    id: "gms-122",
-    code: "GMS-122",
-    name: "Dhakai Jamdani Ivory Cotton",
-    category: ["handloom"],
-    navCollections: ["new-arrivals", "cotton", "festive"],
-    fabricId: "cotton",
-    occasions: ["daywear", "festive"],
-    colorFamily: "ivory",
-    weaveType: "Dhakai & Handloom",
-    popularityRank: 7,
-    isNewArrival: true,
-    tag: "Pure Cotton",
-    certification: "HANDLOOM MARK",
-    rating: 4.9,
-    reviewCount: 43,
-    fabric: "100-Count Handloom Cotton · Jamdani",
-    length: "5.5 meters + 0.9m Blouse",
-    priceNum: 11800,
-    price: "₹11,800",
-    blouse: "0.9m matching handloom cotton",
-    care: "Gentle hand wash · Dry in shade",
-    description:
-      "Crisp 100-count muslin cotton woven with discontinuous terracotta and antique-gold Jamdani floral motifs for airy summer ceremonies.",
-    storyDetails:
-      "Woven by Phulia artisan families over 12 days, each motif is inserted individually by hand using supplementary weft threads, producing a weightless drape with delicate architectural border geometry.",
-    fabricCareDetails: [
-      "100% unbleached high-count handspun cotton with cotton & zari extra-weft motifs",
-      "Gentle cold hand wash with mild soap or dry clean; dry flat in shade",
-      "Light cotton starch optional; steam press while slightly damp",
-    ],
-    shippingDetails: [
-      "Ready to ship within 24–48 hours with complimentary insured shipping",
-      "Complimentary fall-pico & custom cotton blouse stitching available",
-      "COD & WhatsApp styling guidance included",
-    ],
-    colorOptions: [
-      { name: "Ivory Muslin & Terracotta", hex: "#ECE3CE" },
-      { name: "Sandstone & Zari", hex: "#D8CBB0" },
-    ],
-    image: "/images/cotton-jamdani.jpg",
-    angles: [
-      { label: "Full Drape", src: "/images/cotton-jamdani.jpg" },
-      { label: "Jamdani Border", src: "/images/fabric-chanderi.jpg" },
-      { label: "Daytime Look", src: "/images/fabric-tussar.jpg" },
-    ],
-  },
-  {
-    id: "gms-125",
-    code: "GMS-125",
-    name: "Mangalgiri Terracotta Cotton",
-    category: ["handloom"],
-    navCollections: ["cotton", "sale"],
-    fabricId: "cotton",
-    occasions: ["daywear", "festive"],
-    colorFamily: "terracotta",
-    weaveType: "Dhakai & Handloom",
-    popularityRank: 8,
-    discountPercent: 20,
-    originalPriceNum: 10500,
-    originalPrice: "₹10,500",
-    tag: "20% OFF",
-    certification: "HANDLOOM MARK",
-    rating: 4.8,
-    reviewCount: 58,
-    fabric: "Pure Mangalgiri Cotton · Nizam Border",
-    length: "5.5 meters + 0.9m Blouse",
-    priceNum: 8400,
-    price: "₹8,400",
-    blouse: "0.9m terracotta Mangalgiri cotton",
-    care: "Gentle cold wash · Dry in shade",
-    description:
-      "Earthy rust-terracotta pure handloom Mangalgiri cotton bordered by a crisp Nizam gold zari edge—effortless from morning meetings to evening gatherings.",
-    storyDetails:
-      "Dyed in small vats in Andhra Pradesh and finished on traditional pit looms, the tightly woven 80s-count cotton softens gracefully with every wear while holding sharp pleats.",
-    fabricCareDetails: [
-      "100% pure combed Mangalgiri pit-loom cotton with gold zari Nizam border",
-      "First wash dry clean recommended, followed by gentle cold hand wash",
-      "Dry in shade to preserve natural terracotta pigment richness",
-    ],
-    shippingDetails: [
-      "Dispatched within 48 hours with insured delivery across India",
-      "Complimentary fall-pico finishing before dispatch",
-      "WhatsApp video view available on request",
-    ],
-    colorOptions: [
-      { name: "Terracotta Rust & Nizam Gold", hex: "#9E4B32" },
-      { name: "Deep Espresso Cotton", hex: "#2A1E19" },
-    ],
-    image: "/images/cotton-mangalgiri.jpg",
-    angles: [
-      { label: "Full Drape", src: "/images/cotton-mangalgiri.jpg" },
-      { label: "Nizam Border", src: "/hero-saree-editorial.jpg" },
-      { label: "Weave Close-up", src: "/images/fabric-tussar.jpg" },
-    ],
-  },
-];
-
-export const FABRIC_OPTIONS: FabricOption[] = [
-  {
-    id: "banarasi",
-    name: "Banarasi",
-    subtitle: "Katan & Zari",
-    image: "/hero-saree-editorial.jpg",
-  },
-  {
-    id: "kanjeevaram",
-    name: "Kanjeevaram",
-    subtitle: "Mulberry Silk",
-    image: "/images/fabric-kanjeevaram.jpg",
-  },
-  {
-    id: "chanderi",
-    name: "Chanderi",
-    subtitle: "Silk-Cotton",
-    image: "/images/fabric-chanderi.jpg",
-  },
-  {
-    id: "tussar",
-    name: "Tussar",
-    subtitle: "Raw Bhagalpuri",
-    image: "/images/fabric-tussar.jpg",
-  },
-  {
-    id: "organza",
-    name: "Organza",
-    subtitle: "Zardozi Floral",
-    image: "/images/fabric-organza.jpg",
-  },
-  {
-    id: "cotton",
-    name: "Cotton",
-    subtitle: "Jamdani & Loom",
-    image: "/images/cotton-jamdani.jpg",
-  },
-];
-
-export const OCCASION_OPTIONS: OccasionOption[] = [
-  {
-    id: "wedding",
-    name: "Wedding",
-    subtitle: "Bridal & Trousseau",
-    image: "/images/occasion-wedding.jpg",
-  },
-  {
-    id: "festive",
-    name: "Festive",
-    subtitle: "Puja & Celebrations",
-    image: "/images/occasion-festive.jpg",
-  },
-  {
-    id: "daywear",
-    name: "Daywear",
-    subtitle: "Graceful Daytime Poise",
-    image: "/images/fabric-chanderi.jpg",
-  },
-  {
-    id: "evening",
-    name: "Evening",
-    subtitle: "Sangeet & Receptions",
-    image: "/images/fabric-organza.jpg",
-  },
-];
-
-export const PATRON_REVIEWS: PatronReview[] = [
-  {
-    id: "rev-1",
-    rating: 5,
-    quote:
-      "The Kovil Espresso Kanjeevaram arrived in a breathable muslin storage bag. The zari sheen is regal and the drape felt effortless through my sister's entire wedding.",
-    patronName: "Meera Krishnan",
-    city: "Chennai",
-    sareeName: "Kovil Espresso Kanjeevaram",
-  },
-  {
-    id: "rev-2",
-    rating: 5,
-    quote:
-      "Ordered the Nirmal Ivory Chanderi for Diwali puja. The studio shared a natural-light video on WhatsApp first, and the custom fall-pico finishing was immaculate.",
-    patronName: "Ananya Deshmukh",
-    city: "Pune",
-    sareeName: "Nirmal Ivory Chanderi",
-  },
-  {
-    id: "rev-3",
-    rating: 5,
-    quote:
-      "I wear their Dhakai Jamdani and Sona Tussar drapes to galleries and daytime events. Crisp, breathable, and genuinely handwoven—nothing like mass-produced prints.",
-    patronName: "Rhea Chatterjee",
-    city: "Kolkata",
-    sareeName: "Dhakai Jamdani Ivory Cotton",
-  },
-  {
-    id: "rev-4",
-    rating: 5,
-    quote:
-      "The Sindoori Katan Banarasi was everything I dreamed of for my sangeet. Their tailoring team matched my heirloom blouse measurements down to the half-inch.",
-    patronName: "Kavya Nair",
-    city: "Bengaluru",
-    sareeName: "Sindoori Katan Banarasi",
-  },
-  {
-    id: "rev-5",
-    rating: 5,
-    quote:
-      "Buying a Paithani online used to feel daunting, but Gomsa's WhatsApp video session showed every mor-bangadi motif up close before dispatch.",
-    patronName: "Siddhi Kulkarni",
-    city: "Mumbai",
-    sareeName: "Rajwada Crimson Paithani",
-  },
-  {
-    id: "rev-6",
-    rating: 5,
-    quote:
-      "Gulab Terracotta Organza floats like a dream. Lightweight enough for an outdoor reception, yet the dabka border gives it unmistakable festive presence.",
-    patronName: "Nandini Rao",
-    city: "Hyderabad",
-    sareeName: "Gulab Terracotta Organza",
-  },
-];
-
-export const COMMUNITY_GALLERY: CommunityPhoto[] = [
-  {
-    id: "cg-1",
-    image: "/hero-saree-editorial.jpg",
-    alt: "Patron draped in Sindoori Katan Banarasi",
-    caption: "Sindoori Katan Banarasi",
-  },
-  {
-    id: "cg-2",
-    image: "/images/cotton-jamdani.jpg",
-    alt: "Patron styled in Dhakai Jamdani Ivory Cotton",
-    caption: "Dhakai Jamdani Cotton",
-  },
-  {
-    id: "cg-3",
-    image: "/images/occasion-festive.jpg",
-    alt: "Festive evening celebration in Gomsa Tussar silk",
-    caption: "Festive Diya Evening",
-  },
-  {
-    id: "cg-4",
-    image: "/images/fabric-kanjeevaram.jpg",
-    alt: "Kovil Espresso Kanjeevaram temple border drape",
-    caption: "Kovil Kanjeevaram",
-  },
-  {
-    id: "cg-5",
-    image: "/images/fabric-organza.jpg",
-    alt: "Gulab Terracotta Organza evening look",
-    caption: "Gulab Silk Organza",
-  },
-  {
-    id: "cg-6",
-    image: "/images/cotton-mangalgiri.jpg",
-    alt: "Mangalgiri Terracotta Cotton drape",
-    caption: "Mangalgiri Cotton",
-  },
-];
+export function formatINR(amount: number): string {
+  return "₹" + Number(amount).toLocaleString("en-IN");
+}
 
 export function buildWhatsAppUrl(phone: string, message: string): string {
   const cleanPhone = String(phone).replace(/[^0-9]/g, "");
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 }
 
-export function formatINR(amount: number): string {
-  return "₹" + Number(amount).toLocaleString("en-IN");
+interface RawSareeSeed {
+  id: string;
+  code: string;
+  serialNo: number;
+  name: string;
+  collectionSlug: CollectionSlug;
+  collectionLabel: string;
+  sareeColor: string;
+  blouseMaterial: BlouseMaterial;
+  workDescription: string;
+  priceNum: number;
+  swatchHexes: string[];
+  displayOrder: number;
 }
+
+function createSaree(seed: RawSareeSeed): Saree {
+  const workClause = seed.workDescription
+    ? ` adorned with ${seed.workDescription}`
+    : "";
+  const description = `${SAREE_MATERIAL} saree in ${seed.sareeColor}${workClause}, paired with unstitched ${seed.blouseMaterial} blouse material.`;
+
+  return {
+    id: seed.id,
+    code: seed.code,
+    serialNo: seed.serialNo,
+    name: seed.name,
+    collectionSlug: seed.collectionSlug,
+    collectionLabel: seed.collectionLabel,
+    sareeColor: seed.sareeColor,
+    sareeMaterial: SAREE_MATERIAL,
+    blouseMaterial: seed.blouseMaterial,
+    workDescription: seed.workDescription,
+    length: "5.5 meters + Blouse Piece",
+    priceNum: seed.priceNum,
+    price: formatINR(seed.priceNum),
+    blouse: `${seed.blouseMaterial} (unstitched material)`,
+    care: "Dry clean only · Store in cotton muslin",
+    description,
+    fabricCareDetails: [
+      `Saree Material: ${SAREE_MATERIAL}`,
+      `Blouse Material: ${seed.blouseMaterial}`,
+      seed.workDescription
+        ? `Handwork & Detailing: ${seed.workDescription}`
+        : "Signature plain/dyed Diamond Chiffon drape finish",
+      "Dry clean only; avoid ironing directly over handwork, beads, or sequence",
+    ],
+    shippingDetails: [
+      "Listed price covers saree & unstitched blouse material only (no stitching or fall-pico included)",
+      "With stitching or fall-pico finishing: get in touch on WhatsApp — additional charges apply",
+      "Made and finished to order; dispatch timeline, Cash on Delivery & UPI confirmed via WhatsApp Concierge",
+    ],
+    swatchHexes: seed.swatchHexes,
+    colorOptions: [{ name: seed.sareeColor, hex: seed.swatchHexes[0] }],
+    image: "",
+    angles: [{ label: "Studio Preview", src: "" }],
+    displayOrder: seed.displayOrder,
+  };
+}
+
+const RAW_SAREES: RawSareeSeed[] = [
+  // ==========================================================
+  // The OG Collection - 1st (10 Sarees)
+  // ==========================================================
+  {
+    id: "og-1",
+    code: "OG-01",
+    serialNo: 1,
+    name: "Gulabi Nagri",
+    collectionSlug: "og-collection",
+    collectionLabel: "The OG Collection",
+    sareeColor: "Powder Pink",
+    blouseMaterial: "Brocade",
+    workDescription: "sequence, kerdana, threads jaal",
+    priceNum: 21500,
+    swatchHexes: ["#F2C6CE"],
+    displayOrder: 1,
+  },
+  {
+    id: "og-2",
+    code: "OG-02",
+    serialNo: 2,
+    name: "Rani Sa",
+    collectionSlug: "og-collection",
+    collectionLabel: "The OG Collection",
+    sareeColor: "Rani",
+    blouseMaterial: "Brocade",
+    workDescription: "Zardozi, sequence, zari jaali",
+    priceNum: 23500,
+    swatchHexes: ["#C21E56"],
+    displayOrder: 2,
+  },
+  {
+    id: "og-3",
+    code: "OG-03",
+    serialNo: 3,
+    name: "Gulnaar",
+    collectionSlug: "og-collection",
+    collectionLabel: "The OG Collection",
+    sareeColor: "Shades of Pink",
+    blouseMaterial: "Pure Crepe",
+    workDescription: "Sequence",
+    priceNum: 19500,
+    swatchHexes: ["#E47B9A", "#F4BAC9"],
+    displayOrder: 3,
+  },
+  {
+    id: "og-4",
+    code: "OG-04",
+    serialNo: 4,
+    name: "Surya Nagri",
+    collectionSlug: "og-collection",
+    collectionLabel: "The OG Collection",
+    sareeColor: "Electric Blue",
+    blouseMaterial: "Brocade",
+    workDescription: "Jari, Sequence, kerdana",
+    priceNum: 24500,
+    swatchHexes: ["#1E5AF0"],
+    displayOrder: 4,
+  },
+  {
+    id: "og-5",
+    code: "OG-05",
+    serialNo: 5,
+    name: "Neerja",
+    collectionSlug: "og-collection",
+    collectionLabel: "The OG Collection",
+    sareeColor: "Powder Blue",
+    blouseMaterial: "Brocade",
+    workDescription: "Sequence, Moti",
+    priceNum: 18500,
+    swatchHexes: ["#B0D0E8"],
+    displayOrder: 5,
+  },
+  {
+    id: "og-6",
+    code: "OG-06",
+    serialNo: 6,
+    name: "Mayuri",
+    collectionSlug: "og-collection",
+    collectionLabel: "The OG Collection",
+    sareeColor: "Peacock Shade",
+    blouseMaterial: "Pure Crepe",
+    workDescription: "Sequence",
+    priceNum: 19500,
+    swatchHexes: ["#146B78", "#1E4B8A"],
+    displayOrder: 6,
+  },
+  {
+    id: "og-7",
+    code: "OG-07",
+    serialNo: 7,
+    name: "Meher",
+    collectionSlug: "og-collection",
+    collectionLabel: "The OG Collection",
+    sareeColor: "Butter Yellow",
+    blouseMaterial: "Brocade",
+    workDescription: "moti work & sequence",
+    priceNum: 16500,
+    swatchHexes: ["#F4DC82"],
+    displayOrder: 7,
+  },
+  {
+    id: "og-8",
+    code: "OG-08",
+    serialNo: 8,
+    name: "Meher",
+    collectionSlug: "og-collection",
+    collectionLabel: "The OG Collection",
+    sareeColor: "Sea Green",
+    blouseMaterial: "Brocade",
+    workDescription: "moti work & sequence",
+    priceNum: 16500,
+    swatchHexes: ["#6BB7A0"],
+    displayOrder: 8,
+  },
+  {
+    id: "og-9",
+    code: "OG-09",
+    serialNo: 9,
+    name: "Roohani",
+    collectionSlug: "og-collection",
+    collectionLabel: "The OG Collection",
+    sareeColor: "Red",
+    blouseMaterial: "Brocade",
+    workDescription: "sequence & kerdana threads",
+    priceNum: 18000,
+    swatchHexes: ["#B22222"],
+    displayOrder: 9,
+  },
+  {
+    id: "og-10",
+    code: "OG-10",
+    serialNo: 10,
+    name: "Noor",
+    collectionSlug: "og-collection",
+    collectionLabel: "The OG Collection",
+    sareeColor: "White",
+    blouseMaterial: "Brocade",
+    workDescription: "",
+    priceNum: 24500,
+    swatchHexes: ["#F7F5F0"],
+    displayOrder: 10,
+  },
+
+  // ==========================================================
+  // 2nd Collection - Rangreza (10 Sarees)
+  // ==========================================================
+  {
+    id: "rng-1",
+    code: "RNG-01",
+    serialNo: 1,
+    name: "The Shaam",
+    collectionSlug: "rangreza",
+    collectionLabel: "Rangreza",
+    sareeColor: "Shades of wine + White",
+    blouseMaterial: "Swiss Cotton",
+    workDescription: "Kerdana & moti",
+    priceNum: 15500,
+    swatchHexes: ["#6D1D3A", "#F6F3EC"],
+    displayOrder: 11,
+  },
+  {
+    id: "rng-2",
+    code: "RNG-02",
+    serialNo: 2,
+    name: "The Saanjh",
+    collectionSlug: "rangreza",
+    collectionLabel: "Rangreza",
+    sareeColor: "Shades of coffee + White",
+    blouseMaterial: "Swiss Cotton",
+    workDescription: "Kerdana & moti",
+    priceNum: 15500,
+    swatchHexes: ["#6F4E37", "#F6F3EC"],
+    displayOrder: 12,
+  },
+  {
+    id: "rng-3",
+    code: "RNG-03",
+    serialNo: 3,
+    name: "CHAANDNI",
+    collectionSlug: "rangreza",
+    collectionLabel: "Rangreza",
+    sareeColor: "Yellow + White",
+    blouseMaterial: "Pure Silk",
+    workDescription: "Surai, white moti",
+    priceNum: 18500,
+    swatchHexes: ["#F2C94C", "#F6F3EC"],
+    displayOrder: 13,
+  },
+  {
+    id: "rng-4",
+    code: "RNG-04",
+    serialNo: 4,
+    name: "Kesariya Noor",
+    collectionSlug: "rangreza",
+    collectionLabel: "Rangreza",
+    sareeColor: "Turquoise + Orange",
+    blouseMaterial: "Swiss Cotton",
+    workDescription: "Calcutta Zari Work",
+    priceNum: 21500,
+    swatchHexes: ["#28A9B0", "#E87A24"],
+    displayOrder: 14,
+  },
+  {
+    id: "rng-5",
+    code: "RNG-05",
+    serialNo: 5,
+    name: "Adaa",
+    collectionSlug: "rangreza",
+    collectionLabel: "Rangreza",
+    sareeColor: "Pink + Purple + Blue",
+    blouseMaterial: "Modale Silk",
+    workDescription: "resham & kerdana",
+    priceNum: 11500,
+    swatchHexes: ["#E57399", "#7C4D9C", "#3E7CB1"],
+    displayOrder: 15,
+  },
+  {
+    id: "rng-6",
+    code: "RNG-06",
+    serialNo: 6,
+    name: "Titliii",
+    collectionSlug: "rangreza",
+    collectionLabel: "Rangreza",
+    sareeColor: "Green + Blue",
+    blouseMaterial: "Pure Silk",
+    workDescription: "",
+    priceNum: 13500,
+    swatchHexes: ["#3D8B68", "#2B6CB0"],
+    displayOrder: 16,
+  },
+  {
+    id: "rng-7",
+    code: "RNG-07",
+    serialNo: 7,
+    name: "Titliii",
+    collectionSlug: "rangreza",
+    collectionLabel: "Rangreza",
+    sareeColor: "Orange + Rani",
+    blouseMaterial: "Modale Silk",
+    workDescription: "butterfly - sequence",
+    priceNum: 13500,
+    swatchHexes: ["#E8752A", "#C21E56"],
+    displayOrder: 17,
+  },
+  {
+    id: "rng-8",
+    code: "RNG-08",
+    serialNo: 8,
+    name: "Firoza",
+    collectionSlug: "rangreza",
+    collectionLabel: "Rangreza",
+    sareeColor: "Light blue + White",
+    blouseMaterial: "Modale Silk",
+    workDescription: "",
+    priceNum: 22500,
+    swatchHexes: ["#92CBE8", "#F6F3EC"],
+    displayOrder: 18,
+  },
+  {
+    id: "rng-9",
+    code: "RNG-09",
+    serialNo: 9,
+    name: "Padma",
+    collectionSlug: "rangreza",
+    collectionLabel: "Rangreza",
+    sareeColor: "Green + Pink",
+    blouseMaterial: "Modale Silk",
+    workDescription: "mirror work & resham",
+    priceNum: 17500,
+    swatchHexes: ["#4E936C", "#E4829C"],
+    displayOrder: 19,
+  },
+  {
+    id: "rng-10",
+    code: "RNG-10",
+    serialNo: 10,
+    name: "Padma",
+    collectionSlug: "rangreza",
+    collectionLabel: "Rangreza",
+    sareeColor: "Green + Blue",
+    blouseMaterial: "Swiss Cotton",
+    workDescription: "mirror work & resham",
+    priceNum: 17500,
+    swatchHexes: ["#4E936C", "#3A78B5"],
+    displayOrder: 20,
+  },
+
+  // ==========================================================
+  // 3rd Collection - PARTY EDIT (11 Sarees)
+  // ==========================================================
+  {
+    id: "pe-1",
+    code: "PE-01",
+    serialNo: 1,
+    name: "GULMOHAR",
+    collectionSlug: "party-edit",
+    collectionLabel: "Party Edit",
+    sareeColor: "Purple",
+    blouseMaterial: "Georgette 40gsm",
+    workDescription: "Kerdana & Sequence",
+    priceNum: 18500,
+    swatchHexes: ["#6B3FA0"],
+    displayOrder: 21,
+  },
+  {
+    id: "pe-2",
+    code: "PE-02",
+    serialNo: 2,
+    name: "Wine & Dine",
+    collectionSlug: "party-edit",
+    collectionLabel: "Party Edit",
+    sareeColor: "Wine",
+    blouseMaterial: "Georgette 40gsm",
+    workDescription: "Black beads - TUBELIGHT moti kerdana sequence",
+    priceNum: 15500,
+    swatchHexes: ["#691C32"],
+    displayOrder: 22,
+  },
+  {
+    id: "pe-3",
+    code: "PE-03",
+    serialNo: 3,
+    name: "Matsya",
+    collectionSlug: "party-edit",
+    collectionLabel: "Party Edit",
+    sareeColor: "Red",
+    blouseMaterial: "Georgette 40gsm",
+    workDescription: "Fish - sequence, dabka, zari & kerdana",
+    priceNum: 13500,
+    swatchHexes: ["#B72424"],
+    displayOrder: 23,
+  },
+  {
+    id: "pe-4",
+    code: "PE-04",
+    serialNo: 4,
+    name: "Patangini",
+    collectionSlug: "party-edit",
+    collectionLabel: "Party Edit",
+    sareeColor: "White",
+    blouseMaterial: "Georgette 40gsm",
+    workDescription: "Dragonfly - kerdana salma and zari work",
+    priceNum: 16500,
+    swatchHexes: ["#F7F5F0"],
+    displayOrder: 24,
+  },
+  {
+    id: "pe-5",
+    code: "PE-05",
+    serialNo: 5,
+    name: "Nagini",
+    collectionSlug: "party-edit",
+    collectionLabel: "Party Edit",
+    sareeColor: "Grey",
+    blouseMaterial: "Georgette 40gsm",
+    workDescription: "Snake - moti & kerdana",
+    priceNum: 16500,
+    swatchHexes: ["#85888D"],
+    displayOrder: 25,
+  },
+  {
+    id: "pe-6",
+    code: "PE-06",
+    serialNo: 6,
+    name: "Chandrika",
+    collectionSlug: "party-edit",
+    collectionLabel: "Party Edit",
+    sareeColor: "Rustic Orange",
+    blouseMaterial: "Georgette 40gsm",
+    workDescription: "moon - moti & kerdana",
+    priceNum: 15500,
+    swatchHexes: ["#C55E34"],
+    displayOrder: 26,
+  },
+  {
+    id: "pe-7",
+    code: "PE-07",
+    serialNo: 7,
+    name: "OLINA",
+    collectionSlug: "party-edit",
+    collectionLabel: "Party Edit",
+    sareeColor: "Olive Green",
+    blouseMaterial: "Georgette 40gsm",
+    workDescription: "Black beads - TUBELIGHT moti kerdana sequence",
+    priceNum: 14500,
+    swatchHexes: ["#5E6B38"],
+    displayOrder: 27,
+  },
+  {
+    id: "pe-8",
+    code: "PE-08",
+    serialNo: 8,
+    name: "Flower Girl",
+    collectionSlug: "party-edit",
+    collectionLabel: "Party Edit",
+    sareeColor: "Beige",
+    blouseMaterial: "Georgette 40gsm",
+    workDescription: "white moti & floral",
+    priceNum: 16500,
+    swatchHexes: ["#DFD1B8"],
+    displayOrder: 28,
+  },
+  {
+    id: "pe-9",
+    code: "PE-09",
+    serialNo: 9,
+    name: "RAATRANI",
+    collectionSlug: "party-edit",
+    collectionLabel: "Party Edit",
+    sareeColor: "Black",
+    blouseMaterial: "Georgette 40gsm",
+    workDescription: "tornado - kerdana & sequence",
+    priceNum: 19500,
+    swatchHexes: ["#1E1C1A"],
+    displayOrder: 29,
+  },
+  {
+    id: "pe-10",
+    code: "PE-10",
+    serialNo: 10,
+    name: "Chandrika",
+    collectionSlug: "party-edit",
+    collectionLabel: "Party Edit",
+    sareeColor: "Dark Green",
+    blouseMaterial: "Georgette 40gsm",
+    workDescription: "moon",
+    priceNum: 15500,
+    swatchHexes: ["#1C4E3A"],
+    displayOrder: 30,
+  },
+  {
+    id: "pe-11",
+    code: "PE-11",
+    serialNo: 11,
+    name: "Mriganayani",
+    collectionSlug: "party-edit",
+    collectionLabel: "Party Edit",
+    sareeColor: "Navy Blue",
+    blouseMaterial: "Georgette 40gsm",
+    workDescription: "deer - Kerdana Work",
+    priceNum: 16500,
+    swatchHexes: ["#1C2E4A"],
+    displayOrder: 31,
+  },
+
+  // ==========================================================
+  // Lehariya Season (10 Sarees)
+  // ==========================================================
+  {
+    id: "ls-1",
+    code: "LS-01",
+    serialNo: 1,
+    name: "Lehariya — Pastel",
+    collectionSlug: "lehariya-season",
+    collectionLabel: "Lehariya Season",
+    sareeColor: "Pastel",
+    blouseMaterial: "Modale Silk",
+    workDescription: "",
+    priceNum: 8500,
+    swatchHexes: ["#EED6DF", "#D3E4DC", "#F5E7C6"],
+    displayOrder: 32,
+  },
+  {
+    id: "ls-2",
+    code: "LS-02",
+    serialNo: 2,
+    name: "Lehariya — Blue & Dark Blue",
+    collectionSlug: "lehariya-season",
+    collectionLabel: "Lehariya Season",
+    sareeColor: "Blue & dark blue",
+    blouseMaterial: "Modale Silk",
+    workDescription: "",
+    priceNum: 8500,
+    swatchHexes: ["#5B9BD5", "#1B3B6F"],
+    displayOrder: 33,
+  },
+  {
+    id: "ls-3",
+    code: "LS-03",
+    serialNo: 3,
+    name: "Lehariya — Pink & Dark Blue",
+    collectionSlug: "lehariya-season",
+    collectionLabel: "Lehariya Season",
+    sareeColor: "Pink and dark blue",
+    blouseMaterial: "Cotton",
+    workDescription: "",
+    priceNum: 8500,
+    swatchHexes: ["#E57CA1", "#1B3B6F"],
+    displayOrder: 34,
+  },
+  {
+    id: "ls-4",
+    code: "LS-04",
+    serialNo: 4,
+    name: "Lehariya — Blue & Red",
+    collectionSlug: "lehariya-season",
+    collectionLabel: "Lehariya Season",
+    sareeColor: "Blue & red",
+    blouseMaterial: "Swiss Cotton",
+    workDescription: "",
+    priceNum: 8500,
+    swatchHexes: ["#2D6EB5", "#C42E2E"],
+    displayOrder: 35,
+  },
+  {
+    id: "ls-5",
+    code: "LS-05",
+    serialNo: 5,
+    name: "Lehariya — Red Purple",
+    collectionSlug: "lehariya-season",
+    collectionLabel: "Lehariya Season",
+    sareeColor: "Red Purple",
+    blouseMaterial: "Swiss Cotton",
+    workDescription: "",
+    priceNum: 8500,
+    swatchHexes: ["#B8283B", "#6D3580"],
+    displayOrder: 36,
+  },
+  {
+    id: "ls-6",
+    code: "LS-06",
+    serialNo: 6,
+    name: "Lehariya — Yellow & Blue",
+    collectionSlug: "lehariya-season",
+    collectionLabel: "Lehariya Season",
+    sareeColor: "Yellow & Blue",
+    blouseMaterial: "Swiss Cotton",
+    workDescription: "",
+    priceNum: 8500,
+    swatchHexes: ["#F0C43E", "#2D6EB5"],
+    displayOrder: 37,
+  },
+  {
+    id: "ls-7",
+    code: "LS-07",
+    serialNo: 7,
+    name: "Lehariya — Red & Pink",
+    collectionSlug: "lehariya-season",
+    collectionLabel: "Lehariya Season",
+    sareeColor: "Red and pink",
+    blouseMaterial: "Swiss Cotton",
+    workDescription: "",
+    priceNum: 8500,
+    swatchHexes: ["#C42E2E", "#EA7CA1"],
+    displayOrder: 38,
+  },
+  {
+    id: "ls-8",
+    code: "LS-08",
+    serialNo: 8,
+    name: "Lehariya — Rani & Green",
+    collectionSlug: "lehariya-season",
+    collectionLabel: "Lehariya Season",
+    sareeColor: "Rani & green",
+    blouseMaterial: "Swiss Cotton",
+    workDescription: "",
+    priceNum: 8500,
+    swatchHexes: ["#C21E56", "#3E8B5B"],
+    displayOrder: 39,
+  },
+  {
+    id: "ls-9",
+    code: "LS-09",
+    serialNo: 9,
+    name: "Lehariya — Orange & Peach",
+    collectionSlug: "lehariya-season",
+    collectionLabel: "Lehariya Season",
+    sareeColor: "Orange and Peach",
+    blouseMaterial: "Pure Crepe",
+    workDescription: "",
+    priceNum: 8500,
+    swatchHexes: ["#E87A24", "#F5B89A"],
+    displayOrder: 40,
+  },
+  {
+    id: "ls-10",
+    code: "LS-10",
+    serialNo: 10,
+    name: "Lehariya — Rani & Light Pink",
+    collectionSlug: "lehariya-season",
+    collectionLabel: "Lehariya Season",
+    sareeColor: "Rani & light pink",
+    blouseMaterial: "Pure Crepe",
+    workDescription: "",
+    priceNum: 8500,
+    swatchHexes: ["#C21E56", "#F4BAC9"],
+    displayOrder: 41,
+  },
+];
+
+export const SAREES: Saree[] = RAW_SAREES.map(createSaree);

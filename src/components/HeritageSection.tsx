@@ -55,10 +55,10 @@ export function HeritageSection() {
               </h3>
               <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-primary">
                 <span className="md:hidden">
-                  Share your measurements over WhatsApp for complimentary fall-pico and made-to-measure tailoring.
+                  Share your measurements over WhatsApp for custom blouse stitching and fall-pico finishing (get in touch for additional charges).
                 </span>
                 <span className="hidden md:inline">
-                  Share your measurements or a reference blouse over WhatsApp for complimentary fall-pico and made-to-measure tailoring.
+                  Share your measurements or a reference blouse over WhatsApp for made-to-measure blouse stitching and fall-pico finishing — get in touch for additional charges.
                 </span>
               </p>
             </div>

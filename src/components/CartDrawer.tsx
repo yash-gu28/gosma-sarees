@@ -8,6 +8,7 @@ import {
 } from "../data/sarees";
 import { useDialogModal } from "../hooks/useDialogModal";
 import { WhatsAppIcon } from "./Icons";
+import { SareeVisual } from "./SareeVisual";
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -55,9 +56,11 @@ export function CartDrawer({
 
     const lines = ["Hello Gomsa Sarees, I'd like to order:"];
     lineItems.forEach(({ item, saree, lineTotal }, position) => {
-      const tailoringLabel = item.tailoring ? " [With Fall-Pico & Custom Blouse]" : "";
+      const tailoringLabel = item.tailoring
+        ? " [With stitching / fall-pico inquiry — additional charges]"
+        : " [Saree & blouse material only]";
       lines.push(
-        `${position + 1}. ${saree.name} (${saree.code}, x${item.qty}) - ${formatINR(lineTotal)}${tailoringLabel}`
+        `${position + 1}. ${saree.name} (${saree.code} · ${saree.sareeColor}, Blouse: ${saree.blouseMaterial}, x${item.qty}) - ${formatINR(lineTotal)}${tailoringLabel}`
       );
     });
 
@@ -84,10 +87,18 @@ export function CartDrawer({
       <div className="flex flex-col min-h-full justify-between">
         <header className="flex items-center justify-between gap-gutter-md px-gutter-md md:px-gutter-lg py-gutter-md border-b border-light-outline-variant bg-light-surface">
           <div>
-            <h2 id="cart-drawer-title" data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface">
+            <h2
+              id="cart-drawer-title"
+              data-design-text-token="headline-md"
+              className="font-headline text-headline-md text-light-on-surface"
+            >
               Your Curated Bag
             </h2>
-            <p id="cart-drawer-count" data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
+            <p
+              id="cart-drawer-count"
+              data-design-text-token="body-sm"
+              className="font-body text-body-sm text-light-on-surface-variant"
+            >
               {totalItems === 1 ? "1 saree selected" : `${totalItems} sarees selected`}
             </p>
           </div>
@@ -105,15 +116,23 @@ export function CartDrawer({
         </header>
 
         {/* Cart Items List */}
-        <div id="cart-items-container" className="flex-1 p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+        <div
+          id="cart-items-container"
+          className="flex-1 p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md"
+        >
           {lineItems.length === 0 ? (
             <div className="py-8 md:py-10 text-center flex flex-col items-center gap-gutter-sm border border-dashed border-light-outline-variant rounded p-gutter-md md:p-gutter-lg">
-              <span className="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">
+              <span
+                className="material-symbols-outlined text-headline-lg text-light-on-surface-variant"
+                aria-hidden="true"
+              >
                 shopping_bag
               </span>
-              <p className="font-body text-body-md text-light-on-surface-variant">Your bag is currently empty.</p>
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                Your bag is currently empty.
+              </p>
               <p className="hidden md:block font-body text-body-sm text-light-on-surface-variant">
-                Add a saree from our curated lookbook to begin your WhatsApp order.
+                Add a saree from our curated collections to begin your WhatsApp order.
               </p>
             </div>
           ) : (
@@ -122,20 +141,26 @@ export function CartDrawer({
                 key={`${item.id}-${item.tailoring ? "tailored" : "standard"}`}
                 className="flex gap-gutter-sm md:gap-gutter-md p-gutter-sm rounded border border-light-outline-variant bg-light-surface"
               >
-                <img
-                  src={saree.image}
-                  alt={saree.name}
-                  className="w-16 h-20 md:w-20 md:h-24 object-cover rounded-sm shrink-0"
-                />
+                <div className="w-16 h-20 md:w-20 md:h-24 rounded-sm overflow-hidden shrink-0">
+                  <SareeVisual
+                    saree={saree}
+                    compact
+                    className="w-full h-full object-cover"
+                  />
+                </div>
                 <div className="flex-1 flex flex-col justify-between gap-1 md:gap-gutter-xs">
                   <div className="flex items-start justify-between gap-1 md:gap-gutter-xs">
                     <div>
-                      <span className="font-mono text-mono-sm text-light-primary">{saree.code}</span>
+                      <span className="font-mono text-mono-sm text-light-primary">
+                        {saree.code} · {saree.sareeColor}
+                      </span>
                       <h3 className="font-headline text-headline-sm text-light-on-surface leading-tight">
                         {saree.name}
                       </h3>
                       <p className="font-body text-body-sm text-light-on-surface-variant">
-                        {item.tailoring ? "With Fall-Pico & Blouse" : saree.fabric}
+                        {item.tailoring
+                          ? "Stitching / Fall-Pico inquiry (additional charges)"
+                          : `${saree.sareeMaterial} · ${saree.blouseMaterial} blouse`}
                       </p>
                     </div>
                     <button
@@ -181,7 +206,7 @@ export function CartDrawer({
           )}
         </div>
 
-        {/* Cart Footer: Customer Info + Subtotal + WhatsApp Checkout */}
+        {/* Cart Footer */}
         <footer className="p-gutter-md md:p-gutter-lg border-t border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm md:gap-gutter-md">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
             <div className="flex flex-col gap-1">
@@ -219,33 +244,43 @@ export function CartDrawer({
           </div>
 
           <div className="flex flex-col gap-1">
-            <label
-              htmlFor="cart-tailoring-notes"
-              className="sr-only md:not-sr-only font-label text-label-sm text-light-on-surface-variant"
-            >
-              Custom Tailoring Notes (Blouse / Fall-Pico)
-            </label>
-            <textarea
-              id="cart-tailoring-notes"
-              rows={2}
-              value={tailoringNotes}
-              onChange={(e) => setTailoringNotes(e.target.value)}
-              placeholder="Custom Tailoring Notes (Blouse / Fall-Pico)"
-              className="w-full rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm p-gutter-sm focus:border-light-primary focus:ring-light-primary"
-            />
+              <label
+                htmlFor="cart-tailoring-notes"
+                className="sr-only md:not-sr-only font-label text-label-sm text-light-on-surface-variant"
+              >
+                Stitching / Fall-Pico Notes (Additional Charges)
+              </label>
+              <textarea
+                id="cart-tailoring-notes"
+                rows={2}
+                value={tailoringNotes}
+                onChange={(e) => setTailoringNotes(e.target.value)}
+                placeholder="Optional: Note blouse stitching or fall-pico request (additional charges apply)"
+                className="w-full rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm p-gutter-sm focus:border-light-primary focus:ring-light-primary"
+              />
           </div>
 
           <div className="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-            <span data-design-text-token="title-md" className="font-title text-title-md text-light-on-surface">
+            <span
+              data-design-text-token="title-md"
+              className="font-title text-title-md text-light-on-surface"
+            >
               Estimated Subtotal
             </span>
-            <span id="cart-subtotal" data-design-text-token="headline-sm" className="font-headline text-headline-sm text-light-on-surface tabular-nums">
+            <span
+              id="cart-subtotal"
+              data-design-text-token="headline-sm"
+              className="font-headline text-headline-sm text-light-on-surface tabular-nums"
+            >
               {formatINR(subtotal)}
             </span>
           </div>
 
-          <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
-            No online payment required — send your selected bag to our studio on WhatsApp to confirm availability, shipping, and payment.
+          <p
+            data-design-text-token="body-sm"
+            className="font-body text-body-sm text-light-on-surface-variant"
+          >
+            Prices are for saree &amp; unstitched blouse material only (no stitching or fall-pico included). For stitching, get in touch on WhatsApp — additional charges apply.
           </p>
 
           <a

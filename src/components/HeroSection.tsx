@@ -20,7 +20,7 @@ export function HeroSection() {
               />
             </div>
             <span data-design-text-token="label-md" className="font-label text-label-md text-light-on-surface-variant">
-              Artisanal Handloom &amp; <span className="hidden md:inline">Studio </span>Tailoring
+              Diamond Chiffon &amp; <span className="hidden md:inline">Studio </span>Tailoring
             </span>
           </div>
 
@@ -35,7 +35,7 @@ export function HeroSection() {
             data-design-text-token="body-lg"
             className="font-body text-body-md md:text-body-lg text-light-on-surface-variant md:max-w-prose text-pretty"
           >
-            Every Gomsa saree is woven in small batches and finished to your measurements. Curate your bag below and send your order directly via WhatsApp for personal styling
+            Every Gomsa saree is crafted in fluid Diamond Chiffon with thoughtfully paired blouse fabrics and finished to your measurements. Curate your bag below and send your order directly via WhatsApp for personal styling
             <span className="hidden md:inline">, live drape videos,</span> and confirmation.
           </p>
 
@@ -77,7 +77,7 @@ export function HeroSection() {
           <div className="aspect-[4/3] w-full overflow-hidden rounded-none shadow-md">
             <img
               src={BRAND_IMAGES.heroEditorial}
-              alt="Model draped in a terracotta rust and antique gold Gomsa handloom silk saree beside a sunlit heritage arch"
+              alt="Featured Gomsa Sarees editorial drape beside a sunlit heritage arch"
               className="w-full h-full object-cover"
             />
           </div>

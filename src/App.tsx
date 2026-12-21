@@ -5,20 +5,15 @@ import {
   INITIAL_WISHLIST,
   NAV_CATEGORIES,
   SAREES,
+  type BlouseMaterial,
   type CartItem,
-  type FabricId,
   type NavCategorySlug,
-  type OccasionId,
   type Saree,
 } from "./data/sarees";
 import { Header } from "./components/Header";
 import { HeroSection } from "./components/HeroSection";
-import { ShopByFabricSection } from "./components/ShopByFabricSection";
 import { CollectionsSection } from "./components/CollectionsSection";
-import { ShopByOccasionSection } from "./components/ShopByOccasionSection";
 import { HeritageSection } from "./components/HeritageSection";
-import { PatronReviewsSection } from "./components/PatronReviewsSection";
-import { CommunityGallerySection } from "./components/CommunityGallerySection";
 import { ConciergeSection } from "./components/ConciergeSection";
 import { Footer } from "./components/Footer";
 import { CategoryListingPage } from "./components/CategoryListingPage";
@@ -87,8 +82,8 @@ export function App() {
   const [activeCategory, setActiveCategory] = useState<NavCategorySlug | null>(() =>
     getCategoryFromUrl()
   );
-  const [selectedFabric, setSelectedFabric] = useState<FabricId | null>(null);
-  const [selectedOccasion, setSelectedOccasion] = useState<OccasionId | null>(null);
+  const [selectedCollection, setSelectedCollection] = useState<NavCategorySlug>("all");
+  const [selectedBlouse, setSelectedBlouse] = useState<BlouseMaterial | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => loadInitialWishlist());
   const [quickViewSaree, setQuickViewSaree] = useState<Saree | null>(null);
@@ -128,17 +123,17 @@ export function App() {
       document.title = `${activeSaree.name} (${activeSaree.code}) — Gomsa Sarees (गोमसा)`;
       metaDesc?.setAttribute(
         "content",
-        `${activeSaree.name} — ${activeSaree.fabric} (${activeSaree.price}). ${activeSaree.description}`
+        `${activeSaree.name} — ${activeSaree.sareeMaterial} in ${activeSaree.sareeColor} (${activeSaree.price}). ${activeSaree.description}`
       );
     } else if (activeCategoryMeta) {
       document.title = `${activeCategoryMeta.title} — Gomsa Sarees (गोमसा)`;
       metaDesc?.setAttribute("content", activeCategoryMeta.subtitle);
     } else {
       document.title =
-        "Gomsa Sarees (गोमसा) — Handloom Banarasi, Kanjeevaram, Chanderi & Cotton Sarees";
+        "Gomsa Sarees (गोमसा) — Diamond Chiffon Sarees | OG Collection, Rangreza, Party Edit & Lehariya";
       metaDesc?.setAttribute(
         "content",
-        "Discover authentic Indian handloom sarees at Gomsa Sarees (गोमसा) — Pure Katan Banarasi, Mulberry Kanjeevaram, Chanderi Silk-Cotton, Bhagalpuri Tussar, Zardozi Organza, Yeola Paithani, Dhakai Jamdani & Mangalgiri cotton drapes with bespoke blouse tailoring and personal WhatsApp concierge."
+        "Explore Gomsa Sarees (गोमसा) — Diamond Chiffon sarees across The OG Collection, Rangreza, Party Edit, and Lehariya Season with custom blouse tailoring and personal WhatsApp concierge."
       );
     }
   }, [activeSaree, activeCategoryMeta]);
@@ -202,25 +197,9 @@ export function App() {
     }
   }, [activeCategory, navigateHomeSection]);
 
-  const handleSelectFabric = useCallback(
-    (fabricId: FabricId | null) => {
-      setSelectedFabric(fabricId);
-      navigateHomeSection("collections");
-    },
-    [navigateHomeSection]
-  );
-
-  const handleSelectOccasion = useCallback(
-    (occasionId: OccasionId | null) => {
-      setSelectedOccasion(occasionId);
-      navigateHomeSection("collections");
-    },
-    [navigateHomeSection]
-  );
-
   const handleClearExtraFilters = useCallback(() => {
-    setSelectedFabric(null);
-    setSelectedOccasion(null);
+    setSelectedCollection("all");
+    setSelectedBlouse(null);
     setSearchQuery("");
   }, []);
 
@@ -296,7 +275,9 @@ export function App() {
   const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
 
   const relatedSarees = activeSaree
-    ? SAREES.filter((s) => s.id !== activeSaree.id).slice(0, 4)
+    ? SAREES.filter(
+        (s) => s.id !== activeSaree.id && s.collectionSlug === activeSaree.collectionSlug
+      ).slice(0, 4)
     : [];
 
   return (
@@ -341,32 +322,21 @@ export function App() {
           ) : (
             <>
               <HeroSection />
-              <ShopByFabricSection
-                selectedFabric={selectedFabric}
-                onSelectFabric={handleSelectFabric}
-              />
               <CollectionsSection
                 sarees={SAREES}
-                selectedFabric={selectedFabric}
-                selectedOccasion={selectedOccasion}
+                selectedCollection={selectedCollection}
+                selectedBlouse={selectedBlouse}
                 searchQuery={searchQuery}
                 wishlistIds={wishlistIds}
+                onSelectCollection={setSelectedCollection}
+                onSelectBlouse={setSelectedBlouse}
                 onClearExtraFilters={handleClearExtraFilters}
-                onClearFabric={() => setSelectedFabric(null)}
-                onClearOccasion={() => setSelectedOccasion(null)}
-                onClearSearch={() => setSearchQuery("")}
                 onShopAll={() => openCategoryPage("all")}
                 onToggleWishlist={toggleWishlist}
                 onSelectSaree={openSareeDetail}
                 onAddToCart={handleCardAddToCart}
               />
-              <ShopByOccasionSection
-                selectedOccasion={selectedOccasion}
-                onSelectOccasion={handleSelectOccasion}
-              />
               <HeritageSection />
-              <PatronReviewsSection />
-              <CommunityGallerySection />
               <ConciergeSection />
             </>
           )}
@@ -410,5 +380,3 @@ export function App() {
     </>
   );
 }
-
-export default App;

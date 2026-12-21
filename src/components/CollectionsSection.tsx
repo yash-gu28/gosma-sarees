@@ -1,21 +1,22 @@
 import {
-  FABRIC_OPTIONS,
-  OCCASION_OPTIONS,
-  type FabricId,
-  type OccasionId,
+  BLOUSE_MATERIALS,
+  NAV_CATEGORIES,
+  SAREE_MATERIAL,
+  type BlouseMaterial,
+  type NavCategorySlug,
   type Saree,
 } from "../data/sarees";
+import { SareeVisual } from "./SareeVisual";
 
 interface CollectionsSectionProps {
   sarees: Saree[];
-  selectedFabric: FabricId | null;
-  selectedOccasion: OccasionId | null;
+  selectedCollection: NavCategorySlug;
+  selectedBlouse: BlouseMaterial | null;
   searchQuery: string;
   wishlistIds: string[];
+  onSelectCollection: (slug: NavCategorySlug) => void;
+  onSelectBlouse: (material: BlouseMaterial | null) => void;
   onClearExtraFilters: () => void;
-  onClearFabric: () => void;
-  onClearOccasion: () => void;
-  onClearSearch: () => void;
   onShopAll: () => void;
   onToggleWishlist: (sareeId: string) => void;
   onSelectSaree: (saree: Saree) => void;
@@ -24,14 +25,13 @@ interface CollectionsSectionProps {
 
 export function CollectionsSection({
   sarees,
-  selectedFabric,
-  selectedOccasion,
+  selectedCollection,
+  selectedBlouse,
   searchQuery,
   wishlistIds,
+  onSelectCollection,
+  onSelectBlouse,
   onClearExtraFilters,
-  onClearFabric,
-  onClearOccasion,
-  onClearSearch,
   onShopAll,
   onToggleWishlist,
   onSelectSaree,
@@ -40,32 +40,48 @@ export function CollectionsSection({
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
   const filteredSarees = sarees.filter((saree) => {
-    if (selectedFabric && saree.fabricId !== selectedFabric) return false;
-    if (selectedOccasion && !saree.occasions.includes(selectedOccasion)) return false;
+    if (selectedCollection !== "all" && saree.collectionSlug !== selectedCollection) {
+      return false;
+    }
+    if (selectedBlouse && saree.blouseMaterial !== selectedBlouse) {
+      return false;
+    }
     if (trimmedQuery) {
-      const searchable = `${saree.name} ${saree.code} ${saree.fabric} ${saree.description}`.toLowerCase();
+      const searchable = `${saree.name} ${saree.code} ${saree.collectionLabel} ${saree.sareeColor} ${saree.blouseMaterial} ${saree.workDescription} ${saree.sareeMaterial}`.toLowerCase();
       if (!searchable.includes(trimmedQuery)) return false;
     }
     return true;
   });
 
-  const activeFabricObj = FABRIC_OPTIONS.find((f) => f.id === selectedFabric);
-  const activeOccasionObj = OCCASION_OPTIONS.find((o) => o.id === selectedOccasion);
-  const hasExtraFilters = Boolean(selectedFabric || selectedOccasion || trimmedQuery);
+  const hasExtraFilters = Boolean(
+    selectedCollection !== "all" || selectedBlouse || trimmedQuery
+  );
 
   return (
-    <section id="collections" className="py-gutter-xl md:py-section border-b border-light-outline-variant">
+    <section
+      id="collections"
+      className="py-gutter-xl md:py-section border-b border-light-outline-variant"
+    >
       <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg md:gap-gutter-xl">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
           <div className="flex flex-col gap-gutter-xs">
+            <span
+              data-design-text-token="label-md"
+              className="font-label text-label-md text-light-primary uppercase tracking-wider"
+            >
+              {SAREE_MATERIAL} · 4 Collections
+            </span>
             <h2
               data-design-text-token="display-md"
               className="font-headline text-display-md-mobile md:text-display-md text-light-on-surface"
             >
-              Trending Sarees
+              Curated Collections
             </h2>
-            <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
-              Most-loved heirloom drapes chosen by our patrons this season.
+            <p
+              data-design-text-token="body-sm"
+              className="font-body text-body-sm text-light-on-surface-variant"
+            >
+              All sarees in {SAREE_MATERIAL} with distinct blouse materials. Prices cover saree &amp; blouse material only (no stitching or fall-pico included; with stitching, get in touch for additional charges).
             </p>
           </div>
 
@@ -74,76 +90,113 @@ export function CollectionsSection({
             onClick={onShopAll}
             className="self-start sm:self-auto inline-flex items-center gap-1 font-label text-label-md md:text-label-lg text-light-primary hover:text-terracotta transition-colors duration-state-change ease-state-change"
           >
-            <span>Shop All Sarees</span>
+            <span>View Full Catalog ({sarees.length})</span>
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               arrow_forward
             </span>
           </button>
         </div>
 
-        {/* Active Search / Fabric / Occasion Filter Chips */}
+        {/* Collection Tabs */}
+        <div className="flex flex-col gap-gutter-sm">
+          <div
+            role="tablist"
+            aria-label="Saree collections"
+            className="flex flex-wrap items-center gap-gutter-xs sm:gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm"
+          >
+            {NAV_CATEGORIES.map((cat) => {
+              const count =
+                cat.slug === "all"
+                  ? sarees.length
+                  : sarees.filter((s) => s.collectionSlug === cat.slug).length;
+              const isSelected = selectedCollection === cat.slug;
+              return (
+                <button
+                  key={cat.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => onSelectCollection(cat.slug)}
+                  className={`px-3.5 py-2 rounded-full font-label text-label-md transition-colors duration-state-change border ${
+                    isSelected
+                      ? "bg-light-primary text-light-on-primary border-light-primary"
+                      : "bg-light-surface-container-low text-light-on-surface border-light-outline-variant hover:border-light-primary hover:text-light-primary"
+                  }`}
+                >
+                  {cat.navLabel}{" "}
+                  <span className="font-mono text-mono-sm opacity-80">({count})</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Blouse Material Filter Pills */}
+          <div className="flex flex-wrap items-center gap-gutter-xs">
+            <span className="font-mono text-mono-sm text-light-on-surface-variant uppercase mr-1">
+              Blouse:
+            </span>
+            <button
+              type="button"
+              onClick={() => onSelectBlouse(null)}
+              className={`px-2.5 py-1 rounded border font-label text-label-sm transition-colors duration-state-change ${
+                selectedBlouse === null
+                  ? "border-light-primary bg-light-primary-container text-light-primary"
+                  : "border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:border-light-primary"
+              }`}
+            >
+              All
+            </button>
+            {BLOUSE_MATERIALS.map((material) => {
+              const isSelected = selectedBlouse === material;
+              return (
+                <button
+                  key={material}
+                  type="button"
+                  onClick={() => onSelectBlouse(isSelected ? null : material)}
+                  className={`px-2.5 py-1 rounded border font-label text-label-sm transition-colors duration-state-change ${
+                    isSelected
+                      ? "border-light-primary bg-light-primary-container text-light-primary"
+                      : "border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:border-light-primary"
+                  }`}
+                >
+                  {material}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Active Search / Filter Summary */}
         {hasExtraFilters && (
           <div className="flex flex-wrap items-center gap-gutter-xs md:gap-gutter-sm -mt-gutter-sm">
             <span className="font-body text-body-sm text-light-on-surface-variant">
-              Showing {filteredSarees.length} {filteredSarees.length === 1 ? "saree" : "sarees"}:
+              Showing {filteredSarees.length} {filteredSarees.length === 1 ? "saree" : "sarees"}
+              {trimmedQuery ? ` for “${searchQuery.trim()}”` : ""}
             </span>
-            {activeFabricObj && (
-              <button
-                type="button"
-                onClick={onClearFabric}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-light-primary bg-light-surface-container-low font-label text-label-sm text-light-primary"
-              >
-                <span>Fabric: {activeFabricObj.name}</span>
-                <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
-                  close
-                </span>
-              </button>
-            )}
-            {activeOccasionObj && (
-              <button
-                type="button"
-                onClick={onClearOccasion}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-light-primary bg-light-surface-container-low font-label text-label-sm text-light-primary"
-              >
-                <span>Occasion: {activeOccasionObj.name}</span>
-                <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
-                  close
-                </span>
-              </button>
-            )}
-            {trimmedQuery && (
-              <button
-                type="button"
-                onClick={onClearSearch}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-light-primary bg-light-surface-container-low font-label text-label-sm text-light-primary"
-              >
-                <span>Search: &ldquo;{searchQuery.trim()}&rdquo;</span>
-                <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
-                  close
-                </span>
-              </button>
-            )}
             <button
               type="button"
               onClick={onClearExtraFilters}
-              className="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary underline ml-1"
+              className="font-label text-label-sm text-light-primary hover:underline ml-1"
             >
-              Clear all
+              Reset filters
             </button>
           </div>
         )}
 
-        {/* Trending Sarees 4x2 Grid (2-col mobile, 4-col desktop) */}
+        {/* Saree Grid */}
         {filteredSarees.length === 0 ? (
           <div className="py-12 text-center flex flex-col items-center gap-gutter-sm border border-dashed border-light-outline-variant rounded bg-light-surface-container-low p-gutter-lg">
-            <span className="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">
+            <span
+              className="material-symbols-outlined text-headline-lg text-light-primary"
+              aria-hidden="true"
+            >
               search_off
             </span>
             <p className="font-headline text-headline-sm text-light-on-surface">
               No matching sarees found
             </p>
             <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
-              Try clearing a fabric, occasion, or search filter to explore all curated Gomsa drapes.
+              Try clearing your collection, blouse material, or search filter to explore all 41 sarees.
             </p>
             <button
               type="button"
@@ -160,9 +213,6 @@ export function CollectionsSection({
           >
             {filteredSarees.map((saree) => {
               const isWishlisted = wishlistIds.includes(saree.id);
-              const badgeLabel = saree.discountPercent
-                ? `${saree.discountPercent}% OFF`
-                : saree.tag;
               return (
                 <article
                   key={saree.id}
@@ -180,16 +230,15 @@ export function CollectionsSection({
                         className="w-full h-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
                         aria-label={`View details for ${saree.name}`}
                       >
-                        <img
-                          src={saree.image}
-                          alt={`${saree.name} — ${saree.fabric}`}
+                        <SareeVisual
+                          saree={saree}
                           className="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
                         />
                       </button>
 
-                      {/* Top-left badge */}
+                      {/* Top-left collection badge */}
                       <span className="pointer-events-none absolute top-2 left-2 px-2 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">
-                        {badgeLabel}
+                        {saree.collectionLabel}
                       </span>
 
                       {/* Top-right wishlist heart toggle */}
@@ -197,7 +246,11 @@ export function CollectionsSection({
                         type="button"
                         onClick={() => onToggleWishlist(saree.id)}
                         aria-pressed={isWishlisted}
-                        aria-label={isWishlisted ? `Remove ${saree.name} from wishlist` : `Save ${saree.name} to wishlist`}
+                        aria-label={
+                          isWishlisted
+                            ? `Remove ${saree.name} from wishlist`
+                            : `Save ${saree.name} to wishlist`
+                        }
                         className="absolute top-2 right-2 w-8 h-8 rounded-full bg-light-surface-container-low/95 border border-light-outline-variant flex items-center justify-center hover:border-light-primary transition-colors duration-state-change"
                       >
                         <span
@@ -213,6 +266,12 @@ export function CollectionsSection({
                     </div>
 
                     <header className="flex flex-col gap-1 px-0.5">
+                      <span
+                        data-design-text-token="mono-sm"
+                        className="font-mono text-mono-sm text-light-primary truncate"
+                      >
+                        {saree.code} · {saree.sareeColor}
+                      </span>
                       <button
                         type="button"
                         onClick={() => onSelectSaree(saree)}
@@ -225,18 +284,21 @@ export function CollectionsSection({
                           {saree.name}
                         </h3>
                       </button>
-                      <div className="flex flex-wrap items-baseline gap-gutter-xs">
+                      <p className="font-body text-body-sm text-light-on-surface-variant">
+                        Blouse: {saree.blouseMaterial}
+                      </p>
+                      {saree.workDescription && (
+                        <p className="font-body text-body-sm text-light-on-surface-variant/90 line-clamp-2">
+                          Work: {saree.workDescription}
+                        </p>
+                      )}
+                      <div className="pt-0.5">
                         <span
                           data-design-text-token="body-md"
-                          className="font-body text-body-md text-light-primary tabular-nums"
+                          className="font-body text-body-md font-medium text-light-primary tabular-nums"
                         >
                           {saree.price}
                         </span>
-                        {saree.originalPrice && (
-                          <span className="font-body text-body-sm text-light-on-surface-variant/70 line-through tabular-nums">
-                            {saree.originalPrice}
-                          </span>
-                        )}
                       </div>
                     </header>
                   </div>
@@ -251,7 +313,10 @@ export function CollectionsSection({
                       <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                         shopping_bag
                       </span>
-                      <span data-design-text-token="label-lg" className="font-label text-label-md md:text-label-lg">
+                      <span
+                        data-design-text-token="label-lg"
+                        className="font-label text-label-md md:text-label-lg"
+                      >
                         Add to Cart
                       </span>
                     </button>

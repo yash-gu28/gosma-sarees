@@ -3,7 +3,7 @@ export function ConciergeSection() {
     {
       step: "Step 01",
       mobileTitle: "Pick your saree & add to bag",
-      mobileBody: "Select weaves from our lookbook and note any fall-pico or blouse preferences.",
+      mobileBody: "Select your saree & blouse material and note if you'd like stitching or fall-pico (additional charges apply).",
       desktopTitle: "Pick your saree or share a reference",
       desktopBody:
         "Select any weave from our lookbook or tap WhatsApp to send us a colour palette, occasion, or heirloom reference photo.",
@@ -14,7 +14,7 @@ export function ConciergeSection() {
       mobileBody: "Tap Place Order on WhatsApp to share your itemized bag for live photos & confirmation.",
       desktopTitle: "Connect on WhatsApp for live photos & confirmation",
       desktopBody:
-        "Our studio shares natural-light videos, pallu close-ups, and discusses custom blouse or fall-pico preferences with you live.",
+        "Our studio shares natural-light videos, work close-ups, and shares pricing for optional blouse stitching or fall-pico finishing (additional charges apply).",
     },
     {
       step: "Step 03",

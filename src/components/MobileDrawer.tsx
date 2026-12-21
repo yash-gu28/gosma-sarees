@@ -17,10 +17,8 @@ export function MobileDrawer({
   const dialogRef = useDialogModal(isOpen, onClose);
 
   const sectionLinks = [
-    { id: "fabrics", label: "Shop by Fabric" },
-    { id: "occasions", label: "Shop by Occasion" },
-    { id: "heritage", label: "Craft & Heritage" },
-    { id: "patrons", label: "Words from Our Patrons" },
+    { id: "collections", label: "Curated Collections" },
+    { id: "heritage", label: "Craft & Tailoring" },
     { id: "concierge", label: "WhatsApp Concierge" },
   ];
 

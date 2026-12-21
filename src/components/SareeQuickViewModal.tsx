@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Saree } from "../data/sarees";
 import { useDialogModal } from "../hooks/useDialogModal";
+import { SareeVisual } from "./SareeVisual";
 
 interface SareeQuickViewModalProps {
   saree: Saree | null;
@@ -26,6 +27,7 @@ export function SareeQuickViewModal({
   }, [saree?.id]);
 
   const currentAngle = saree ? saree.angles[selectedAngleIdx] ?? saree.angles[0] : null;
+  const hasMultipleAngles = Boolean(saree && saree.image && saree.angles.length > 1);
 
   return (
     <dialog
@@ -39,13 +41,13 @@ export function SareeQuickViewModal({
       {...({ closedby: "any" } as Record<string, string>)}
       className="w-[95vw] max-w-md md:max-w-4xl rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface p-0 backdrop:bg-espresso/50"
     >
-      {saree && currentAngle && (
+      {saree && (
         <div className="grid grid-cols-1 md:grid-cols-12">
           {/* Left Gallery Column */}
           <div className="md:col-span-6 p-gutter-md md:p-gutter-lg bg-light-surface-container flex flex-col gap-gutter-sm md:gap-gutter-md border-b md:border-b-0 md:border-r border-light-outline-variant">
             <div className="flex md:hidden items-center justify-between gap-gutter-sm">
               <span className="font-mono text-mono-sm text-light-primary">
-                {saree.code} · {saree.fabric}
+                {saree.code} · {saree.collectionLabel}
               </span>
               <button
                 type="button"
@@ -60,32 +62,43 @@ export function SareeQuickViewModal({
             </div>
 
             <div className="aspect-[3/4] w-full overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface-container-low">
-              <img
-                id="modal-main-image"
-                src={currentAngle.src}
-                alt={`${saree.name} — ${currentAngle.label}`}
+              <SareeVisual
+                saree={saree}
+                src={currentAngle?.src}
+                alt={`${saree.name} — ${saree.sareeColor}`}
                 className="w-full h-full object-cover"
               />
             </div>
 
-            <div id="modal-angles" className="grid grid-cols-3 gap-gutter-xs md:gap-gutter-sm">
-              {saree.angles.map((angle, idx) => {
-                const isSelected = idx === selectedAngleIdx;
-                return (
-                  <button
-                    key={angle.label}
-                    type="button"
-                    onClick={() => setSelectedAngleIdx(idx)}
-                    className={`angle-btn flex flex-col items-center gap-1 p-1 rounded border bg-light-surface-container-low hover:opacity-100 ${
-                      isSelected ? "border-light-primary" : "border-light-outline-variant opacity-80"
-                    }`}
-                  >
-                    <img src={angle.src} alt={angle.label} className="w-full h-14 md:h-16 object-cover rounded-sm" />
-                    <span className="font-label text-label-sm text-light-on-surface">{angle.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            {hasMultipleAngles && (
+              <div id="modal-angles" className="grid grid-cols-3 gap-gutter-xs md:gap-gutter-sm">
+                {saree.angles.map((angle, idx) => {
+                  const isSelected = idx === selectedAngleIdx;
+                  return (
+                    <button
+                      key={angle.label}
+                      type="button"
+                      onClick={() => setSelectedAngleIdx(idx)}
+                      className={`angle-btn flex flex-col items-center gap-1 p-1 rounded border bg-light-surface-container-low hover:opacity-100 ${
+                        isSelected
+                          ? "border-light-primary"
+                          : "border-light-outline-variant opacity-80"
+                      }`}
+                    >
+                      <SareeVisual
+                        saree={saree}
+                        src={angle.src}
+                        alt={angle.label}
+                        className="w-full h-14 md:h-16 object-cover rounded-sm"
+                      />
+                      <span className="font-label text-label-sm text-light-on-surface">
+                        {angle.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Right Details Column */}
@@ -98,7 +111,7 @@ export function SareeQuickViewModal({
                     data-design-text-token="mono-sm"
                     className="hidden md:inline font-mono text-mono-sm text-light-primary"
                   >
-                    {saree.code} · {saree.fabric}
+                    {saree.code} · {saree.collectionLabel}
                   </span>
                   <h2
                     id="modal-saree-title"
@@ -109,7 +122,7 @@ export function SareeQuickViewModal({
                   </h2>
                   <p
                     data-design-text-token="title-md"
-                    className="md:hidden font-title text-title-md text-light-on-surface tabular-nums mt-1"
+                    className="md:hidden font-title text-title-md text-light-primary tabular-nums mt-1"
                   >
                     {saree.price}
                   </p>
@@ -130,9 +143,12 @@ export function SareeQuickViewModal({
               <p
                 id="modal-saree-price"
                 data-design-text-token="title-lg"
-                className="hidden md:block font-title text-title-lg text-light-on-surface tabular-nums"
+                className="hidden md:block font-title text-title-lg text-light-primary tabular-nums"
               >
                 {saree.price}
+              </p>
+              <p className="font-body text-body-sm text-light-on-surface-variant">
+                Saree &amp; blouse material price (no stitching or fall-pico included).
               </p>
 
               <p
@@ -146,28 +162,38 @@ export function SareeQuickViewModal({
               <dl className="grid grid-cols-1 gap-gutter-xs md:gap-gutter-sm py-gutter-sm md:py-gutter-md border-y border-light-outline-variant">
                 <div className="flex justify-between gap-gutter-sm md:gap-gutter-md">
                   <dt className="font-body text-body-sm text-light-on-surface-variant">
-                    <span className="md:hidden">Fabric</span>
-                    <span className="hidden md:inline">Weave &amp; Fabric</span>
+                    Saree Material
                   </dt>
-                  <dd id="modal-saree-fabric" className="font-body text-body-sm text-light-on-surface text-right">
-                    {saree.fabric}
+                  <dd className="font-body text-body-sm text-light-on-surface text-right">
+                    {saree.sareeMaterial}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-gutter-sm md:gap-gutter-md">
                   <dt className="font-body text-body-sm text-light-on-surface-variant">
-                    <span className="md:hidden">Blouse</span>
-                    <span className="hidden md:inline">Blouse Piece</span>
+                    Saree Color
                   </dt>
-                  <dd id="modal-saree-blouse" className="font-body text-body-sm text-light-on-surface text-right">
-                    {saree.blouse}
+                  <dd className="font-body text-body-sm text-light-on-surface text-right">
+                    {saree.sareeColor}
                   </dd>
                 </div>
-                <div className="hidden md:flex justify-between gap-gutter-md">
-                  <dt className="font-body text-body-sm text-light-on-surface-variant">Care Notes</dt>
-                  <dd id="modal-saree-care" className="font-body text-body-sm text-light-on-surface text-right">
-                    {saree.care}
+                <div className="flex justify-between gap-gutter-sm md:gap-gutter-md">
+                  <dt className="font-body text-body-sm text-light-on-surface-variant">
+                    Blouse Material
+                  </dt>
+                  <dd className="font-body text-body-sm text-light-on-surface text-right">
+                    {saree.blouseMaterial}
                   </dd>
                 </div>
+                {saree.workDescription && (
+                  <div className="flex justify-between gap-gutter-sm md:gap-gutter-md">
+                    <dt className="font-body text-body-sm text-light-on-surface-variant">
+                      Work
+                    </dt>
+                    <dd className="font-body text-body-sm text-light-on-surface text-right">
+                      {saree.workDescription}
+                    </dd>
+                  </div>
+                )}
               </dl>
 
               <div className="flex items-start gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant bg-light-surface">
@@ -182,7 +208,7 @@ export function SareeQuickViewModal({
                   htmlFor="modal-tailoring-toggle"
                   className="font-body text-body-sm text-light-on-surface cursor-pointer select-none"
                 >
-                  Include complimentary Fall-Pico &amp; Custom Blouse Tailoring request
+                  With stitching / fall-pico — get in touch (additional charges apply)
                 </label>
               </div>
             </div>

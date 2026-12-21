@@ -1,17 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  COLOR_SWATCH_FILTERS,
-  FABRIC_OPTIONS,
-  OCCASION_OPTIONS,
-  WEAVE_TYPE_FILTERS,
+  BLOUSE_MATERIALS,
+  NAV_CATEGORIES,
+  SAREE_MATERIAL,
   formatINR,
+  type BlouseMaterial,
   type CategoryPageMeta,
-  type ColorFamily,
-  type FabricId,
-  type OccasionId,
+  type CollectionSlug,
   type Saree,
-  type WeaveType,
 } from "../data/sarees";
+import { SareeVisual } from "./SareeVisual";
 
 interface CategoryListingPageProps {
   categoryMeta: CategoryPageMeta;
@@ -24,19 +22,10 @@ interface CategoryListingPageProps {
   onToggleWishlist: (sareeId: string) => void;
 }
 
-type SortOption = "popularity" | "price-asc" | "price-desc" | "newest";
+type SortOption = "order" | "price-asc" | "price-desc";
 
-const FABRIC_FILTER_ITEMS: { id: FabricId; label: string }[] = [
-  { id: "banarasi", label: "Banarasi Katan" },
-  { id: "kanjeevaram", label: "Kanjeevaram Silk" },
-  { id: "chanderi", label: "Chanderi Silk-Cotton" },
-  { id: "tussar", label: "Raw Tussar Silk" },
-  { id: "organza", label: "Silk Organza" },
-  { id: "paithani", label: "Yeola Paithani" },
-  { id: "cotton", label: "Handloom Cotton" },
-];
-
-const DISCOUNT_OPTIONS = [10, 15, 20];
+const MAX_CATALOG_PRICE = 24500;
+const MIN_CATALOG_PRICE = 8500;
 
 export function CategoryListingPage({
   categoryMeta,
@@ -48,50 +37,45 @@ export function CategoryListingPage({
   onAddToCart,
   onToggleWishlist,
 }: CategoryListingPageProps) {
-  const [selectedFabrics, setSelectedFabrics] = useState<FabricId[]>([]);
-  const [selectedColor, setSelectedColor] = useState<ColorFamily | null>(null);
-  const [maxPrice, setMaxPrice] = useState<number>(45000);
-  const [selectedOccasions, setSelectedOccasions] = useState<OccasionId[]>([]);
-  const [selectedWeaves, setSelectedWeaves] = useState<WeaveType[]>([]);
-  const [minDiscount, setMinDiscount] = useState<number | null>(null);
-  const [sortBy, setSortBy] = useState<SortOption>("popularity");
+  const [selectedCollections, setSelectedCollections] = useState<CollectionSlug[]>([]);
+  const [selectedBlouses, setSelectedBlouses] = useState<BlouseMaterial[]>([]);
+  const [maxPrice, setMaxPrice] = useState<number>(MAX_CATALOG_PRICE);
+  const [sortBy, setSortBy] = useState<SortOption>("order");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  // Reset sidebar filters when switching top-level category (New Arrivals / Silk / Cotton / Bridal / Festive / Sale)
   useEffect(() => {
-    setSelectedFabrics([]);
-    setSelectedColor(null);
-    setMaxPrice(45000);
-    setSelectedOccasions([]);
-    setSelectedWeaves([]);
-    setMinDiscount(null);
-    setSortBy("popularity");
+    setSelectedCollections([]);
+    setSelectedBlouses([]);
+    setMaxPrice(MAX_CATALOG_PRICE);
+    setSortBy("order");
     setMobileFiltersOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [categoryMeta.slug]);
 
   const baseCategorySarees = useMemo(() => {
     if (categoryMeta.slug === "all") return allSarees;
-    return allSarees.filter((s) => s.navCollections.includes(categoryMeta.slug));
+    return allSarees.filter((s) => s.collectionSlug === categoryMeta.slug);
   }, [allSarees, categoryMeta.slug]);
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
   const filteredAndSortedSarees = useMemo(() => {
     const filtered = baseCategorySarees.filter((saree) => {
-      if (selectedFabrics.length > 0 && !selectedFabrics.includes(saree.fabricId)) return false;
-      if (selectedColor && saree.colorFamily !== selectedColor) return false;
-      if (saree.priceNum > maxPrice) return false;
       if (
-        selectedOccasions.length > 0 &&
-        !saree.occasions.some((occ) => selectedOccasions.includes(occ))
+        selectedCollections.length > 0 &&
+        !selectedCollections.includes(saree.collectionSlug)
       ) {
         return false;
       }
-      if (selectedWeaves.length > 0 && !selectedWeaves.includes(saree.weaveType)) return false;
-      if (minDiscount !== null && (saree.discountPercent ?? 0) < minDiscount) return false;
+      if (
+        selectedBlouses.length > 0 &&
+        !selectedBlouses.includes(saree.blouseMaterial)
+      ) {
+        return false;
+      }
+      if (saree.priceNum > maxPrice) return false;
       if (trimmedQuery) {
-        const searchable = `${saree.name} ${saree.code} ${saree.fabric} ${saree.description}`.toLowerCase();
+        const searchable = `${saree.name} ${saree.code} ${saree.collectionLabel} ${saree.sareeColor} ${saree.blouseMaterial} ${saree.workDescription} ${saree.sareeMaterial}`.toLowerCase();
         if (!searchable.includes(trimmedQuery)) return false;
       }
       return true;
@@ -102,59 +86,46 @@ export function CategoryListingPage({
       sorted.sort((a, b) => a.priceNum - b.priceNum);
     } else if (sortBy === "price-desc") {
       sorted.sort((a, b) => b.priceNum - a.priceNum);
-    } else if (sortBy === "newest") {
-      sorted.sort((a, b) => Number(Boolean(b.isNewArrival)) - Number(Boolean(a.isNewArrival)));
     } else {
-      sorted.sort((a, b) => a.popularityRank - b.popularityRank);
+      sorted.sort((a, b) => a.displayOrder - b.displayOrder);
     }
 
     return sorted;
   }, [
     baseCategorySarees,
-    selectedFabrics,
-    selectedColor,
+    selectedCollections,
+    selectedBlouses,
     maxPrice,
-    selectedOccasions,
-    selectedWeaves,
-    minDiscount,
     trimmedQuery,
     sortBy,
   ]);
 
   const hasActiveFilters =
-    selectedFabrics.length > 0 ||
-    selectedColor !== null ||
-    maxPrice < 45000 ||
-    selectedOccasions.length > 0 ||
-    selectedWeaves.length > 0 ||
-    minDiscount !== null;
+    selectedCollections.length > 0 ||
+    selectedBlouses.length > 0 ||
+    maxPrice < MAX_CATALOG_PRICE;
 
   const clearAllFilters = () => {
-    setSelectedFabrics([]);
-    setSelectedColor(null);
-    setMaxPrice(45000);
-    setSelectedOccasions([]);
-    setSelectedWeaves([]);
-    setMinDiscount(null);
+    setSelectedCollections([]);
+    setSelectedBlouses([]);
+    setMaxPrice(MAX_CATALOG_PRICE);
   };
 
-  const toggleFabric = (id: FabricId) => {
-    setSelectedFabrics((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+  const toggleCollection = (slug: CollectionSlug) => {
+    setSelectedCollections((prev) =>
+      prev.includes(slug) ? prev.filter((item) => item !== slug) : [...prev, slug]
     );
   };
 
-  const toggleOccasion = (id: OccasionId) => {
-    setSelectedOccasions((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+  const toggleBlouse = (material: BlouseMaterial) => {
+    setSelectedBlouses((prev) =>
+      prev.includes(material) ? prev.filter((item) => item !== material) : [...prev, material]
     );
   };
 
-  const toggleWeave = (weave: WeaveType) => {
-    setSelectedWeaves((prev) =>
-      prev.includes(weave) ? prev.filter((item) => item !== weave) : [...prev, weave]
-    );
-  };
+  const collectionChoices = NAV_CATEGORIES.filter(
+    (c): c is typeof c & { slug: CollectionSlug } => c.slug !== "all"
+  );
 
   const renderFilterPanel = () => (
     <div className="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-lg">
@@ -171,58 +142,83 @@ export function CategoryListingPage({
         )}
       </div>
 
-      {/* Fabric */}
+      {/* Saree Fabric Info */}
+      <div className="flex flex-col gap-1 pb-gutter-sm border-b border-light-outline-variant">
+        <span className="font-mono text-mono-sm text-light-primary uppercase">
+          Saree Material
+        </span>
+        <span className="font-body text-body-sm text-light-on-surface">
+          {SAREE_MATERIAL} (All Sarees)
+        </span>
+      </div>
+
+      {/* Collection filter when viewing All */}
+      {categoryMeta.slug === "all" && (
+        <div className="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant">
+          <h3 className="font-label text-label-md text-light-on-surface mb-1">
+            Collection
+          </h3>
+          {collectionChoices.map((col) => {
+            const count = baseCategorySarees.filter(
+              (s) => s.collectionSlug === col.slug
+            ).length;
+            const checked = selectedCollections.includes(col.slug);
+            return (
+              <label
+                key={col.slug}
+                className="flex items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-surface-variant cursor-pointer py-0.5"
+              >
+                <span className="inline-flex items-center gap-gutter-xs">
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => toggleCollection(col.slug)}
+                    className="rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
+                  />
+                  <span className={checked ? "text-light-on-surface" : ""}>
+                    {col.navLabel}
+                  </span>
+                </span>
+                <span className="font-mono text-mono-sm text-light-on-surface-variant/80">
+                  ({count})
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Blouse Material */}
       <div className="flex flex-col gap-gutter-xs">
-        <h3 className="font-label text-label-md text-light-on-surface mb-1">Fabric</h3>
-        {FABRIC_FILTER_ITEMS.map((item) => {
-          const count = baseCategorySarees.filter((s) => s.fabricId === item.id).length;
-          const fabricMeta = FABRIC_OPTIONS.find((f) => f.id === item.id);
-          const label = fabricMeta ? `${item.label}` : item.label;
-          const checked = selectedFabrics.includes(item.id);
+        <h3 className="font-label text-label-md text-light-on-surface mb-1">
+          Blouse Material
+        </h3>
+        {BLOUSE_MATERIALS.map((material) => {
+          const count = baseCategorySarees.filter(
+            (s) => s.blouseMaterial === material
+          ).length;
+          if (count === 0) return null;
+          const checked = selectedBlouses.includes(material);
           return (
             <label
-              key={item.id}
+              key={material}
               className="flex items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-surface-variant cursor-pointer py-0.5"
             >
               <span className="inline-flex items-center gap-gutter-xs">
                 <input
                   type="checkbox"
                   checked={checked}
-                  onChange={() => toggleFabric(item.id)}
+                  onChange={() => toggleBlouse(material)}
                   className="rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
                 />
-                <span className={checked ? "text-light-on-surface" : ""}>{label}</span>
+                <span className={checked ? "text-light-on-surface" : ""}>{material}</span>
               </span>
-              <span className="font-mono text-mono-sm text-light-on-surface-variant/80">({count})</span>
+              <span className="font-mono text-mono-sm text-light-on-surface-variant/80">
+                ({count})
+              </span>
             </label>
           );
         })}
-      </div>
-
-      {/* Color */}
-      <div className="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
-        <h3 className="font-label text-label-md text-light-on-surface mb-1">Color</h3>
-        <div className="flex flex-wrap items-center gap-gutter-sm">
-          {COLOR_SWATCH_FILTERS.map((color) => {
-            const isSelected = selectedColor === color.id;
-            return (
-              <button
-                key={color.id}
-                type="button"
-                onClick={() => setSelectedColor(isSelected ? null : color.id)}
-                title={color.label}
-                aria-label={`Filter by ${color.label}`}
-                aria-pressed={isSelected}
-                className={`w-6 h-6 rounded-full border-2 transition-transform duration-state-change ${
-                  isSelected
-                    ? "border-light-primary scale-110 ring-2 ring-light-primary/30"
-                    : "border-light-outline-variant"
-                }`}
-                style={{ backgroundColor: color.hex }}
-              />
-            );
-          })}
-        </div>
       </div>
 
       {/* Price Range */}
@@ -235,84 +231,18 @@ export function CategoryListingPage({
         </div>
         <input
           type="range"
-          min={8000}
-          max={45000}
-          step={1000}
+          min={MIN_CATALOG_PRICE}
+          max={MAX_CATALOG_PRICE}
+          step={500}
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           aria-label="Maximum saree price"
           className="w-full accent-light-primary cursor-pointer"
         />
         <div className="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant">
-          <span>₹8,000</span>
-          <span>₹45,000</span>
+          <span>{formatINR(MIN_CATALOG_PRICE)}</span>
+          <span>{formatINR(MAX_CATALOG_PRICE)}</span>
         </div>
-      </div>
-
-      {/* Occasion */}
-      <div className="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
-        <h3 className="font-label text-label-md text-light-on-surface mb-1">Occasion</h3>
-        {OCCASION_OPTIONS.map((occ) => {
-          const checked = selectedOccasions.includes(occ.id);
-          return (
-            <label
-              key={occ.id}
-              className="flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant cursor-pointer py-0.5"
-            >
-              <input
-                type="checkbox"
-                checked={checked}
-                onChange={() => toggleOccasion(occ.id)}
-                className="rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
-              />
-              <span className={checked ? "text-light-on-surface" : ""}>{occ.name}</span>
-            </label>
-          );
-        })}
-      </div>
-
-      {/* Weave Type */}
-      <div className="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
-        <h3 className="font-label text-label-md text-light-on-surface mb-1">Weave Type</h3>
-        {WEAVE_TYPE_FILTERS.map((weave) => {
-          const checked = selectedWeaves.includes(weave);
-          return (
-            <label
-              key={weave}
-              className="flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant cursor-pointer py-0.5"
-            >
-              <input
-                type="checkbox"
-                checked={checked}
-                onChange={() => toggleWeave(weave)}
-                className="rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
-              />
-              <span className={checked ? "text-light-on-surface" : ""}>{weave}</span>
-            </label>
-          );
-        })}
-      </div>
-
-      {/* Discount */}
-      <div className="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
-        <h3 className="font-label text-label-md text-light-on-surface mb-1">Archive Offers</h3>
-        {DISCOUNT_OPTIONS.map((pct) => {
-          const checked = minDiscount === pct;
-          return (
-            <label
-              key={pct}
-              className="flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant cursor-pointer py-0.5"
-            >
-              <input
-                type="checkbox"
-                checked={checked}
-                onChange={() => setMinDiscount(checked ? null : pct)}
-                className="rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
-              />
-              <span className={checked ? "text-light-on-surface" : ""}>{pct}% and above</span>
-            </label>
-          );
-        })}
       </div>
     </div>
   );
@@ -345,7 +275,7 @@ export function CategoryListingPage({
               {categoryMeta.title}
             </h1>
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              Showing {filteredAndSortedSarees.length} of {baseCategorySarees.length} curated weaves ·{" "}
+              Showing {filteredAndSortedSarees.length} of {baseCategorySarees.length} sarees ·{" "}
               {categoryMeta.subtitle}
             </p>
           </div>
@@ -371,10 +301,9 @@ export function CategoryListingPage({
                 aria-label="Sort sarees"
                 className="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm py-1.5 pl-3 pr-8 focus:border-light-primary focus:ring-light-primary"
               >
-                <option value="popularity">Popularity</option>
+                <option value="order">Collection Order</option>
                 <option value="price-asc">Price: Low to High</option>
                 <option value="price-desc">Price: High to Low</option>
-                <option value="newest">Newest</option>
               </select>
             </label>
           </div>
@@ -388,20 +317,25 @@ export function CategoryListingPage({
           {mobileFiltersOpen && <div className="lg:hidden">{renderFilterPanel()}</div>}
 
           {/* Desktop Left Sidebar */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-24">{renderFilterPanel()}</aside>
+          <aside className="hidden lg:block lg:col-span-3 sticky top-24">
+            {renderFilterPanel()}
+          </aside>
 
           {/* Product Grid */}
           <div className="lg:col-span-9">
             {filteredAndSortedSarees.length === 0 ? (
               <div className="py-12 text-center flex flex-col items-center gap-gutter-sm border border-dashed border-light-outline-variant rounded bg-light-surface-container-low p-gutter-lg">
-                <span className="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-headline-lg text-light-primary"
+                  aria-hidden="true"
+                >
                   filter_alt_off
                 </span>
                 <p className="font-headline text-headline-sm text-light-on-surface">
                   No sarees match these filters
                 </p>
                 <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
-                  Try widening your price range or clearing a fabric/occasion selection.
+                  Try widening your price range or clearing a blouse material or collection selection.
                 </p>
                 <button
                   type="button"
@@ -415,9 +349,6 @@ export function CategoryListingPage({
               <div className="grid grid-cols-2 md:grid-cols-3 gap-gutter-sm md:gap-gutter-md items-stretch">
                 {filteredAndSortedSarees.map((saree) => {
                   const isWishlisted = wishlistIds.includes(saree.id);
-                  const badgeLabel = saree.discountPercent
-                    ? `${saree.discountPercent}% OFF`
-                    : saree.tag;
                   return (
                     <article
                       key={saree.id}
@@ -434,15 +365,14 @@ export function CategoryListingPage({
                             className="w-full h-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
                             aria-label={`View details for ${saree.name}`}
                           >
-                            <img
-                              src={saree.image}
-                              alt={`${saree.name} — ${saree.fabric}`}
+                            <SareeVisual
+                              saree={saree}
                               className="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
                             />
                           </button>
 
                           <span className="pointer-events-none absolute top-2 left-2 px-2 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">
-                            {badgeLabel}
+                            {saree.collectionLabel}
                           </span>
 
                           <button
@@ -468,9 +398,12 @@ export function CategoryListingPage({
                           </button>
                         </div>
 
-                        <header className="flex flex-col gap-gutter-xs">
-                          <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-light-primary">
-                            {saree.code} · {saree.fabric}
+                        <header className="flex flex-col gap-1">
+                          <span
+                            data-design-text-token="mono-sm"
+                            className="font-mono text-mono-sm text-light-primary truncate"
+                          >
+                            {saree.code} · {saree.sareeColor}
                           </span>
                           <button
                             type="button"
@@ -484,19 +417,20 @@ export function CategoryListingPage({
                               {saree.name}
                             </h3>
                           </button>
-                          <div className="flex flex-wrap items-baseline gap-gutter-xs">
-                            <span
-                              data-design-text-token="body-md"
-                              className="font-body text-body-md text-light-on-surface-variant tabular-nums"
-                            >
-                              {saree.price}
-                            </span>
-                            {saree.originalPrice && (
-                              <span className="font-body text-body-sm text-light-on-surface-variant/70 line-through tabular-nums">
-                                {saree.originalPrice}
-                              </span>
-                            )}
-                          </div>
+                          <p className="font-body text-body-sm text-light-on-surface-variant">
+                            Blouse: {saree.blouseMaterial}
+                          </p>
+                          {saree.workDescription && (
+                            <p className="font-body text-body-sm text-light-on-surface-variant/90 line-clamp-2">
+                              Work: {saree.workDescription}
+                            </p>
+                          )}
+                          <span
+                            data-design-text-token="body-md"
+                            className="font-body text-body-md font-medium text-light-primary tabular-nums pt-0.5"
+                          >
+                            {saree.price}
+                          </span>
                         </header>
                       </div>
 
@@ -509,7 +443,10 @@ export function CategoryListingPage({
                           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                             shopping_bag
                           </span>
-                          <span data-design-text-token="label-lg" className="font-label text-label-md md:text-label-lg">
+                          <span
+                            data-design-text-token="label-lg"
+                            className="font-label text-label-md md:text-label-lg"
+                          >
                             Add to Cart
                           </span>
                         </button>

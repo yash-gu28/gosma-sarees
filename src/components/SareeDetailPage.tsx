@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import {
-  PATRON_REVIEWS,
   STUDIO_WHATSAPP_PHONE,
   buildWhatsAppUrl,
   type Saree,
 } from "../data/sarees";
 import { useDialogModal } from "../hooks/useDialogModal";
 import { WhatsAppIcon } from "./Icons";
+import { SareeVisual } from "./SareeVisual";
 
 interface SareeDetailPageProps {
   saree: Saree;
@@ -18,7 +18,7 @@ interface SareeDetailPageProps {
   onToggleWishlist: (sareeId: string) => void;
 }
 
-type DetailTabId = "description" | "care" | "shipping" | "reviews";
+type DetailTabId = "description" | "care" | "shipping";
 
 export function SareeDetailPage({
   saree,
@@ -30,7 +30,6 @@ export function SareeDetailPage({
   onToggleWishlist,
 }: SareeDetailPageProps) {
   const [selectedAngleIdx, setSelectedAngleIdx] = useState(0);
-  const [selectedColorIdx, setSelectedColorIdx] = useState(0);
   const [qty, setQty] = useState(1);
   const [tailoring, setTailoring] = useState(false);
   const [pincode, setPincode] = useState("411001");
@@ -39,7 +38,8 @@ export function SareeDetailPage({
     message: string;
   }>({
     valid: true,
-    message: "Estimated delivery in 3–5 business days. Cash on Delivery & insured shipping available.",
+    message:
+      "Estimated delivery in 3–5 business days. Cash on Delivery & insured shipping available.",
   });
   const [activeTab, setActiveTab] = useState<DetailTabId>("description");
   const [isZoomOpen, setIsZoomOpen] = useState(false);
@@ -48,7 +48,6 @@ export function SareeDetailPage({
 
   useEffect(() => {
     setSelectedAngleIdx(0);
-    setSelectedColorIdx(0);
     setQty(1);
     setTailoring(false);
     setActiveTab("description");
@@ -56,14 +55,12 @@ export function SareeDetailPage({
   }, [saree.id]);
 
   const currentAngle = saree.angles[selectedAngleIdx] ?? saree.angles[0];
-  const activeColor = saree.colorOptions[selectedColorIdx] ?? saree.colorOptions[0];
   const isWishlisted = wishlistIds.includes(saree.id);
 
   const tabs: { id: DetailTabId; label: string }[] = [
     { id: "description", label: "Description" },
     { id: "care", label: "Fabric & Care" },
     { id: "shipping", label: "Shipping & Returns" },
-    { id: "reviews", label: `Reviews (${saree.reviewCount})` },
   ];
 
   const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
@@ -103,21 +100,34 @@ export function SareeDetailPage({
     STUDIO_WHATSAPP_PHONE,
     [
       `Namaste Gomsa Sarees! I'd like to order:`,
-      `${saree.name} (${saree.code})`,
-      `Shade: ${activeColor.name}`,
+      `${saree.name} (${saree.code}) — ${saree.collectionLabel}`,
+      `Saree Color: ${saree.sareeColor}`,
+      `Saree Material: ${saree.sareeMaterial}`,
+      `Blouse Material: ${saree.blouseMaterial}`,
+      saree.workDescription ? `Work: ${saree.workDescription}` : "",
+      `Price: ${saree.price}`,
       `Quantity: ${qty}`,
-      `Tailoring: ${tailoring ? "Include complimentary Fall-Pico & Custom Blouse inquiry" : "Standard unstitched blouse"}`,
+      `Stitching / Fall-Pico: ${
+        tailoring
+          ? "With stitching / fall-pico — get in touch for additional charges"
+          : "None (saree & unstitched blouse material only)"
+      }`,
       pincode.trim() ? `Delivery Pincode: ${pincode.trim()}` : "",
     ]
       .filter(Boolean)
       .join("\n")
   );
 
+  const hasMultipleAngles = saree.angles.length > 1 && Boolean(saree.image);
+
   return (
     <div className="bg-light-surface text-light-on-surface">
       {/* Breadcrumb Bar */}
       <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl pt-gutter-md md:pt-gutter-lg">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant"
+        >
           <button
             type="button"
             onClick={() => onBackHome()}
@@ -131,7 +141,7 @@ export function SareeDetailPage({
             onClick={() => onBackHome("collections")}
             className="hover:text-light-primary transition-colors duration-state-change"
           >
-            Collections
+            {saree.collectionLabel}
           </button>
           <span aria-hidden="true">›</span>
           <span className="text-light-on-surface font-medium">{saree.name}</span>
@@ -143,83 +153,94 @@ export function SareeDetailPage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
           {/* Left Column: Gallery */}
           <div className="lg:col-span-6 flex flex-col md:flex-row gap-gutter-sm md:gap-gutter-md">
-            {/* Desktop Vertical Thumbnails */}
-            <div className="hidden md:flex flex-col gap-gutter-sm w-20 shrink-0">
-              {saree.angles.map((angle, idx) => {
-                const isSelected = idx === selectedAngleIdx;
-                return (
-                  <button
-                    key={angle.label}
-                    type="button"
-                    onClick={() => setSelectedAngleIdx(idx)}
-                    aria-label={`View ${angle.label}`}
-                    className={`rounded border p-0.5 bg-light-surface-container-low overflow-hidden transition-colors duration-state-change ${
-                      isSelected ? "border-light-primary ring-1 ring-light-primary" : "border-light-outline-variant opacity-80 hover:opacity-100"
-                    }`}
-                  >
-                    <img src={angle.src} alt={angle.label} className="w-full aspect-[3/4] object-cover rounded-sm" />
-                  </button>
-                );
-              })}
-            </div>
+            {hasMultipleAngles && (
+              <div className="hidden md:flex flex-col gap-gutter-sm w-20 shrink-0">
+                {saree.angles.map((angle, idx) => {
+                  const isSelected = idx === selectedAngleIdx;
+                  return (
+                    <button
+                      key={angle.label}
+                      type="button"
+                      onClick={() => setSelectedAngleIdx(idx)}
+                      aria-label={`View ${angle.label}`}
+                      className={`rounded border p-0.5 bg-light-surface-container-low overflow-hidden transition-colors duration-state-change ${
+                        isSelected
+                          ? "border-light-primary ring-1 ring-light-primary"
+                          : "border-light-outline-variant opacity-80 hover:opacity-100"
+                      }`}
+                    >
+                      <SareeVisual
+                        saree={saree}
+                        src={angle.src}
+                        alt={angle.label}
+                        className="w-full aspect-[3/4] object-cover rounded-sm"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
-            {/* Main Photo */}
+            {/* Main Photo / Placeholder */}
             <div className="relative flex-1 aspect-[3/4] rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
-              <img
-                src={currentAngle.src}
-                alt={`${saree.name} — ${currentAngle.label}`}
+              <SareeVisual
+                saree={saree}
+                src={currentAngle?.src}
+                alt={`${saree.name} — ${saree.sareeColor}`}
                 className="w-full h-full object-cover"
               />
-              <button
-                type="button"
-                onClick={() => setIsZoomOpen(true)}
-                aria-label={`Zoom ${saree.name}`}
-                className="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-low/95 text-light-on-surface hover:border-light-primary transition-colors duration-state-change"
-              >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  zoom_in
-                </span>
-              </button>
+              {saree.image && (
+                <button
+                  type="button"
+                  onClick={() => setIsZoomOpen(true)}
+                  aria-label={`Zoom ${saree.name}`}
+                  className="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-low/95 text-light-on-surface hover:border-light-primary transition-colors duration-state-change"
+                >
+                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    zoom_in
+                  </span>
+                </button>
+              )}
             </div>
 
-            {/* Mobile Horizontal Thumbnails */}
-            <div className="grid grid-cols-3 gap-gutter-xs md:hidden">
-              {saree.angles.map((angle, idx) => {
-                const isSelected = idx === selectedAngleIdx;
-                return (
-                  <button
-                    key={angle.label}
-                    type="button"
-                    onClick={() => setSelectedAngleIdx(idx)}
-                    className={`flex flex-col items-center gap-1 p-1 rounded border bg-light-surface-container-low ${
-                      isSelected ? "border-light-primary" : "border-light-outline-variant opacity-80"
-                    }`}
-                  >
-                    <img src={angle.src} alt={angle.label} className="w-full h-16 object-cover rounded-sm" />
-                    <span className="font-label text-label-sm text-light-on-surface">{angle.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            {hasMultipleAngles && (
+              <div className="grid grid-cols-3 gap-gutter-xs md:hidden">
+                {saree.angles.map((angle, idx) => {
+                  const isSelected = idx === selectedAngleIdx;
+                  return (
+                    <button
+                      key={angle.label}
+                      type="button"
+                      onClick={() => setSelectedAngleIdx(idx)}
+                      className={`flex flex-col items-center gap-1 p-1 rounded border bg-light-surface-container-low ${
+                        isSelected ? "border-light-primary" : "border-light-outline-variant opacity-80"
+                      }`}
+                    >
+                      <SareeVisual
+                        saree={saree}
+                        src={angle.src}
+                        alt={angle.label}
+                        className="w-full h-16 object-cover rounded-sm"
+                      />
+                      <span className="font-label text-label-sm text-light-on-surface">
+                        {angle.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Right Column: Purchase & Specification Panel */}
           <div className="lg:col-span-6 flex flex-col gap-gutter-md">
             <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-              <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-light-primary tracking-wider uppercase">
-                {saree.certification} · {saree.code}
+              <span
+                data-design-text-token="mono-sm"
+                className="font-mono text-mono-sm text-light-primary tracking-wider uppercase"
+              >
+                {saree.collectionLabel} · {saree.code}
               </span>
-              <div className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant">
-                <span
-                  className="material-symbols-outlined text-title-md text-light-primary"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                  aria-hidden="true"
-                >
-                  star
-                </span>
-                <span className="text-light-on-surface font-medium">{saree.rating.toFixed(1)}</span>
-                <span>({saree.reviewCount} reviews)</span>
-              </div>
             </div>
 
             <div>
@@ -230,61 +251,66 @@ export function SareeDetailPage({
                 {saree.name}
               </h1>
               <div className="mt-gutter-sm flex flex-wrap items-baseline gap-gutter-sm">
-                <span className="font-title text-headline-sm text-light-primary tabular-nums">{saree.price}</span>
+                <span className="font-title text-headline-sm text-light-primary tabular-nums">
+                  {saree.price}
+                </span>
                 <span className="px-2 py-0.5 rounded-sm bg-light-surface-container-high font-label text-label-sm text-light-on-surface">
-                  {saree.tag}
+                  {saree.sareeMaterial}
                 </span>
               </div>
-              <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant mt-1">
-                Inclusive of all taxes. Complimentary insured shipping across India.
+              <p
+                data-design-text-token="body-sm"
+                className="font-body text-body-sm text-light-on-surface-variant mt-1"
+              >
+                Saree &amp; unstitched blouse material price only — no stitching or fall-pico included. With stitching, get in touch for additional charges.
               </p>
             </div>
 
             {/* 2x2 Specs Box */}
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low">
               <div>
-                <dt className="font-mono text-mono-sm text-light-on-surface-variant uppercase">Fabric</dt>
-                <dd className="font-body text-body-md text-light-on-surface mt-0.5">{saree.fabric}</dd>
+                <dt className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
+                  Saree Material
+                </dt>
+                <dd className="font-body text-body-md text-light-on-surface mt-0.5">
+                  {saree.sareeMaterial}
+                </dd>
               </div>
               <div>
-                <dt className="font-mono text-mono-sm text-light-on-surface-variant uppercase">Care</dt>
-                <dd className="font-body text-body-md text-light-on-surface mt-0.5">{saree.care}</dd>
+                <dt className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
+                  Saree Color
+                </dt>
+                <dd className="font-body text-body-md text-light-on-surface mt-0.5 flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1">
+                    {saree.swatchHexes.map((hex, idx) => (
+                      <span
+                        key={`${hex}-${idx}`}
+                        className="w-3.5 h-3.5 rounded-full border border-espresso/25 inline-block"
+                        style={{ backgroundColor: hex }}
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </span>
+                  <span>{saree.sareeColor}</span>
+                </dd>
               </div>
               <div>
-                <dt className="font-mono text-mono-sm text-light-on-surface-variant uppercase">Saree Length</dt>
-                <dd className="font-body text-body-md text-light-on-surface mt-0.5">{saree.length}</dd>
+                <dt className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
+                  Blouse Material
+                </dt>
+                <dd className="font-body text-body-md text-light-on-surface mt-0.5">
+                  {saree.blouseMaterial}
+                </dd>
               </div>
               <div>
-                <dt className="font-mono text-mono-sm text-light-on-surface-variant uppercase">Blouse Piece</dt>
-                <dd className="font-body text-body-md text-light-on-surface mt-0.5">{saree.blouse}</dd>
+                <dt className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
+                  Work Description
+                </dt>
+                <dd className="font-body text-body-md text-light-on-surface mt-0.5">
+                  {saree.workDescription || "Signature plain / dyed finish"}
+                </dd>
               </div>
             </dl>
-
-            {/* Color Swatches */}
-            <div className="flex flex-col gap-gutter-xs">
-              <span className="font-body text-body-sm text-light-on-surface">
-                <span className="text-light-on-surface-variant">Shade: </span>
-                {activeColor.name}
-              </span>
-              <div className="flex items-center gap-gutter-sm">
-                {saree.colorOptions.map((color, idx) => {
-                  const isSelected = idx === selectedColorIdx;
-                  return (
-                    <button
-                      key={color.name}
-                      type="button"
-                      onClick={() => setSelectedColorIdx(idx)}
-                      aria-label={`Select shade ${color.name}`}
-                      aria-pressed={isSelected}
-                      className={`w-7 h-7 rounded-full border-2 transition-transform duration-state-change ${
-                        isSelected ? "border-light-primary scale-110 ring-2 ring-light-primary/30" : "border-light-outline-variant"
-                      }`}
-                      style={{ backgroundColor: color.hex }}
-                    />
-                  );
-                })}
-              </div>
-            </div>
 
             {/* Tailoring Option */}
             <div className="flex items-start gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low">
@@ -299,7 +325,7 @@ export function SareeDetailPage({
                 htmlFor="pdp-tailoring-toggle"
                 className="font-body text-body-sm text-light-on-surface cursor-pointer select-none"
               >
-                Include complimentary Fall-Pico &amp; Custom Blouse Tailoring request
+                With stitching / fall-pico — get in touch on WhatsApp (additional charges apply)
               </label>
             </div>
 
@@ -314,7 +340,9 @@ export function SareeDetailPage({
                 >
                   -
                 </button>
-                <span className="px-3 font-mono text-mono-sm tabular-nums text-light-on-surface">{qty}</span>
+                <span className="px-3 font-mono text-mono-sm tabular-nums text-light-on-surface">
+                  {qty}
+                </span>
                 <button
                   type="button"
                   onClick={() => setQty((q) => q + 1)}
@@ -354,7 +382,11 @@ export function SareeDetailPage({
                 type="button"
                 onClick={() => onToggleWishlist(saree.id)}
                 aria-pressed={isWishlisted}
-                aria-label={isWishlisted ? `Remove ${saree.name} from wishlist` : `Save ${saree.name} to wishlist`}
+                aria-label={
+                  isWishlisted
+                    ? `Remove ${saree.name} from wishlist`
+                    : `Save ${saree.name} to wishlist`
+                }
                 className="w-11 h-11 inline-flex items-center justify-center rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary transition-colors duration-state-change"
               >
                 <span
@@ -379,7 +411,10 @@ export function SareeDetailPage({
               className="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm"
             >
               <div className="flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface">
-                <span className="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-title-md text-light-primary"
+                  aria-hidden="true"
+                >
                   local_shipping
                 </span>
                 <span>Check Delivery &amp; COD Availability</span>
@@ -407,7 +442,10 @@ export function SareeDetailPage({
                   deliveryStatus.valid ? "text-light-on-surface-variant" : "text-light-error"
                 }`}
               >
-                <span className="material-symbols-outlined text-body-md shrink-0 mt-0.5" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-body-md shrink-0 mt-0.5"
+                  aria-hidden="true"
+                >
                   {deliveryStatus.valid ? "check_circle" : "error"}
                 </span>
                 <span>{deliveryStatus.message}</span>
@@ -460,7 +498,12 @@ export function SareeDetailPage({
           {activeTab === "description" && (
             <div className="flex flex-col gap-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty">
               <p className="text-light-on-surface">{saree.description}</p>
-              <p>{saree.storyDetails}</p>
+              <p>
+                Part of Gomsa&apos;s {saree.collectionLabel} collection. Listed price includes saree
+                and unstitched blouse material only (no stitching or fall-pico included). With
+                stitching or fall-pico finishing, please get in touch on WhatsApp — additional
+                charges apply.
+              </p>
             </div>
           )}
 
@@ -479,45 +522,17 @@ export function SareeDetailPage({
               ))}
             </ul>
           )}
-
-          {activeTab === "reviews" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-              {PATRON_REVIEWS.slice(0, 4).map((rev) => (
-                <article
-                  key={rev.id}
-                  className="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm"
-                >
-                  <div className="inline-flex items-center text-light-primary">
-                    {Array.from({ length: rev.rating }).map((_, idx) => (
-                      <span
-                        key={idx}
-                        className="material-symbols-outlined text-body-md"
-                        style={{ fontVariationSettings: "'FILL' 1" }}
-                        aria-hidden="true"
-                      >
-                        star
-                      </span>
-                    ))}
-                  </div>
-                  <p className="font-body text-body-sm text-light-on-surface">&ldquo;{rev.quote}&rdquo;</p>
-                  <p className="font-mono text-mono-sm text-light-on-surface-variant">
-                    {rev.patronName} · {rev.city}
-                  </p>
-                </article>
-              ))}
-            </div>
-          )}
         </div>
       </section>
 
-      {/* You May Also Like */}
+      {/* Related Sarees */}
       <section className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl py-gutter-xl md:py-section">
         <div className="flex items-center justify-between gap-gutter-md mb-gutter-lg">
           <h2
             data-design-text-token="headline-lg"
             className="font-headline text-headline-md md:text-headline-lg text-light-on-surface"
           >
-            You May Also Like
+            More from {saree.collectionLabel}
           </h2>
           <button
             type="button"
@@ -540,45 +555,53 @@ export function SareeDetailPage({
               className="group text-left flex flex-col rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm hover:border-light-primary transition-colors duration-state-change"
             >
               <div className="aspect-[3/4] w-full overflow-hidden rounded-sm bg-light-surface-container mb-gutter-sm">
-                <img
-                  src={item.image}
-                  alt={item.name}
+                <SareeVisual
+                  saree={item}
                   className="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
                 />
               </div>
-              <span className="font-mono text-mono-sm text-light-primary">{item.code}</span>
+              <span className="font-mono text-mono-sm text-light-primary">
+                {item.code} · {item.sareeColor}
+              </span>
               <h3 className="font-headline text-headline-sm text-light-on-surface">{item.name}</h3>
-              <p className="font-body text-body-md text-light-on-surface-variant tabular-nums">{item.price}</p>
+              <p className="font-body text-body-sm text-light-on-surface-variant">
+                Blouse: {item.blouseMaterial}
+              </p>
+              <p className="font-body text-body-md text-light-primary tabular-nums pt-0.5">
+                {item.price}
+              </p>
             </button>
           ))}
         </div>
       </section>
 
       {/* Zoom Lightbox Dialog */}
-      <dialog
-        ref={zoomDialogRef}
-        aria-label={`${saree.name} full preview`}
-        {...({ closedby: "any" } as Record<string, string>)}
-        className="w-[95vw] max-w-2xl rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-sm backdrop:bg-espresso/60"
-      >
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => setIsZoomOpen(false)}
-            aria-label="Close zoom preview"
-            className="absolute top-2 right-2 z-10 inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface"
-          >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              close
-            </span>
-          </button>
-          <img
-            src={currentAngle.src}
-            alt={`${saree.name} — ${currentAngle.label}`}
-            className="w-full max-h-[82vh] object-contain rounded-sm"
-          />
-        </div>
-      </dialog>
+      {saree.image && (
+        <dialog
+          ref={zoomDialogRef}
+          aria-label={`${saree.name} full preview`}
+          {...({ closedby: "any" } as Record<string, string>)}
+          className="w-[95vw] max-w-2xl rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-sm backdrop:bg-espresso/60"
+        >
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setIsZoomOpen(false)}
+              aria-label="Close zoom preview"
+              className="absolute top-2 right-2 z-10 inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                close
+              </span>
+            </button>
+            <img
+              src={currentAngle?.src ?? saree.image}
+              alt={`${saree.name} — ${currentAngle?.label ?? saree.sareeColor}`}
+              className="w-full max-h-[82vh] object-contain rounded-sm"
+            />
+          </div>
+        </dialog>
+      )}
     </div>
   );
 }

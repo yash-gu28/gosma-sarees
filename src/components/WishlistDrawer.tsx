@@ -1,6 +1,7 @@
 import { STUDIO_WHATSAPP_PHONE, buildWhatsAppUrl, type Saree } from "../data/sarees";
 import { useDialogModal } from "../hooks/useDialogModal";
 import { WhatsAppIcon } from "./Icons";
+import { SareeVisual } from "./SareeVisual";
 
 interface WishlistDrawerProps {
   isOpen: boolean;
@@ -28,12 +29,14 @@ export function WishlistDrawer({
     if (savedSarees.length === 0) {
       return buildWhatsAppUrl(
         STUDIO_WHATSAPP_PHONE,
-        "Namaste Gomsa Sarees! I'd love styling recommendations from your latest weaves."
+        "Namaste Gomsa Sarees! I'd love styling recommendations from your latest collection."
       );
     }
-    const lines = ["Namaste Gomsa Sarees! I've saved these sarees in my wishlist and would love live photos/drape videos:"];
+    const lines = [
+      "Namaste Gomsa Sarees! I've saved these sarees in my wishlist and would love live photos/drape videos:",
+    ];
     savedSarees.forEach((s, i) => {
-      lines.push(`${i + 1}. ${s.name} (${s.code}) - ${s.price}`);
+      lines.push(`${i + 1}. ${s.name} (${s.code} · ${s.sareeColor}) - ${s.price}`);
     });
     return buildWhatsAppUrl(STUDIO_WHATSAPP_PHONE, lines.join("\n"));
   };
@@ -59,7 +62,10 @@ export function WishlistDrawer({
             >
               Saved Drapes
             </h2>
-            <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
+            <p
+              data-design-text-token="body-sm"
+              className="font-body text-body-sm text-light-on-surface-variant"
+            >
               {savedSarees.length === 1 ? "1 saree saved" : `${savedSarees.length} sarees saved`}
             </p>
           </div>
@@ -78,12 +84,17 @@ export function WishlistDrawer({
         <div className="flex-1 p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
           {savedSarees.length === 0 ? (
             <div className="py-10 text-center flex flex-col items-center gap-gutter-sm border border-dashed border-light-outline-variant rounded p-gutter-md">
-              <span className="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">
+              <span
+                className="material-symbols-outlined text-headline-lg text-light-primary"
+                aria-hidden="true"
+              >
                 favorite
               </span>
-              <p className="font-body text-body-md text-light-on-surface-variant">No saved sarees yet.</p>
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                No saved sarees yet.
+              </p>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                Tap the heart icon on any weave in the lookbook to keep track of your favorites.
+                Tap the heart icon on any saree to keep track of your favorites.
               </p>
             </div>
           ) : (
@@ -98,24 +109,26 @@ export function WishlistDrawer({
                     onClose();
                     onQuickView(saree);
                   }}
-                  className="shrink-0 rounded-sm overflow-hidden"
-                  aria-label={`Quick view ${saree.name}`}
+                  className="shrink-0 w-16 h-20 md:w-20 md:h-24 rounded-sm overflow-hidden"
+                  aria-label={`View ${saree.name}`}
                 >
-                  <img
-                    src={saree.image}
-                    alt={saree.name}
-                    className="w-16 h-20 md:w-20 md:h-24 object-cover rounded-sm"
+                  <SareeVisual
+                    saree={saree}
+                    compact
+                    className="w-full h-full object-cover"
                   />
                 </button>
                 <div className="flex-1 flex flex-col justify-between gap-1">
                   <div className="flex items-start justify-between gap-1">
                     <div>
-                      <span className="font-mono text-mono-sm text-light-primary">{saree.code}</span>
+                      <span className="font-mono text-mono-sm text-light-primary">
+                        {saree.code} · {saree.sareeColor}
+                      </span>
                       <h3 className="font-headline text-headline-sm text-light-on-surface leading-tight">
                         {saree.name}
                       </h3>
                       <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                        {saree.price}
+                        {saree.price} · {saree.blouseMaterial}
                       </p>
                     </div>
                     <button
@@ -148,8 +161,11 @@ export function WishlistDrawer({
         </div>
 
         <footer className="p-gutter-md md:p-gutter-lg border-t border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm">
-          <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
-            Want to see these weaves side by side in natural light? Ask our stylists on WhatsApp.
+          <p
+            data-design-text-token="body-sm"
+            className="font-body text-body-sm text-light-on-surface-variant"
+          >
+            Want to see these sarees side by side in natural light? Ask our stylists on WhatsApp.
           </p>
           <a
             href={buildWishlistWhatsappUrl()}
