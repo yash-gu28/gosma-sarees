@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  BLOUSE_MATERIALS,
   NAV_CATEGORIES,
   SAREE_MATERIAL,
-  formatINR,
+  buildSareeWhatsAppUrl,
   searchSarees,
-  type BlouseMaterial,
   type CategoryPageMeta,
   type CollectionSlug,
   type Saree,
 } from "../data/sarees";
+import { WhatsAppIcon } from "./Icons";
 import { SareeVisual } from "./SareeVisual";
 
 interface CategoryListingPageProps {
@@ -19,14 +18,10 @@ interface CategoryListingPageProps {
   searchQuery: string;
   onBackHome: (sectionId?: string) => void;
   onSelectSaree: (saree: Saree) => void;
-  onAddToCart: (sareeId: string) => void;
   onToggleWishlist: (sareeId: string) => void;
 }
 
-type SortOption = "order" | "price-asc" | "price-desc";
-
-const MAX_CATALOG_PRICE = 24500;
-const MIN_CATALOG_PRICE = 8500;
+type SortOption = "order" | "name-asc";
 
 export function CategoryListingPage({
   categoryMeta,
@@ -35,19 +30,14 @@ export function CategoryListingPage({
   searchQuery,
   onBackHome,
   onSelectSaree,
-  onAddToCart,
   onToggleWishlist,
 }: CategoryListingPageProps) {
   const [selectedCollections, setSelectedCollections] = useState<CollectionSlug[]>([]);
-  const [selectedBlouses, setSelectedBlouses] = useState<BlouseMaterial[]>([]);
-  const [maxPrice, setMaxPrice] = useState<number>(MAX_CATALOG_PRICE);
   const [sortBy, setSortBy] = useState<SortOption>("order");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
     setSelectedCollections([]);
-    setSelectedBlouses([]);
-    setMaxPrice(MAX_CATALOG_PRICE);
     setSortBy("order");
     setMobileFiltersOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -68,13 +58,6 @@ export function CategoryListingPage({
       ) {
         return false;
       }
-      if (
-        selectedBlouses.length > 0 &&
-        !selectedBlouses.includes(saree.blouseMaterial)
-      ) {
-        return false;
-      }
-      if (saree.priceNum > maxPrice) return false;
       return true;
     });
 
@@ -85,10 +68,8 @@ export function CategoryListingPage({
     }
 
     const sorted = [...searched];
-    if (sortBy === "price-asc") {
-      sorted.sort((a, b) => a.priceNum - b.priceNum);
-    } else if (sortBy === "price-desc") {
-      sorted.sort((a, b) => b.priceNum - a.priceNum);
+    if (sortBy === "name-asc") {
+      sorted.sort((a, b) => a.name.localeCompare(b.name));
     } else {
       sorted.sort((a, b) => a.displayOrder - b.displayOrder);
     }
@@ -97,33 +78,21 @@ export function CategoryListingPage({
   }, [
     baseCategorySarees,
     selectedCollections,
-    selectedBlouses,
-    maxPrice,
     trimmedQuery,
     searchQuery,
     sortBy,
   ]);
 
-  const hasActiveFilters =
-    selectedCollections.length > 0 ||
-    selectedBlouses.length > 0 ||
-    maxPrice < MAX_CATALOG_PRICE;
+  const hasActiveFilters = selectedCollections.length > 0;
+  const showSidebar = categoryMeta.slug === "all";
 
   const clearAllFilters = () => {
     setSelectedCollections([]);
-    setSelectedBlouses([]);
-    setMaxPrice(MAX_CATALOG_PRICE);
   };
 
   const toggleCollection = (slug: CollectionSlug) => {
     setSelectedCollections((prev) =>
       prev.includes(slug) ? prev.filter((item) => item !== slug) : [...prev, slug]
-    );
-  };
-
-  const toggleBlouse = (material: BlouseMaterial) => {
-    setSelectedBlouses((prev) =>
-      prev.includes(material) ? prev.filter((item) => item !== material) : [...prev, material]
     );
   };
 
@@ -156,66 +125,31 @@ export function CategoryListingPage({
         </span>
       </div>
 
-      {/* Collection filter when viewing All */}
-      {categoryMeta.slug === "all" && (
-        <div className="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant">
-          <h3 className="font-label text-label-md text-light-on-surface mb-1">
-            Collection
-          </h3>
-          {collectionChoices.map((col) => {
-            const count = baseCategorySarees.filter(
-              (s) => s.collectionSlug === col.slug
-            ).length;
-            const checked = selectedCollections.includes(col.slug);
-            return (
-              <label
-                key={col.slug}
-                className="flex items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-surface-variant cursor-pointer py-0.5"
-              >
-                <span className="inline-flex items-center gap-gutter-xs">
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={() => toggleCollection(col.slug)}
-                    className="rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
-                  />
-                  <span className={checked ? "text-light-on-surface" : ""}>
-                    {col.navLabel}
-                  </span>
-                </span>
-                <span className="font-mono text-mono-sm text-light-on-surface-variant/80">
-                  ({count})
-                </span>
-              </label>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Blouse Material */}
+      {/* Collection filter */}
       <div className="flex flex-col gap-gutter-xs">
         <h3 className="font-label text-label-md text-light-on-surface mb-1">
-          Blouse Material
+          Collection
         </h3>
-        {BLOUSE_MATERIALS.map((material) => {
+        {collectionChoices.map((col) => {
           const count = baseCategorySarees.filter(
-            (s) => s.blouseMaterial === material
+            (s) => s.collectionSlug === col.slug
           ).length;
-          if (count === 0) return null;
-          const checked = selectedBlouses.includes(material);
+          const checked = selectedCollections.includes(col.slug);
           return (
             <label
-              key={material}
+              key={col.slug}
               className="flex items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-surface-variant cursor-pointer py-0.5"
             >
               <span className="inline-flex items-center gap-gutter-xs">
                 <input
                   type="checkbox"
                   checked={checked}
-                  onChange={() => toggleBlouse(material)}
+                  onChange={() => toggleCollection(col.slug)}
                   className="rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
                 />
-                <span className={checked ? "text-light-on-surface" : ""}>{material}</span>
+                <span className={checked ? "text-light-on-surface" : ""}>
+                  {col.navLabel}
+                </span>
               </span>
               <span className="font-mono text-mono-sm text-light-on-surface-variant/80">
                 ({count})
@@ -223,30 +157,6 @@ export function CategoryListingPage({
             </label>
           );
         })}
-      </div>
-
-      {/* Price Range */}
-      <div className="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
-        <div className="flex items-center justify-between gap-gutter-xs">
-          <h3 className="font-label text-label-md text-light-on-surface">Price Range</h3>
-          <span className="font-mono text-mono-sm text-light-primary tabular-nums">
-            Up to {formatINR(maxPrice)}
-          </span>
-        </div>
-        <input
-          type="range"
-          min={MIN_CATALOG_PRICE}
-          max={MAX_CATALOG_PRICE}
-          step={500}
-          value={maxPrice}
-          onChange={(e) => setMaxPrice(Number(e.target.value))}
-          aria-label="Maximum saree price"
-          className="w-full accent-light-primary cursor-pointer"
-        />
-        <div className="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant">
-          <span>{formatINR(MIN_CATALOG_PRICE)}</span>
-          <span>{formatINR(MAX_CATALOG_PRICE)}</span>
-        </div>
       </div>
     </div>
   );
@@ -285,17 +195,19 @@ export function CategoryListingPage({
           </div>
 
           <div className="flex items-center gap-gutter-sm self-start md:self-auto">
-            <button
-              type="button"
-              onClick={() => setMobileFiltersOpen((v) => !v)}
-              aria-expanded={mobileFiltersOpen}
-              className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-on-surface"
-            >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                tune
-              </span>
-              <span>Filters</span>
-            </button>
+            {showSidebar && (
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen((v) => !v)}
+                aria-expanded={mobileFiltersOpen}
+                className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-on-surface"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  tune
+                </span>
+                <span>Filters</span>
+              </button>
+            )}
 
             <label className="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">
               <span>Sort by</span>
@@ -306,27 +218,34 @@ export function CategoryListingPage({
                 className="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm py-1.5 pl-3 pr-8 focus:border-light-primary focus:ring-light-primary"
               >
                 <option value="order">Collection Order</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
               </select>
             </label>
           </div>
         </div>
       </section>
 
-      {/* Main Content: Left Filter Sidebar + Right Product Grid */}
+      {/* Main Content */}
       <section className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl py-gutter-lg md:py-gutter-xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-          {/* Mobile Collapsible Filters */}
-          {mobileFiltersOpen && <div className="lg:hidden">{renderFilterPanel()}</div>}
+        <div
+          className={
+            showSidebar
+              ? "grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start"
+              : "w-full"
+          }
+        >
+          {showSidebar && mobileFiltersOpen && (
+            <div className="lg:hidden">{renderFilterPanel()}</div>
+          )}
 
-          {/* Desktop Left Sidebar */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-24">
-            {renderFilterPanel()}
-          </aside>
+          {showSidebar && (
+            <aside className="hidden lg:block lg:col-span-3 sticky top-24">
+              {renderFilterPanel()}
+            </aside>
+          )}
 
           {/* Product Grid */}
-          <div className="lg:col-span-9">
+          <div className={showSidebar ? "lg:col-span-9" : "w-full"}>
             {filteredAndSortedSarees.length === 0 ? (
               <div className="py-12 text-center flex flex-col items-center gap-gutter-sm border border-dashed border-light-outline-variant rounded bg-light-surface-container-low p-gutter-lg">
                 <span
@@ -339,7 +258,7 @@ export function CategoryListingPage({
                   No sarees match these filters
                 </p>
                 <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
-                  Try widening your price range or clearing a blouse material or collection selection.
+                  Try clearing your collection or search filter.
                 </p>
                 <button
                   type="button"
@@ -350,7 +269,13 @@ export function CategoryListingPage({
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-gutter-sm md:gap-gutter-md items-stretch">
+              <div
+                className={
+                  showSidebar
+                    ? "grid grid-cols-2 md:grid-cols-3 gap-gutter-sm md:gap-gutter-md items-stretch"
+                    : "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-sm md:gap-gutter-md items-stretch"
+                }
+              >
                 {filteredAndSortedSarees.map((saree) => {
                   const isWishlisted = wishlistIds.includes(saree.id);
                   return (
@@ -421,39 +346,29 @@ export function CategoryListingPage({
                               {saree.name}
                             </h3>
                           </button>
-                          <p className="font-body text-body-sm text-light-on-surface-variant">
-                            Blouse: {saree.blouseMaterial}
-                          </p>
                           {saree.workDescription && (
                             <p className="font-body text-body-sm text-light-on-surface-variant/90 line-clamp-2">
                               Work: {saree.workDescription}
                             </p>
                           )}
-                          <span
-                            data-design-text-token="body-md"
-                            className="font-body text-body-md font-medium text-light-primary tabular-nums pt-0.5"
-                          >
-                            {saree.price}
-                          </span>
                         </header>
                       </div>
 
                       <footer className="p-gutter-sm pt-0 flex flex-col gap-gutter-sm">
-                        <button
-                          type="button"
-                          onClick={() => onAddToCart(saree.id)}
+                        <a
+                          href={buildSareeWhatsAppUrl(saree)}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="w-full inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm px-gutter-sm md:px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-terracotta transition-colors duration-state-change ease-state-change"
                         >
-                          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                            shopping_bag
-                          </span>
+                          <WhatsAppIcon />
                           <span
                             data-design-text-token="label-lg"
                             className="font-label text-label-md md:text-label-lg"
                           >
-                            Add to Cart
+                            Buy on WhatsApp
                           </span>
-                        </button>
+                        </a>
                       </footer>
                     </article>
                   );

@@ -2,27 +2,27 @@ export function ConciergeSection() {
   const steps = [
     {
       step: "Step 01",
-      mobileTitle: "Pick your saree & add to bag",
-      mobileBody: "Select your saree & blouse material and note if you'd like stitching or fall-pico (additional charges apply).",
+      mobileTitle: "Pick your saree",
+      mobileBody: "Browse our Diamond Chiffon collections and tap Buy on WhatsApp on any drape you love.",
       desktopTitle: "Pick your saree or share a reference",
       desktopBody:
-        "Select any weave from our lookbook or tap WhatsApp to send us a colour palette, occasion, or heirloom reference photo.",
+        "Browse our Diamond Chiffon collections and tap Buy on WhatsApp on any saree, or share an occasion or colour palette with us.",
     },
     {
       step: "Step 02",
-      mobileTitle: "Send bag on WhatsApp",
-      mobileBody: "Tap Place Order on WhatsApp to share your itemized bag for live photos & confirmation.",
-      desktopTitle: "Connect on WhatsApp for live photos & confirmation",
+      mobileTitle: "Connect on WhatsApp for pricing & videos",
+      mobileBody: "Our studio shares pricing, live natural-light drape videos, and details personally.",
+      desktopTitle: "Connect on WhatsApp for pricing & live previews",
       desktopBody:
-        "Our studio shares natural-light videos, work close-ups, and shares pricing for optional blouse stitching or fall-pico finishing (additional charges apply).",
+        "Our studio shares pricing, natural-light drape videos, and handwork close-ups with you live on WhatsApp.",
     },
     {
       step: "Step 03",
-      mobileTitle: "Personal dispatch & delivery",
-      mobileBody: "Wrapped in breathable cotton muslin with insured courier tracking shared directly.",
+      mobileTitle: "Personal Pan-India dispatch",
+      mobileBody: "Shipping included Pan India with courier tracking shared directly on WhatsApp.",
       desktopTitle: "Finalize dispatch & delivery personally",
       desktopBody:
-        "Once your saree is finished and wrapped in breathable cotton muslin, we confirm your address and share insured courier tracking.",
+        "Once confirmed on WhatsApp, we wrap your saree carefully and share tracking with Pan-India shipping included.",
     },
   ];
 
@@ -41,9 +41,9 @@ export function ConciergeSection() {
             <span className="hidden md:inline"> Works</span>
           </h2>
           <p data-design-text-token="body-lg" className="font-body text-body-md md:text-body-lg text-light-on-surface-variant">
-            <span className="md:hidden">Every drape is reserved and confirmed personally by our studio team.</span>
+            <span className="md:hidden">Every saree inquiry and order is handled personally by our studio team.</span>
             <span className="hidden md:inline">
-              No automated carts or impersonal checkouts—every drape is reserved and confirmed with you directly by our studio team.
+              No automated carts or impersonal checkouts—connect with us directly on WhatsApp for pricing, videos, and ordering.
             </span>
           </p>
         </div>

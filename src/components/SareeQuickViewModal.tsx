@@ -1,29 +1,26 @@
 import { useEffect, useState } from "react";
-import type { Saree } from "../data/sarees";
+import { buildSareeWhatsAppUrl, type Saree } from "../data/sarees";
 import { useDialogModal } from "../hooks/useDialogModal";
+import { WhatsAppIcon } from "./Icons";
 import { SareeVisual } from "./SareeVisual";
 
 interface SareeQuickViewModalProps {
   saree: Saree | null;
   onClose: () => void;
-  onAddToCart: (sareeId: string, tailoring: boolean) => void;
   onViewFullDetails: (saree: Saree) => void;
 }
 
 export function SareeQuickViewModal({
   saree,
   onClose,
-  onAddToCart,
   onViewFullDetails,
 }: SareeQuickViewModalProps) {
   const [selectedAngleIdx, setSelectedAngleIdx] = useState(0);
-  const [tailoring, setTailoring] = useState(false);
 
   const dialogRef = useDialogModal(saree !== null, onClose);
 
   useEffect(() => {
     setSelectedAngleIdx(0);
-    setTailoring(false);
   }, [saree?.id]);
 
   const currentAngle = saree ? saree.angles[selectedAngleIdx] ?? saree.angles[0] : null;
@@ -89,7 +86,7 @@ export function SareeQuickViewModal({
                         saree={saree}
                         src={angle.src}
                         alt={angle.label}
-                        className="w-full h-14 md:h-16 object-cover rounded-sm"
+                        className="w-full h-14 md:h-16 object-cover object-top rounded-sm"
                       />
                       <span className="font-label text-label-sm text-light-on-surface">
                         {angle.label}
@@ -120,12 +117,6 @@ export function SareeQuickViewModal({
                   >
                     {saree.name}
                   </h2>
-                  <p
-                    data-design-text-token="title-md"
-                    className="md:hidden font-title text-title-md text-light-primary tabular-nums mt-1"
-                  >
-                    {saree.price}
-                  </p>
                 </div>
                 <button
                   id="modal-close-btn"
@@ -141,13 +132,6 @@ export function SareeQuickViewModal({
               </div>
 
               <p
-                id="modal-saree-price"
-                data-design-text-token="title-lg"
-                className="hidden md:block font-title text-title-lg text-light-primary tabular-nums"
-              >
-                {saree.price}
-              </p>
-              <p
                 id="modal-saree-desc"
                 data-design-text-token="body-md"
                 className="font-body text-body-sm md:text-body-md text-light-on-surface text-pretty"
@@ -156,7 +140,7 @@ export function SareeQuickViewModal({
               </p>
 
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                Saree &amp; blouse material price · Shipping included Pan India (no stitching or fall-pico included).
+                Shipping included Pan India. Connect with us on WhatsApp for pricing and details.
               </p>
 
               <dl className="grid grid-cols-1 gap-gutter-xs md:gap-gutter-sm py-gutter-sm md:py-gutter-md border-y border-light-outline-variant">
@@ -176,14 +160,6 @@ export function SareeQuickViewModal({
                     {saree.sareeColor}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-gutter-sm md:gap-gutter-md">
-                  <dt className="font-body text-body-sm text-light-on-surface-variant">
-                    Blouse Material
-                  </dt>
-                  <dd className="font-body text-body-sm text-light-on-surface text-right">
-                    {saree.blouseMaterial}
-                  </dd>
-                </div>
                 {saree.workDescription && (
                   <div className="flex justify-between gap-gutter-sm md:gap-gutter-md">
                     <dt className="font-body text-body-sm text-light-on-surface-variant">
@@ -195,43 +171,20 @@ export function SareeQuickViewModal({
                   </div>
                 )}
               </dl>
-
-              <div className="flex flex-col gap-1 p-gutter-sm rounded border border-light-outline-variant bg-light-surface">
-                <div className="flex items-start gap-gutter-sm">
-                  <input
-                    id="modal-tailoring-toggle"
-                    type="checkbox"
-                    checked={tailoring}
-                    onChange={(e) => setTailoring(e.target.checked)}
-                    className="mt-0.5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
-                  />
-                  <label
-                    htmlFor="modal-tailoring-toggle"
-                    className="font-body text-body-sm font-medium text-light-on-surface cursor-pointer select-none"
-                  >
-                    With Blouse Stitching**
-                  </label>
-                </div>
-                <p className="font-body text-label-sm text-light-on-surface-variant pl-6">
-                  **Blouse stitching &amp; fall-pico available on request — get in touch (additional charges apply).
-                </p>
-              </div>
             </div>
 
             <div className="flex flex-col gap-gutter-sm md:pt-gutter-sm">
-              <button
-                id="modal-add-to-cart"
-                type="button"
-                onClick={() => onAddToCart(saree.id, tailoring)}
+              <a
+                href={buildSareeWhatsAppUrl(saree)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary hover:bg-terracotta transition-colors duration-state-change ease-state-change"
               >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  shopping_bag
-                </span>
+                <WhatsAppIcon />
                 <span data-design-text-token="label-lg" className="font-label text-label-lg">
-                  Add to Cart
+                  Buy / Enquire on WhatsApp
                 </span>
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={() => onViewFullDetails(saree)}

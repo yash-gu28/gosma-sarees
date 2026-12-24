@@ -4,7 +4,7 @@ import { WhatsAppIcon } from "./Icons";
 export function HeroSection() {
   const heroWhatsappHref = buildWhatsAppUrl(
     STUDIO_WHATSAPP_PHONE,
-    "Namaste Gomsa Sarees! I would like to chat with your studio about a saree."
+    "Namaste Gomsa Sarees! I would like to connect with your studio about a saree."
   );
 
   return (
@@ -15,12 +15,12 @@ export function HeroSection() {
             <div className="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden bg-terracotta-deep shrink-0 flex items-center justify-center p-1.5">
               <img
                 src={BRAND_IMAGES.badgeIcon}
-                alt="Gomsa Sarees Vintage Sewing Machine Emblem"
+                alt="Gomsa Sarees Emblem"
                 className="w-full h-full object-contain"
               />
             </div>
             <span data-design-text-token="label-md" className="font-label text-label-md text-light-on-surface-variant">
-              Diamond Chiffon &amp; <span className="hidden md:inline">Studio </span>Tailoring
+              Diamond Chiffon · <span className="hidden md:inline">Handcrafted in </span>Jodhpur &amp; Jaipur
             </span>
           </div>
 
@@ -35,8 +35,8 @@ export function HeroSection() {
             data-design-text-token="body-lg"
             className="font-body text-body-md md:text-body-lg text-light-on-surface-variant md:max-w-prose text-pretty"
           >
-            Every Gomsa saree is crafted in fluid Diamond Chiffon with thoughtfully paired blouse fabrics and finished to your measurements. Curate your bag below and send your order directly via WhatsApp for personal styling
-            <span className="hidden md:inline">, live drape videos,</span> and confirmation.
+            Every Gomsa saree is crafted in fluid Diamond Chiffon in Jodhpur &amp; Jaipur. Explore our collections and connect directly via WhatsApp for pricing,
+            <span className="hidden md:inline"> live drape videos,</span> and personal ordering.
           </p>
 
           <div className="grid grid-cols-2 gap-gutter-sm w-full md:inline-grid md:grid-cols-2 md:w-auto md:gap-gutter-md md:pt-gutter-xs items-stretch">

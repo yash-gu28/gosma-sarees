@@ -14,7 +14,6 @@ interface SareeDetailPageProps {
   wishlistIds: string[];
   onBackHome: (sectionId?: string) => void;
   onSelectSaree: (saree: Saree) => void;
-  onAddToCart: (sareeId: string, qty: number, tailoring: boolean) => void;
   onToggleWishlist: (sareeId: string) => void;
 }
 
@@ -26,20 +25,16 @@ export function SareeDetailPage({
   wishlistIds,
   onBackHome,
   onSelectSaree,
-  onAddToCart,
   onToggleWishlist,
 }: SareeDetailPageProps) {
   const [selectedAngleIdx, setSelectedAngleIdx] = useState(0);
-  const [qty, setQty] = useState(1);
-  const [tailoring, setTailoring] = useState(false);
-  const [pincode, setPincode] = useState("411001");
+  const [pincode, setPincode] = useState("302001");
   const [deliveryStatus, setDeliveryStatus] = useState<{
     valid: boolean;
     message: string;
   }>({
     valid: true,
-    message:
-      "Shipping included Pan India · Estimated delivery in 3–5 business days.",
+    message: "Shipping included Pan India · Estimated delivery in 3–5 business days.",
   });
   const [activeTab, setActiveTab] = useState<DetailTabId>("description");
   const [isZoomOpen, setIsZoomOpen] = useState(false);
@@ -48,8 +43,6 @@ export function SareeDetailPage({
 
   useEffect(() => {
     setSelectedAngleIdx(0);
-    setQty(1);
-    setTailoring(false);
     setActiveTab("description");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [saree.id]);
@@ -60,7 +53,7 @@ export function SareeDetailPage({
   const tabs: { id: DetailTabId; label: string }[] = [
     { id: "description", label: "Description" },
     { id: "care", label: "Fabric & Care" },
-    { id: "shipping", label: "Shipping & Returns" },
+    { id: "shipping", label: "Shipping & Ordering" },
   ];
 
   const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
@@ -83,11 +76,11 @@ export function SareeDetailPage({
     if (!/^[1-9][0-9]{5}$/.test(clean)) {
       setDeliveryStatus({
         valid: false,
-        message: "Please enter a valid 6-digit Indian pincode (e.g., 400001 or 411001).",
+        message: "Please enter a valid 6-digit Indian pincode (e.g., 302001 or 400001).",
       });
       return;
     }
-    const metro = /^[1456]/.test(clean);
+    const metro = /^[13456]/.test(clean);
     setDeliveryStatus({
       valid: true,
       message: metro
@@ -99,19 +92,11 @@ export function SareeDetailPage({
   const directWhatsappUrl = buildWhatsAppUrl(
     STUDIO_WHATSAPP_PHONE,
     [
-      `Namaste Gomsa Sarees! I'd like to order:`,
+      `Namaste Gomsa Sarees! I'd like to know the price and buy:`,
       `${saree.name} (${saree.code}) — ${saree.collectionLabel}`,
       `Saree Color: ${saree.sareeColor}`,
       `Saree Material: ${saree.sareeMaterial}`,
-      `Blouse Material: ${saree.blouseMaterial}`,
       saree.workDescription ? `Work: ${saree.workDescription}` : "",
-      `Price: ${saree.price}`,
-      `Quantity: ${qty}`,
-      `Stitching / Fall-Pico: ${
-        tailoring
-          ? "With stitching / fall-pico — get in touch for additional charges"
-          : "None (saree & unstitched blouse material only)"
-      }`,
       pincode.trim() ? `Delivery Pincode: ${pincode.trim()}` : "",
     ]
       .filter(Boolean)
@@ -173,7 +158,7 @@ export function SareeDetailPage({
                         saree={saree}
                         src={angle.src}
                         alt={angle.label}
-                        className="w-full aspect-[3/4] object-cover rounded-sm"
+                        className="w-full aspect-[3/4] object-cover object-top rounded-sm"
                       />
                     </button>
                   );
@@ -220,7 +205,7 @@ export function SareeDetailPage({
                         saree={saree}
                         src={angle.src}
                         alt={angle.label}
-                        className="w-full h-16 object-cover rounded-sm"
+                        className="w-full h-16 object-cover object-top rounded-sm"
                       />
                       <span className="font-label text-label-sm text-light-on-surface">
                         {angle.label}
@@ -232,7 +217,7 @@ export function SareeDetailPage({
             )}
           </div>
 
-          {/* Right Column: Purchase & Specification Panel */}
+          {/* Right Column: Details & WhatsApp CTA */}
           <div className="lg:col-span-6 flex flex-col gap-gutter-md">
             <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
               <span
@@ -240,6 +225,9 @@ export function SareeDetailPage({
                 className="font-mono text-mono-sm text-light-primary tracking-wider uppercase"
               >
                 {saree.collectionLabel} · {saree.code}
+              </span>
+              <span className="px-2 py-0.5 rounded-sm bg-light-surface-container-high font-label text-label-sm text-light-on-surface">
+                {saree.sareeMaterial}
               </span>
             </div>
 
@@ -250,14 +238,6 @@ export function SareeDetailPage({
               >
                 {saree.name}
               </h1>
-              <div className="mt-gutter-sm flex flex-wrap items-baseline gap-gutter-sm">
-                <span className="font-title text-headline-sm text-light-primary tabular-nums">
-                  {saree.price}
-                </span>
-                <span className="px-2 py-0.5 rounded-sm bg-light-surface-container-high font-label text-label-sm text-light-on-surface">
-                  {saree.sareeMaterial}
-                </span>
-              </div>
               <p
                 data-design-text-token="body-md"
                 className="font-body text-body-md text-light-on-surface mt-gutter-sm text-pretty"
@@ -268,11 +248,11 @@ export function SareeDetailPage({
                 data-design-text-token="body-sm"
                 className="font-body text-body-sm text-light-on-surface-variant mt-1"
               >
-                Saree &amp; unstitched blouse material price · Shipping included Pan India (no stitching or fall-pico included).
+                Shipping included Pan India. Connect with our studio on WhatsApp for pricing, live drape videos, and ordering.
               </p>
             </div>
 
-            {/* 2x2 Specs Box */}
+            {/* Specs Box */}
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low">
               <div>
                 <dt className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
@@ -300,92 +280,29 @@ export function SareeDetailPage({
                   <span>{saree.sareeColor}</span>
                 </dd>
               </div>
-              <div>
-                <dt className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
-                  Blouse Material
-                </dt>
-                <dd className="font-body text-body-md text-light-on-surface mt-0.5">
-                  {saree.blouseMaterial}
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
-                  Work Description
-                </dt>
-                <dd className="font-body text-body-md text-light-on-surface mt-0.5">
-                  {saree.workDescription || "Signature plain / dyed finish"}
-                </dd>
-              </div>
+              {saree.workDescription && (
+                <div className="sm:col-span-2">
+                  <dt className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
+                    Work Description
+                  </dt>
+                  <dd className="font-body text-body-md text-light-on-surface mt-0.5">
+                    {saree.workDescription}
+                  </dd>
+                </div>
+              )}
             </dl>
 
-            {/* Tailoring Option */}
-            <div className="flex flex-col gap-1 p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low">
-              <div className="flex items-start gap-gutter-sm">
-                <input
-                  id="pdp-tailoring-toggle"
-                  type="checkbox"
-                  checked={tailoring}
-                  onChange={(e) => setTailoring(e.target.checked)}
-                  className="mt-0.5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary"
-                />
-                <label
-                  htmlFor="pdp-tailoring-toggle"
-                  className="font-body text-body-sm font-medium text-light-on-surface cursor-pointer select-none"
-                >
-                  With Blouse Stitching**
-                </label>
-              </div>
-              <p className="font-body text-label-sm text-light-on-surface-variant pl-6">
-                **Blouse stitching &amp; fall-pico available on request — get in touch on WhatsApp (additional charges apply).
-              </p>
-            </div>
-
-            {/* Qty + Add to Cart + Order on WhatsApp + Wishlist */}
+            {/* Primary WhatsApp Buy CTA + Wishlist */}
             <div className="flex flex-wrap items-center gap-gutter-sm">
-              <div className="inline-flex items-center border border-light-outline-variant rounded bg-light-surface-container-low h-11">
-                <button
-                  type="button"
-                  onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  aria-label="Decrease quantity"
-                  className="px-3 h-full text-light-on-surface hover:bg-light-surface-container-high"
-                >
-                  -
-                </button>
-                <span className="px-3 font-mono text-mono-sm tabular-nums text-light-on-surface">
-                  {qty}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQty((q) => q + 1)}
-                  aria-label="Increase quantity"
-                  className="px-3 h-full text-light-on-surface hover:bg-light-surface-container-high"
-                >
-                  +
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => onAddToCart(saree.id, qty, tailoring)}
-                className="flex-1 min-w-[140px] h-11 inline-flex items-center justify-center gap-gutter-xs px-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-terracotta transition-colors duration-state-change ease-state-change"
-              >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  shopping_bag
-                </span>
-                <span data-design-text-token="label-lg" className="font-label text-label-lg">
-                  Add to Cart
-                </span>
-              </button>
-
               <a
                 href={directWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 min-w-[165px] h-11 inline-flex items-center justify-center gap-gutter-xs px-gutter-md rounded border border-light-primary bg-light-surface-container-low text-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
+                className="flex-1 min-w-[200px] h-12 inline-flex items-center justify-center gap-gutter-sm px-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-terracotta transition-colors duration-state-change ease-state-change"
               >
-                <WhatsAppIcon />
+                <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span data-design-text-token="label-lg" className="font-label text-label-lg">
-                  Order on WhatsApp
+                  Buy / Enquire on WhatsApp
                 </span>
               </a>
 
@@ -398,7 +315,7 @@ export function SareeDetailPage({
                     ? `Remove ${saree.name} from wishlist`
                     : `Save ${saree.name} to wishlist`
                 }
-                className="w-11 h-11 inline-flex items-center justify-center rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary transition-colors duration-state-change"
+                className="w-12 h-12 inline-flex items-center justify-center rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary transition-colors duration-state-change"
               >
                 <span
                   className={`material-symbols-outlined text-title-lg ${
@@ -413,7 +330,7 @@ export function SareeDetailPage({
             </div>
 
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              Confirm availability, blouse stitching, and payment directly with our studio on WhatsApp.
+              Connect directly on WhatsApp for pricing, live drape videos, availability, and order confirmation.
             </p>
 
             {/* Delivery Availability Check */}
@@ -510,10 +427,8 @@ export function SareeDetailPage({
             <div className="flex flex-col gap-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty">
               <p className="text-light-on-surface">{saree.description}</p>
               <p>
-                Part of Gomsa&apos;s {saree.collectionLabel} collection. Listed price includes saree
-                and unstitched blouse material only (no stitching or fall-pico included). With
-                stitching or fall-pico finishing, please get in touch on WhatsApp — additional
-                charges apply.
+                Part of Gomsa&apos;s {saree.collectionLabel} collection. Connect with our studio on
+                WhatsApp for pricing, drape videos, and custom requests.
               </p>
             </div>
           )}
@@ -575,12 +490,6 @@ export function SareeDetailPage({
                 {item.code} · {item.sareeColor}
               </span>
               <h3 className="font-headline text-headline-sm text-light-on-surface">{item.name}</h3>
-              <p className="font-body text-body-sm text-light-on-surface-variant">
-                Blouse: {item.blouseMaterial}
-              </p>
-              <p className="font-body text-body-md text-light-primary tabular-nums pt-0.5">
-                {item.price}
-              </p>
             </button>
           ))}
         </div>

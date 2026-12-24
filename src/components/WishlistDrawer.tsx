@@ -1,4 +1,9 @@
-import { STUDIO_WHATSAPP_PHONE, buildWhatsAppUrl, type Saree } from "../data/sarees";
+import {
+  STUDIO_WHATSAPP_PHONE,
+  buildSareeWhatsAppUrl,
+  buildWhatsAppUrl,
+  type Saree,
+} from "../data/sarees";
 import { useDialogModal } from "../hooks/useDialogModal";
 import { WhatsAppIcon } from "./Icons";
 import { SareeVisual } from "./SareeVisual";
@@ -9,7 +14,6 @@ interface WishlistDrawerProps {
   sarees: Saree[];
   onClose: () => void;
   onRemoveWishlist: (sareeId: string) => void;
-  onMoveToCart: (sareeId: string) => void;
   onQuickView: (saree: Saree) => void;
 }
 
@@ -19,7 +23,6 @@ export function WishlistDrawer({
   sarees,
   onClose,
   onRemoveWishlist,
-  onMoveToCart,
   onQuickView,
 }: WishlistDrawerProps) {
   const dialogRef = useDialogModal(isOpen, onClose);
@@ -29,14 +32,14 @@ export function WishlistDrawer({
     if (savedSarees.length === 0) {
       return buildWhatsAppUrl(
         STUDIO_WHATSAPP_PHONE,
-        "Namaste Gomsa Sarees! I'd love styling recommendations from your latest collection."
+        "Namaste Gomsa Sarees! I'd love pricing and recommendations from your latest collection."
       );
     }
     const lines = [
-      "Namaste Gomsa Sarees! I've saved these sarees in my wishlist and would love live photos/drape videos:",
+      "Namaste Gomsa Sarees! I've saved these sarees in my wishlist and would love pricing & live photos/drape videos:",
     ];
     savedSarees.forEach((s, i) => {
-      lines.push(`${i + 1}. ${s.name} (${s.code} · ${s.sareeColor}) - ${s.price}`);
+      lines.push(`${i + 1}. ${s.name} (${s.code} · ${s.sareeColor})`);
     });
     return buildWhatsAppUrl(STUDIO_WHATSAPP_PHONE, lines.join("\n"));
   };
@@ -127,8 +130,8 @@ export function WishlistDrawer({
                       <h3 className="font-headline text-headline-sm text-light-on-surface leading-tight">
                         {saree.name}
                       </h3>
-                      <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                        {saree.price} · {saree.blouseMaterial}
+                      <p className="font-body text-body-sm text-light-on-surface-variant">
+                        {saree.collectionLabel}
                       </p>
                     </div>
                     <button
@@ -143,16 +146,17 @@ export function WishlistDrawer({
                     </button>
                   </div>
                   <div className="pt-1">
-                    <button
-                      type="button"
-                      onClick={() => onMoveToCart(saree.id)}
+                    <a
+                      href={buildSareeWhatsAppUrl(saree)}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-terracotta transition-colors duration-state-change ease-state-change"
                     >
-                      <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                        shopping_bag
+                      <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                      <span className="font-label text-label-sm md:text-label-md">
+                        Buy on WhatsApp
                       </span>
-                      <span className="font-label text-label-sm md:text-label-md">Move to Bag</span>
-                    </button>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -165,7 +169,7 @@ export function WishlistDrawer({
             data-design-text-token="body-sm"
             className="font-body text-body-sm text-light-on-surface-variant"
           >
-            Want to see these sarees side by side in natural light? Ask our stylists on WhatsApp.
+            Connect on WhatsApp for pricing, live natural-light videos, and ordering.
           </p>
           <a
             href={buildWishlistWhatsappUrl()}
@@ -175,7 +179,7 @@ export function WishlistDrawer({
           >
             <WhatsAppIcon />
             <span data-design-text-token="label-lg" className="font-label text-label-lg">
-              Request Videos on WhatsApp
+              Enquire on WhatsApp
             </span>
           </a>
         </footer>

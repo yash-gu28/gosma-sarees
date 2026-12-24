@@ -16,15 +16,6 @@ export const SAREE_MATERIAL = "Diamond Chiffon";
 export type CollectionSlug = "og-collection" | "rangreza" | "party-edit" | "lehariya-season";
 export type NavCategorySlug = "all" | CollectionSlug;
 
-export type BlouseMaterial =
-  | "Brocade"
-  | "Pure Crepe"
-  | "Swiss Cotton"
-  | "Pure Silk"
-  | "Modale Silk"
-  | "Georgette 40gsm"
-  | "Cotton";
-
 export interface SareeAngle {
   label: string;
   src: string;
@@ -44,12 +35,8 @@ export interface Saree {
   collectionLabel: string;
   sareeColor: string;
   sareeMaterial: string;
-  blouseMaterial: BlouseMaterial;
   workDescription: string;
   length: string;
-  priceNum: number;
-  price: string;
-  blouse: string;
   care: string;
   description: string;
   fabricCareDetails: string[];
@@ -59,12 +46,6 @@ export interface Saree {
   image: string;
   angles: SareeAngle[];
   displayOrder: number;
-}
-
-export interface CartItem {
-  id: string;
-  qty: number;
-  tailoring: boolean;
 }
 
 export interface CategoryPageMeta {
@@ -99,7 +80,7 @@ export const NAV_CATEGORIES: CategoryPageMeta[] = [
     breadcrumb: "The OG Collection",
     title: "The OG Collection — 1st",
     subtitle:
-      "Signature Diamond Chiffon sarees paired with Brocade and Pure Crepe blouses, finished with zardozi, sequence, kerdana, and moti work.",
+      "Signature Diamond Chiffon sarees finished with zardozi, sequence, kerdana, and moti handwork.",
   },
   {
     slug: "rangreza",
@@ -107,7 +88,7 @@ export const NAV_CATEGORIES: CategoryPageMeta[] = [
     breadcrumb: "Rangreza",
     title: "2nd Collection — Rangreza",
     subtitle:
-      "Expressive dual and multi-tone Diamond Chiffon drapes with Swiss Cotton, Pure Silk, and Modale Silk blouses.",
+      "Expressive dual and multi-tone Diamond Chiffon drapes with kerdana, resham, Calcutta zari, and mirror work.",
   },
   {
     slug: "party-edit",
@@ -115,7 +96,7 @@ export const NAV_CATEGORIES: CategoryPageMeta[] = [
     breadcrumb: "Party Edit",
     title: "3rd Collection — Party Edit",
     subtitle:
-      "Statement Diamond Chiffon sarees with 40gsm Georgette blouses and hand-crafted motif embroidery.",
+      "Statement Diamond Chiffon sarees crafted with hand-embroidered motif artistry for celebrations.",
   },
   {
     slug: "lehariya-season",
@@ -123,30 +104,26 @@ export const NAV_CATEGORIES: CategoryPageMeta[] = [
     breadcrumb: "Lehariya Season",
     title: "Lehariya Season",
     subtitle:
-      "Breezy Diamond Chiffon Lehariya drapes paired with Modale Silk, Cotton, Swiss Cotton, and Pure Crepe blouses.",
+      "Breezy Diamond Chiffon Lehariya drapes in Jaipur's signature wave palettes.",
   },
 ];
 
-export const BLOUSE_MATERIALS: BlouseMaterial[] = [
-  "Brocade",
-  "Pure Crepe",
-  "Swiss Cotton",
-  "Pure Silk",
-  "Modale Silk",
-  "Georgette 40gsm",
-  "Cotton",
-];
-
-export const INITIAL_CART: CartItem[] = [];
 export const INITIAL_WISHLIST: string[] = [];
-
-export function formatINR(amount: number): string {
-  return "₹" + Number(amount).toLocaleString("en-IN");
-}
 
 export function buildWhatsAppUrl(phone: string, message: string): string {
   const cleanPhone = String(phone).replace(/[^0-9]/g, "");
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildSareeWhatsAppUrl(saree: Saree): string {
+  const lines = [
+    "Namaste Gomsa Sarees! I'd like to know the price and details for:",
+    `${saree.name} (${saree.code}) — ${saree.collectionLabel}`,
+    `Color: ${saree.sareeColor}`,
+    `Material: ${saree.sareeMaterial}`,
+    saree.workDescription ? `Work: ${saree.workDescription}` : "",
+  ].filter(Boolean);
+  return buildWhatsAppUrl(STUDIO_WHATSAPP_PHONE, lines.join("\n"));
 }
 
 const SEARCH_SYNONYMS: Record<string, string[]> = {
@@ -169,11 +146,6 @@ const SEARCH_SYNONYMS: Record<string, string[]> = {
   zari: ["jari"],
   jari: ["zari"],
   chiffon: ["diamond chiffon"],
-  georgette: ["georgette 40gsm"],
-  crepe: ["pure crepe"],
-  brocade: ["brocade"],
-  cotton: ["swiss cotton", "cotton"],
-  silk: ["pure silk", "modale silk"],
   chaandni: ["chandni"],
   chandni: ["chaandni"],
   raatrani: ["ratrani", "raat rani"],
@@ -200,7 +172,7 @@ function expandTokenVariants(token: string): string[] {
 }
 
 export function searchSarees(sarees: Saree[], rawQuery: string): Saree[] {
-  const normalized = rawQuery.trim().toLowerCase().replace(/[,₹]/g, "");
+  const normalized = rawQuery.trim().toLowerCase();
   if (!normalized) return sarees;
 
   const tokens = normalized.split(/\s+/).filter(Boolean);
@@ -212,13 +184,11 @@ export function searchSarees(sarees: Saree[], rawQuery: string): Saree[] {
     const nameLower = saree.name.toLowerCase();
     const codeLower = saree.code.toLowerCase();
     const colorLower = saree.sareeColor.toLowerCase();
-    const blouseLower = saree.blouseMaterial.toLowerCase();
     const workLower = saree.workDescription.toLowerCase();
     const collectionLower = saree.collectionLabel.toLowerCase();
     const descLower = saree.description.toLowerCase();
-    const priceDigits = String(saree.priceNum);
 
-    const fullHaystack = `${nameLower} ${codeLower} ${collectionLower} ${colorLower} ${blouseLower} ${workLower} ${saree.sareeMaterial.toLowerCase()} ${descLower} ${priceDigits}`;
+    const fullHaystack = `${nameLower} ${codeLower} ${collectionLower} ${colorLower} ${workLower} ${saree.sareeMaterial.toLowerCase()} ${descLower}`;
 
     let allTokensMatch = true;
     let score = 0;
@@ -235,9 +205,7 @@ export function searchSarees(sarees: Saree[], rawQuery: string): Saree[] {
           else if (nameLower.includes(variant)) score += 45;
           else if (colorLower.includes(variant)) score += 30;
           else if (workLower.includes(variant)) score += 25;
-          else if (blouseLower.includes(variant)) score += 20;
           else if (collectionLower.includes(variant)) score += 15;
-          else if (priceDigits.includes(variant)) score += 15;
           else score += 5;
         }
       }
@@ -266,10 +234,8 @@ interface RawSareeSeed {
   collectionSlug: CollectionSlug;
   collectionLabel: string;
   sareeColor: string;
-  blouseMaterial: BlouseMaterial;
   workDescription: string;
   description?: string;
-  priceNum: number;
   swatchHexes: string[];
   displayOrder: number;
   image?: string;
@@ -283,8 +249,8 @@ function createSaree(seed: RawSareeSeed): Saree {
   const description =
     seed.description ??
     (seed.collectionSlug === "lehariya-season"
-      ? `Jaipur's signature Lehariya wave pattern in ${seed.sareeColor} on breezy ${SAREE_MATERIAL}, paired with unstitched ${seed.blouseMaterial} blouse material — made for sunlit celebrations and timeless grace.`
-      : `${SAREE_MATERIAL} saree in ${seed.sareeColor}${workClause}, paired with unstitched ${seed.blouseMaterial} blouse material.`);
+      ? `Jaipur's signature Lehariya wave pattern in ${seed.sareeColor} on breezy ${SAREE_MATERIAL} — made for sunlit celebrations and timeless grace.`
+      : `${SAREE_MATERIAL} saree in ${seed.sareeColor}${workClause}.`);
 
   return {
     id: seed.id,
@@ -295,17 +261,12 @@ function createSaree(seed: RawSareeSeed): Saree {
     collectionLabel: seed.collectionLabel,
     sareeColor: seed.sareeColor,
     sareeMaterial: SAREE_MATERIAL,
-    blouseMaterial: seed.blouseMaterial,
     workDescription: seed.workDescription,
-    length: "5.5 meters + Blouse Piece",
-    priceNum: seed.priceNum,
-    price: formatINR(seed.priceNum),
-    blouse: `${seed.blouseMaterial} (unstitched material)`,
+    length: "5.5 meters",
     care: "Dry clean only · Store in cotton muslin",
     description,
     fabricCareDetails: [
       `Saree Material: ${SAREE_MATERIAL}`,
-      `Blouse Material: ${seed.blouseMaterial}`,
       seed.workDescription
         ? `Handwork & Detailing: ${seed.workDescription}`
         : "Signature plain/dyed Diamond Chiffon drape finish",
@@ -313,9 +274,8 @@ function createSaree(seed: RawSareeSeed): Saree {
     ],
     shippingDetails: [
       "Shipping included Pan India — no extra delivery charges",
-      "Listed price covers saree & unstitched blouse material + Pan-India shipping (no stitching or fall-pico included)",
-      "With stitching or fall-pico finishing: get in touch on WhatsApp — additional charges apply",
-      "Made and finished to order; dispatch timeline & prepaid payment confirmed via WhatsApp Concierge",
+      "Connect directly on WhatsApp for pricing, live drape videos, and availability",
+      "Made to order; dispatch timeline & prepaid payment confirmed via WhatsApp Concierge",
     ],
     swatchHexes: seed.swatchHexes,
     colorOptions: [{ name: seed.sareeColor, hex: seed.swatchHexes[0] }],
@@ -340,11 +300,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "og-collection",
     collectionLabel: "The OG Collection",
     sareeColor: "Powder Pink",
-    blouseMaterial: "Brocade",
     workDescription: "sequence, kerdana, threads jaal",
     description:
       "Inspired by the city we call home, where every shade of pink tells a story. Soft powder pink Diamond Chiffon handcrafted with sequence, kerdana, and thread jaal for timeless grace and modern elegance.",
-    priceNum: 21500,
     swatchHexes: ["#F2C6CE"],
     image: "/images/collection-1/2S0A9528.webp",
     angles: [
@@ -361,11 +319,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "og-collection",
     collectionLabel: "The OG Collection",
     sareeColor: "Rani",
-    blouseMaterial: "Brocade",
     workDescription: "Zardozi, sequence, zari jaali",
     description:
       "From soft blush to rich rani, crafted in Jaipur with love and legacy — a regal rani Diamond Chiffon drape adorned with zardozi, sequence, and zari jaali, woven slowly and made just for you.",
-    priceNum: 23500,
     swatchHexes: ["#C21E56"],
     image: "/images/collection-1/2S0A9423.webp",
     angles: [
@@ -382,11 +338,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "og-collection",
     collectionLabel: "The OG Collection",
     sareeColor: "Shades of Pink",
-    blouseMaterial: "Pure Crepe",
     workDescription: "Sequence",
     description:
       "Shades of pink blooming across fluid Diamond Chiffon with luminous sequence work — tailored in Jaipur to reflect effortless grace and modern elegance.",
-    priceNum: 19500,
     swatchHexes: ["#E47B9A", "#F4BAC9"],
     image: "/images/collection-1/2S0A9412.webp",
     angles: [
@@ -403,11 +357,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "og-collection",
     collectionLabel: "The OG Collection",
     sareeColor: "Electric Blue",
-    blouseMaterial: "Brocade",
     workDescription: "Jari, Sequence, kerdana",
     description:
       "An ode to the Blue City, where every hue holds a story — radiant electric blue Diamond Chiffon illuminated with jari, sequence, and kerdana motifs, handcrafted and made to order.",
-    priceNum: 24500,
     swatchHexes: ["#1E5AF0"],
     image: "/images/collection-1/2S0A9572.webp",
     angles: [
@@ -426,11 +378,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "og-collection",
     collectionLabel: "The OG Collection",
     sareeColor: "Powder Blue",
-    blouseMaterial: "Brocade",
     workDescription: "Sequence, Moti",
     description:
       "From the richness of sapphire to the calm of the sky — delicate powder blue motifs with sequence and moti work on airy Diamond Chiffon, woven slowly just for you.",
-    priceNum: 18500,
     swatchHexes: ["#B0D0E8"],
     image: "/images/collection-1/2S0A9483.webp",
     angles: [
@@ -448,11 +398,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "og-collection",
     collectionLabel: "The OG Collection",
     sareeColor: "Peacock Shade",
-    blouseMaterial: "Pure Crepe",
     workDescription: "Sequence",
     description:
       "An ode to the Blue City — shaded peacock tones flowing across Diamond Chiffon with fine sequence detailing, crafted to reflect timeless grace and modern elegance.",
-    priceNum: 19500,
     swatchHexes: ["#146B78", "#1E4B8A"],
     image: "/images/collection-1/2S0A9594.webp",
     angles: [
@@ -470,11 +418,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "og-collection",
     collectionLabel: "The OG Collection",
     sareeColor: "Butter Yellow",
-    blouseMaterial: "Brocade",
     workDescription: "moti work & sequence",
     description:
       "Sunlit butter yellow Diamond Chiffon dotted with hand-placed moti work and sequence — because true beauty lies in the details, made slowly for radiant daytime moments.",
-    priceNum: 16500,
     swatchHexes: ["#F4DC82"],
     image: "/images/collection-1/2S0A8885.webp",
     angles: [
@@ -493,11 +439,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "og-collection",
     collectionLabel: "The OG Collection",
     sareeColor: "Sea Green",
-    blouseMaterial: "Brocade",
     workDescription: "moti work & sequence",
     description:
       "Breezy sea green Diamond Chiffon finished with delicate moti work and sequence — light, luminous, and crafted for understated elegance.",
-    priceNum: 16500,
     swatchHexes: ["#6BB7A0"],
     image: "/images/collection-1/2S0A9004.webp",
     angles: [
@@ -515,11 +459,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "og-collection",
     collectionLabel: "The OG Collection",
     sareeColor: "Red",
-    blouseMaterial: "Brocade",
     workDescription: "sequence & kerdana threads",
     description:
       "A timeless red drape, handcrafted with sequins and kerdana thread work along a delicate border. Each shimmer whispers of love, celebration, and grace — made for moments that mean a little more.",
-    priceNum: 18000,
     swatchHexes: ["#B22222"],
     image: "/images/collection-1/2S0A9622.webp",
     angles: [
@@ -537,11 +479,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "og-collection",
     collectionLabel: "The OG Collection",
     sareeColor: "White",
-    blouseMaterial: "Brocade",
     workDescription: "",
     description:
-      "Pure ivory-white Diamond Chiffon paired with a rich brocade blouse — serene, luminous, and tailored to reflect timeless grace and modern elegance.",
-    priceNum: 24500,
+      "Pure ivory-white Diamond Chiffon — serene, luminous, and tailored to reflect timeless grace and modern elegance.",
     swatchHexes: ["#F7F5F0"],
     image: "/images/collection-1/noor-1.webp",
     angles: [
@@ -563,11 +503,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "rangreza",
     collectionLabel: "Rangreza",
     sareeColor: "Shades of wine + White",
-    blouseMaterial: "Swiss Cotton",
     workDescription: "Kerdana & moti",
     description:
       "Twilight captured in shades of wine fading into white on Diamond Chiffon, traced with delicate kerdana and moti along a scalloped border.",
-    priceNum: 15500,
     swatchHexes: ["#6D1D3A", "#F6F3EC"],
     image: "/images/rangreza-party/IMG_6835.webp",
     angles: [
@@ -587,11 +525,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "rangreza",
     collectionLabel: "Rangreza",
     sareeColor: "Shades of coffee + White",
-    blouseMaterial: "Swiss Cotton",
     workDescription: "Kerdana & moti",
     description:
       "Warm coffee hues blending softly into white on fluid Diamond Chiffon, finished with subtle kerdana and moti handwork.",
-    priceNum: 15500,
     swatchHexes: ["#6F4E37", "#F6F3EC"],
     image: "/images/rangreza-party/the-saanjh-1.webp",
     angles: [{ label: "Flat Lay & Border", src: "/images/rangreza-party/the-saanjh-1.webp" }],
@@ -605,11 +541,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "rangreza",
     collectionLabel: "Rangreza",
     sareeColor: "Yellow + White",
-    blouseMaterial: "Pure Silk",
     workDescription: "Surai, white moti",
     description:
       "Moonlit yellow and white Diamond Chiffon embellished with surai and white moti work — made for festive celebrations and sunlit poise.",
-    priceNum: 18500,
     swatchHexes: ["#F2C94C", "#F6F3EC"],
     image: "/images/rangreza-party/IMG_8817.webp",
     angles: [{ label: "Border & Drape", src: "/images/rangreza-party/IMG_8817.webp" }],
@@ -623,11 +557,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "rangreza",
     collectionLabel: "Rangreza",
     sareeColor: "Turquoise + Orange",
-    blouseMaterial: "Swiss Cotton",
     workDescription: "Calcutta Zari Work",
     description:
       "Vibrant turquoise meeting warm orange on Diamond Chiffon, elevated with intricate Calcutta zari work and artisanal heritage.",
-    priceNum: 21500,
     swatchHexes: ["#28A9B0", "#E87A24"],
     image: "/images/rangreza-party/kesariya-noor-1.webp",
     angles: [
@@ -645,11 +577,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "rangreza",
     collectionLabel: "Rangreza",
     sareeColor: "Pink + Purple + Blue",
-    blouseMaterial: "Modale Silk",
     workDescription: "resham & kerdana",
     description:
       "A dreamy gradient of pink, purple, and blue Diamond Chiffon accented with resham and kerdana embroidery — vibrant, fluid, and made just for you.",
-    priceNum: 11500,
     swatchHexes: ["#E57399", "#7C4D9C", "#3E7CB1"],
     image: "/images/rangreza-party/IMG_8818.webp",
     angles: [
@@ -666,11 +596,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "rangreza",
     collectionLabel: "Rangreza",
     sareeColor: "Green + Blue",
-    blouseMaterial: "Pure Silk",
     workDescription: "",
     description:
       "Lush green melting into cool blue on featherlight Diamond Chiffon — an effortless dual-tone drape made to flutter with quiet grace.",
-    priceNum: 13500,
     swatchHexes: ["#3D8B68", "#2B6CB0"],
     image: "/images/rangreza-party/IMG_8820.webp",
     angles: [
@@ -687,11 +615,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "rangreza",
     collectionLabel: "Rangreza",
     sareeColor: "Orange + Rani",
-    blouseMaterial: "Modale Silk",
     workDescription: "butterfly - sequence",
     description:
       "Fiery orange and rani pink Diamond Chiffon speckled with playful butterfly sequence motifs — spirited, colourful, and handcrafted.",
-    priceNum: 13500,
     swatchHexes: ["#E8752A", "#C21E56"],
     image: "/images/rangreza-party/IMG_8822.webp",
     angles: [{ label: "Full Drape", src: "/images/rangreza-party/IMG_8822.webp" }],
@@ -705,11 +631,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "rangreza",
     collectionLabel: "Rangreza",
     sareeColor: "Light blue + White",
-    blouseMaterial: "Modale Silk",
     workDescription: "",
     description:
       "Calm sky-blue fading into crisp white on Diamond Chiffon — because true beauty lies in the details, woven slowly, made just for you.",
-    priceNum: 22500,
     swatchHexes: ["#92CBE8", "#F6F3EC"],
     image: "/images/rangreza-party/IMG_6869.webp",
     angles: [
@@ -726,11 +650,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "rangreza",
     collectionLabel: "Rangreza",
     sareeColor: "Green + Pink",
-    blouseMaterial: "Modale Silk",
     workDescription: "mirror work & resham",
     description:
       "Fresh green and soft pink Diamond Chiffon detailed with mirror work and resham — joyful craft rooted in heritage.",
-    priceNum: 17500,
     swatchHexes: ["#4E936C", "#E4829C"],
     image: "/images/rangreza-party/IMG_6849.webp",
     angles: [
@@ -747,11 +669,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "rangreza",
     collectionLabel: "Rangreza",
     sareeColor: "Green + Blue",
-    blouseMaterial: "Swiss Cotton",
     workDescription: "mirror work & resham",
     description:
       "Earthy green and breezy blue Diamond Chiffon framed with mirror work and resham — light on the body and rich in artisanal detail.",
-    priceNum: 17500,
     swatchHexes: ["#4E936C", "#3A78B5"],
     image: "/images/rangreza-party/IMG_6846.webp",
     angles: [
@@ -774,11 +694,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "party-edit",
     collectionLabel: "Party Edit",
     sareeColor: "Purple",
-    blouseMaterial: "Georgette 40gsm",
     workDescription: "Kerdana & Sequence",
     description:
       "Regal purple Diamond Chiffon bloomed with golden kerdana and sequence motifs — bold, luminous, and crafted for unforgettable evenings.",
-    priceNum: 18500,
     swatchHexes: ["#6B3FA0"],
     image: "/images/rangreza-party/IMG_8794.webp",
     angles: [
@@ -796,11 +714,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "party-edit",
     collectionLabel: "Party Edit",
     sareeColor: "Wine",
-    blouseMaterial: "Georgette 40gsm",
     workDescription: "Black beads - TUBELIGHT moti kerdana sequence",
     description:
       "Deep wine Diamond Chiffon edged with black beads, tubelight moti, kerdana, and sequence — timeless cocktail glamour in an effortless drape.",
-    priceNum: 15500,
     swatchHexes: ["#691C32"],
     image: "/images/rangreza-party/IMG_8801.webp",
     angles: [
@@ -818,11 +734,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "party-edit",
     collectionLabel: "Party Edit",
     sareeColor: "Red",
-    blouseMaterial: "Georgette 40gsm",
     workDescription: "Fish - sequence, dabka, zari & kerdana",
     description:
       "Rich crimson red Diamond Chiffon adorned with sculpted fish motifs in sequence, dabka, zari, and kerdana — crafted for celebratory nights.",
-    priceNum: 13500,
     swatchHexes: ["#B72424"],
     image: "/images/rangreza-party/IMG_8810.webp",
     angles: [
@@ -839,11 +753,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "party-edit",
     collectionLabel: "Party Edit",
     sareeColor: "White",
-    blouseMaterial: "Georgette 40gsm",
     workDescription: "Dragonfly - kerdana salma and zari work",
     description:
       "Crisp white Diamond Chiffon embellished with dragonfly motifs in kerdana, salma, and zari work — airy, poised, and statement-making.",
-    priceNum: 16500,
     swatchHexes: ["#F7F5F0"],
     image: "/images/rangreza-party/IMG_8813.webp",
     angles: [{ label: "Full Drape", src: "/images/rangreza-party/IMG_8813.webp" }],
@@ -857,11 +769,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "party-edit",
     collectionLabel: "Party Edit",
     sareeColor: "Grey",
-    blouseMaterial: "Georgette 40gsm",
     workDescription: "Snake - moti & kerdana",
     description:
       "Sleek mist-grey Diamond Chiffon accented with sinuous snake motifs in moti and kerdana — bold contemporary craft with timeless poise.",
-    priceNum: 16500,
     swatchHexes: ["#85888D"],
     displayOrder: 25,
   },
@@ -873,11 +783,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "party-edit",
     collectionLabel: "Party Edit",
     sareeColor: "Rustic Orange",
-    blouseMaterial: "Georgette 40gsm",
     workDescription: "moon - moti & kerdana",
     description:
       "Rustic orange, with little moons in moti and kerdana, delicately scattered across the drape. A touch of shimmer, a feeling of nostalgia, made to be cherished for years to come.",
-    priceNum: 15500,
     swatchHexes: ["#C55E34"],
     image: "/images/rangreza-party/IMG_8803.webp",
     angles: [
@@ -895,15 +803,13 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "party-edit",
     collectionLabel: "Party Edit",
     sareeColor: "Olive Green",
-    blouseMaterial: "Georgette 40gsm",
     workDescription: "Black beads - TUBELIGHT moti kerdana sequence",
     description:
       "Earthy olive green Diamond Chiffon framed with black beads, tubelight moti, kerdana, and sequence — understated evening elegance.",
-    priceNum: 14500,
     swatchHexes: ["#5E6B38"],
     image: "/images/rangreza-party/IMG_8807.webp",
     angles: [
-      { label: "Border & Blouse", src: "/images/rangreza-party/IMG_8807.webp" },
+      { label: "Border Detail", src: "/images/rangreza-party/IMG_8807.webp" },
       { label: "Pleats & Border", src: "/images/rangreza-party/IMG_8808.webp" },
     ],
     displayOrder: 27,
@@ -916,11 +822,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "party-edit",
     collectionLabel: "Party Edit",
     sareeColor: "Beige",
-    blouseMaterial: "Georgette 40gsm",
     workDescription: "white moti & floral",
     description:
       "Soft beige Diamond Chiffon dotted with white moti pearls and delicate floral detailing — graceful, romantic, and light as air.",
-    priceNum: 16500,
     swatchHexes: ["#DFD1B8"],
     image: "/images/rangreza-party/IMG_8799.webp",
     angles: [
@@ -938,11 +842,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "party-edit",
     collectionLabel: "Party Edit",
     sareeColor: "Black",
-    blouseMaterial: "Georgette 40gsm",
     workDescription: "tornado - kerdana & sequence",
     description:
       "Midnight black Diamond Chiffon sparked with swirling tornado motifs in kerdana and sequence — crafted to shimmer under evening lights.",
-    priceNum: 19500,
     swatchHexes: ["#1E1C1A"],
     image: "/images/rangreza-party/IMG_8795.webp",
     angles: [
@@ -959,11 +861,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "party-edit",
     collectionLabel: "Party Edit",
     sareeColor: "Dark Green",
-    blouseMaterial: "Georgette 40gsm",
     workDescription: "moon",
     description:
       "Deep forest green Diamond Chiffon sprinkled with crescent moon motifs — poised, luminous, and timeless after dusk.",
-    priceNum: 15500,
     swatchHexes: ["#1C4E3A"],
     image: "/images/rangreza-party/IMG_8805.webp",
     angles: [
@@ -980,11 +880,9 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "party-edit",
     collectionLabel: "Party Edit",
     sareeColor: "Navy Blue",
-    blouseMaterial: "Georgette 40gsm",
     workDescription: "deer - Kerdana Work",
     description:
       "Classic navy blue Diamond Chiffon detailed with delicate deer motifs in fine kerdana work — understated heritage luxury for evening soirées.",
-    priceNum: 16500,
     swatchHexes: ["#1C2E4A"],
     image: "/images/rangreza-party/IMG_8816.webp",
     angles: [
@@ -1005,9 +903,7 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "lehariya-season",
     collectionLabel: "Lehariya Season",
     sareeColor: "Pastel",
-    blouseMaterial: "Modale Silk",
     workDescription: "",
-    priceNum: 8500,
     swatchHexes: ["#EED6DF", "#D3E4DC", "#F5E7C6"],
     displayOrder: 32,
   },
@@ -1019,9 +915,7 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "lehariya-season",
     collectionLabel: "Lehariya Season",
     sareeColor: "Blue & dark blue",
-    blouseMaterial: "Modale Silk",
     workDescription: "",
-    priceNum: 8500,
     swatchHexes: ["#5B9BD5", "#1B3B6F"],
     displayOrder: 33,
   },
@@ -1033,9 +927,7 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "lehariya-season",
     collectionLabel: "Lehariya Season",
     sareeColor: "Pink and dark blue",
-    blouseMaterial: "Cotton",
     workDescription: "",
-    priceNum: 8500,
     swatchHexes: ["#E57CA1", "#1B3B6F"],
     displayOrder: 34,
   },
@@ -1047,9 +939,7 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "lehariya-season",
     collectionLabel: "Lehariya Season",
     sareeColor: "Blue & red",
-    blouseMaterial: "Swiss Cotton",
     workDescription: "",
-    priceNum: 8500,
     swatchHexes: ["#2D6EB5", "#C42E2E"],
     displayOrder: 35,
   },
@@ -1061,9 +951,7 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "lehariya-season",
     collectionLabel: "Lehariya Season",
     sareeColor: "Red Purple",
-    blouseMaterial: "Swiss Cotton",
     workDescription: "",
-    priceNum: 8500,
     swatchHexes: ["#B8283B", "#6D3580"],
     displayOrder: 36,
   },
@@ -1075,9 +963,7 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "lehariya-season",
     collectionLabel: "Lehariya Season",
     sareeColor: "Yellow & Blue",
-    blouseMaterial: "Swiss Cotton",
     workDescription: "",
-    priceNum: 8500,
     swatchHexes: ["#F0C43E", "#2D6EB5"],
     displayOrder: 37,
   },
@@ -1089,9 +975,7 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "lehariya-season",
     collectionLabel: "Lehariya Season",
     sareeColor: "Red and pink",
-    blouseMaterial: "Swiss Cotton",
     workDescription: "",
-    priceNum: 8500,
     swatchHexes: ["#C42E2E", "#EA7CA1"],
     displayOrder: 38,
   },
@@ -1103,9 +987,7 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "lehariya-season",
     collectionLabel: "Lehariya Season",
     sareeColor: "Rani & green",
-    blouseMaterial: "Swiss Cotton",
     workDescription: "",
-    priceNum: 8500,
     swatchHexes: ["#C21E56", "#3E8B5B"],
     displayOrder: 39,
   },
@@ -1117,9 +999,7 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "lehariya-season",
     collectionLabel: "Lehariya Season",
     sareeColor: "Orange and Peach",
-    blouseMaterial: "Pure Crepe",
     workDescription: "",
-    priceNum: 8500,
     swatchHexes: ["#E87A24", "#F5B89A"],
     displayOrder: 40,
   },
@@ -1131,9 +1011,7 @@ const RAW_SAREES: RawSareeSeed[] = [
     collectionSlug: "lehariya-season",
     collectionLabel: "Lehariya Season",
     sareeColor: "Rani & light pink",
-    blouseMaterial: "Pure Crepe",
     workDescription: "",
-    priceNum: 8500,
     swatchHexes: ["#C21E56", "#F4BAC9"],
     displayOrder: 41,
   },

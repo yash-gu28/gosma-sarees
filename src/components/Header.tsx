@@ -10,7 +10,6 @@ import {
 import { SareeVisual } from "./SareeVisual";
 
 interface HeaderProps {
-  totalItems: number;
   wishlistCount: number;
   searchQuery: string;
   activeCategory: NavCategorySlug | null;
@@ -20,12 +19,10 @@ interface HeaderProps {
   onSelectSaree: (saree: Saree) => void;
   onNavigateSection: (sectionId?: string) => void;
   onOpenWishlist: () => void;
-  onOpenCart: () => void;
   onOpenMobileMenu: () => void;
 }
 
 export function Header({
-  totalItems,
   wishlistCount,
   searchQuery,
   activeCategory,
@@ -35,7 +32,6 @@ export function Header({
   onSelectSaree,
   onNavigateSection,
   onOpenWishlist,
-  onOpenCart,
   onOpenMobileMenu,
 }: HeaderProps) {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -89,7 +85,7 @@ export function Header({
       >
         {topResults.length === 0 ? (
           <div className="p-gutter-md text-center font-body text-body-sm text-light-on-surface-variant">
-            No sarees found for &ldquo;{trimmed}&rdquo;. Try searching a color, name, work (zardozi, moti, sequin), or blouse fabric.
+            No sarees found for &ldquo;{trimmed}&rdquo;. Try searching a color, name, or work (zardozi, moti, sequin).
           </div>
         ) : (
           <>
@@ -112,12 +108,12 @@ export function Header({
                         <span className="font-headline text-body-md font-medium text-light-on-surface truncate">
                           {saree.name}
                         </span>
-                        <span className="font-body text-body-sm font-medium text-light-primary tabular-nums shrink-0">
-                          {saree.price}
+                        <span className="font-mono text-mono-sm text-light-primary shrink-0">
+                          {saree.code}
                         </span>
                       </div>
                       <p className="font-body text-label-sm text-light-on-surface-variant truncate">
-                        {saree.collectionLabel} · {saree.sareeColor} · {saree.blouseMaterial}
+                        {saree.collectionLabel} · {saree.sareeColor}
                       </p>
                     </div>
                   </button>
@@ -208,8 +204,8 @@ export function Header({
                   onSearchChange(e.target.value);
                   setIsSearchFocused(true);
                 }}
-                placeholder="Search name, color, work, blouse..."
-                aria-label="Search sarees by name, color, work, blouse material, or price"
+                placeholder="Search name, color, work..."
+                aria-label="Search sarees by name, color, work, or collection"
                 className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant/75 font-body text-body-sm pl-9 pr-8 py-1.5 focus:border-light-primary focus:ring-light-primary"
               />
               {searchQuery && (
@@ -249,25 +245,6 @@ export function Header({
             )}
           </button>
 
-          {/* Circular Bag Button */}
-          <button
-            id="cart-open-btn"
-            type="button"
-            onClick={onOpenCart}
-            aria-label={`Open shopping bag (${totalItems} items)`}
-            className="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
-          >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              shopping_bag
-            </span>
-            <span
-              id="cart-badge-count"
-              className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums"
-            >
-              {totalItems}
-            </span>
-          </button>
-
           <button
             id="mobile-menu-open"
             type="button"
@@ -299,8 +276,8 @@ export function Header({
               onSearchChange(e.target.value);
               setIsSearchFocused(true);
             }}
-            placeholder="Search name, color, work, blouse..."
-            aria-label="Search sarees by name, color, work, blouse material, or price"
+            placeholder="Search name, color, work..."
+            aria-label="Search sarees by name, color, work, or collection"
             className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant/75 font-body text-body-sm pl-9 pr-9 py-1.5 focus:border-light-primary focus:ring-light-primary"
           />
           {searchQuery && (

@@ -34,7 +34,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
             className="h-10 w-auto object-contain"
           />
           <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-surface-variant">
-            Diamond Chiffon sarees and studio-tailored blouses, shared directly from our studio to your wardrobe.
+            Handcrafted Diamond Chiffon sarees from Jodhpur &amp; Jaipur, shared directly from our studio to your wardrobe.
           </p>
         </div>
 
@@ -125,7 +125,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
               className="h-12 w-auto object-contain"
             />
             <p data-design-text-token="body-md" className="font-body text-body-md text-light-on-surface-variant max-w-xs">
-              Diamond Chiffon sarees and studio-tailored blouses, shared directly from our studio to your wardrobe.
+              Handcrafted Diamond Chiffon sarees from Jodhpur &amp; Jaipur, shared directly from our studio to your wardrobe.
             </p>
           </div>
 

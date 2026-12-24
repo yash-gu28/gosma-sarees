@@ -1,12 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   ALL_SAREES_META,
-  INITIAL_CART,
   INITIAL_WISHLIST,
   NAV_CATEGORIES,
   SAREES,
-  type BlouseMaterial,
-  type CartItem,
   type NavCategorySlug,
   type Saree,
 } from "./data/sarees";
@@ -20,33 +17,10 @@ import { Footer } from "./components/Footer";
 import { CategoryListingPage } from "./components/CategoryListingPage";
 import { SareeDetailPage } from "./components/SareeDetailPage";
 import { SareeQuickViewModal } from "./components/SareeQuickViewModal";
-import { CartDrawer } from "./components/CartDrawer";
 import { WishlistDrawer } from "./components/WishlistDrawer";
 import { MobileDrawer } from "./components/MobileDrawer";
 
-const CART_STORAGE_KEY = "gomsa_cart_v1";
 const WISHLIST_STORAGE_KEY = "gomsa_wishlist_v1";
-
-function loadInitialCart(): CartItem[] {
-  if (typeof window === "undefined") return INITIAL_CART;
-  try {
-    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
-    if (!raw) return INITIAL_CART;
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return INITIAL_CART;
-    return parsed.filter(
-      (item): item is CartItem =>
-        Boolean(item) &&
-        typeof item.id === "string" &&
-        SAREES.some((s) => s.id === item.id) &&
-        typeof item.qty === "number" &&
-        item.qty > 0 &&
-        typeof item.tailoring === "boolean"
-    );
-  } catch {
-    return INITIAL_CART;
-  }
-}
 
 function loadInitialWishlist(): string[] {
   if (typeof window === "undefined") return INITIAL_WISHLIST;
@@ -89,16 +63,12 @@ export function App() {
     getCategoryFromUrl()
   );
   const [selectedCollection, setSelectedCollection] = useState<NavCategorySlug>("all");
-  const [selectedBlouse, setSelectedBlouse] = useState<BlouseMaterial | null>(null);
   const [searchQuery, setSearchQuery] = useState(() => getSearchFromUrl());
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => loadInitialWishlist());
   const [quickViewSaree, setQuickViewSaree] = useState<Saree | null>(null);
-  const [cart, setCart] = useState<CartItem[]>(() => loadInitialCart());
-  const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
   const activeSaree = activeSareeId ? SAREES.find((s) => s.id === activeSareeId) ?? null : null;
   const activeCategoryMeta =
     activeCategory === "all"
@@ -106,14 +76,6 @@ export function App() {
       : activeCategory
       ? NAV_CATEGORIES.find((c) => c.slug === activeCategory) ?? null
       : null;
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-    } catch {
-      // Ignore storage quota/private mode errors
-    }
-  }, [cart]);
 
   useEffect(() => {
     try {
@@ -133,7 +95,7 @@ export function App() {
 
     if (activeSaree) {
       const title = `${activeSaree.name} (${activeSaree.code}) — ${activeSaree.sareeColor} ${activeSaree.sareeMaterial} Saree | Gomsa Sarees`;
-      const desc = `${activeSaree.name} (${activeSaree.price}) — ${activeSaree.description} Blouse material: ${activeSaree.blouseMaterial}. Shipping included Pan India.`;
+      const desc = `${activeSaree.name} (${activeSaree.code}) — ${activeSaree.description} ${activeSaree.sareeColor} ${activeSaree.sareeMaterial} with ${activeSaree.workDescription}. Shipping included Pan India.`;
       const pageUrl = `https://gomsasarees.com/?saree=${activeSaree.id}`;
       const imageUrl = activeSaree.image
         ? `https://gomsasarees.com${activeSaree.image}`
@@ -233,7 +195,6 @@ export function App() {
 
   const handleClearExtraFilters = useCallback(() => {
     setSelectedCollection("all");
-    setSelectedBlouse(null);
     setSearchQuery("");
   }, []);
 
@@ -243,68 +204,7 @@ export function App() {
     );
   }, []);
 
-  const addToCart = useCallback((sareeId: string, tailoring = false, qtyToAdd = 1) => {
-    setCart((prev) => {
-      const existingIdx = prev.findIndex(
-        (item) => item.id === sareeId && item.tailoring === tailoring
-      );
-      if (existingIdx !== -1) {
-        return prev.map((item, idx) =>
-          idx === existingIdx ? { ...item, qty: item.qty + qtyToAdd } : item
-        );
-      }
-      return [...prev, { id: sareeId, qty: qtyToAdd, tailoring }];
-    });
-  }, []);
-
-  const handleCardAddToCart = useCallback(
-    (sareeId: string) => {
-      addToCart(sareeId, false, 1);
-      setIsCartOpen(true);
-    },
-    [addToCart]
-  );
-
-  const handleDetailAddToCart = useCallback(
-    (sareeId: string, qty: number, tailoring: boolean) => {
-      addToCart(sareeId, tailoring, qty);
-      setIsCartOpen(true);
-    },
-    [addToCart]
-  );
-
-  const handleMoveWishlistToCart = useCallback(
-    (sareeId: string) => {
-      addToCart(sareeId, false, 1);
-      setIsWishlistOpen(false);
-      setIsCartOpen(true);
-    },
-    [addToCart]
-  );
-
-  const handleModalAddToCart = useCallback(
-    (sareeId: string, tailoring: boolean) => {
-      addToCart(sareeId, tailoring, 1);
-      setQuickViewSaree(null);
-      setIsCartOpen(true);
-    },
-    [addToCart]
-  );
-
-  const updateCartQty = useCallback((index: number, delta: number) => {
-    setCart((prev) =>
-      prev
-        .map((item, idx) => (idx === index ? { ...item, qty: item.qty + delta } : item))
-        .filter((item) => item.qty > 0)
-    );
-  }, []);
-
-  const removeFromCart = useCallback((index: number) => {
-    setCart((prev) => prev.filter((_, idx) => idx !== index));
-  }, []);
-
   const closeQuickView = useCallback(() => setQuickViewSaree(null), []);
-  const closeCart = useCallback(() => setIsCartOpen(false), []);
   const closeWishlist = useCallback(() => setIsWishlistOpen(false), []);
   const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
 
@@ -318,7 +218,6 @@ export function App() {
     <>
       <div className="min-h-screen flex flex-col">
         <Header
-          totalItems={totalItems}
           wishlistCount={wishlistIds.length}
           searchQuery={searchQuery}
           activeCategory={activeCategory}
@@ -328,7 +227,6 @@ export function App() {
           onSelectSaree={openSareeDetail}
           onNavigateSection={navigateHomeSection}
           onOpenWishlist={() => setIsWishlistOpen(true)}
-          onOpenCart={() => setIsCartOpen(true)}
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
         />
 
@@ -340,7 +238,6 @@ export function App() {
               wishlistIds={wishlistIds}
               onBackHome={navigateHomeSection}
               onSelectSaree={openSareeDetail}
-              onAddToCart={handleDetailAddToCart}
               onToggleWishlist={toggleWishlist}
             />
           ) : activeCategoryMeta ? (
@@ -351,7 +248,6 @@ export function App() {
               searchQuery={searchQuery}
               onBackHome={navigateHomeSection}
               onSelectSaree={openSareeDetail}
-              onAddToCart={handleCardAddToCart}
               onToggleWishlist={toggleWishlist}
             />
           ) : (
@@ -360,16 +256,13 @@ export function App() {
               <CollectionsSection
                 sarees={SAREES}
                 selectedCollection={selectedCollection}
-                selectedBlouse={selectedBlouse}
                 searchQuery={searchQuery}
                 wishlistIds={wishlistIds}
                 onSelectCollection={setSelectedCollection}
-                onSelectBlouse={setSelectedBlouse}
                 onClearExtraFilters={handleClearExtraFilters}
                 onShopAll={() => openCategoryPage("all")}
                 onToggleWishlist={toggleWishlist}
                 onSelectSaree={openSareeDetail}
-                onAddToCart={handleCardAddToCart}
               />
               <NanaStorySection />
               <HeritageSection />
@@ -384,7 +277,6 @@ export function App() {
       <SareeQuickViewModal
         saree={quickViewSaree}
         onClose={closeQuickView}
-        onAddToCart={handleModalAddToCart}
         onViewFullDetails={openSareeDetail}
       />
 
@@ -394,17 +286,7 @@ export function App() {
         sarees={SAREES}
         onClose={closeWishlist}
         onRemoveWishlist={toggleWishlist}
-        onMoveToCart={handleMoveWishlistToCart}
         onQuickView={openSareeDetail}
-      />
-
-      <CartDrawer
-        isOpen={isCartOpen}
-        cart={cart}
-        sarees={SAREES}
-        onClose={closeCart}
-        onUpdateQty={updateCartQty}
-        onRemoveItem={removeFromCart}
       />
 
       <MobileDrawer

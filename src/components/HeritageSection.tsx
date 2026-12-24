@@ -4,7 +4,7 @@ import { WhatsAppIcon } from "./Icons";
 export function HeritageSection() {
   const heritageWhatsappHref = buildWhatsAppUrl(
     STUDIO_WHATSAPP_PHONE,
-    "Namaste Gomsa Sarees! I would like to inquire about Bridal & Custom Blouse Tailoring."
+    "Namaste Gomsa Sarees! I would like to inquire about Bridal & Trousseau sarees."
   );
 
   return (
@@ -20,7 +20,7 @@ export function HeritageSection() {
           <div className="w-48 md:w-full md:max-w-sm mx-auto rounded-md overflow-hidden border border-parchment-light/30 md:border-parchment-light/25 bg-terracotta-deep p-2 md:p-gutter-md">
             <img
               src={BRAND_IMAGES.emblem}
-              alt="Gomsa Sarees Arched Sewing Machine Emblem"
+              alt="Gomsa Sarees Heritage Emblem"
               className="w-full h-auto object-contain mx-auto"
             />
           </div>
@@ -28,37 +28,37 @@ export function HeritageSection() {
 
         <div className="lg:col-span-7 flex flex-col items-start gap-gutter-md md:gap-gutter-lg">
           <span data-design-text-token="label-md" className="font-label text-label-md text-light-on-primary uppercase tracking-wider">
-            Craft &amp; Tailoring Heritage
+            Craft &amp; Heritage
           </span>
 
           <h2
             data-design-text-token="display-md"
             className="font-headline text-display-md-mobile md:text-display-md text-light-on-primary text-balance"
           >
-            Woven on Handlooms, Finished by Hand
-            <span className="hidden md:inline"> at Our Studio</span>
+            Handcrafted in Jodhpur &amp; Jaipur
+            <span className="hidden md:inline">, Made Just for You</span>
           </h2>
 
           <p data-design-text-token="body-lg" className="font-body text-body-md md:text-body-lg text-light-on-primary md:max-w-prose text-pretty">
             <span className="md:hidden">
-              Our arched sewing machine mark honours generations of master tailors and karigars. Every saree leaves Gomsa with personal guidance—custom blouse stitching, fall-pico finishing, or bridal trousseau curation.
+              Because true beauty lies in the details, every Gomsa Diamond Chiffon saree is crafted slowly with personal guidance—live natural-light drape previews, festive edits, and bridal trousseau curation.
             </span>
             <span className="hidden md:inline">
-              Our arched sewing machine mark honours generations of master tailors and karigars. Every saree leaves Gomsa with personal guidance—whether you need a bespoke hand-stitched blouse, traditional fall and pico finishing, or bridal trousseau curation.
+              Because true beauty lies in the details, every Gomsa Diamond Chiffon saree is crafted slowly with personal guidance—whether you&apos;re choosing a festive drape, exploring zardozi and kerdana handwork, or curating a bridal trousseau.
             </span>
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm md:gap-gutter-md w-full md:pt-gutter-xs">
             <div className="p-gutter-md rounded border border-parchment-light/30 bg-terracotta-deep">
               <h3 data-design-text-token="headline-sm" className="font-headline text-headline-sm text-light-on-primary mb-1 md:mb-gutter-xs">
-                Custom Blouse &amp; Fall-Pico
+                Artisanal Handwork
               </h3>
               <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-primary">
                 <span className="md:hidden">
-                  Share your measurements over WhatsApp for custom blouse stitching and fall-pico finishing (get in touch for additional charges).
+                  Zardozi, kerdana, moti, sequin, mirror work, and Jaipur Lehariya crafted by karigars.
                 </span>
                 <span className="hidden md:inline">
-                  Share your measurements or a reference blouse over WhatsApp for made-to-measure blouse stitching and fall-pico finishing — get in touch for additional charges.
+                  Zardozi, kerdana, moti, sequin, mirror work, and Jaipur Lehariya finished with care by skilled karigars.
                 </span>
               </p>
             </div>
@@ -68,10 +68,10 @@ export function HeritageSection() {
               </h3>
               <p data-design-text-token="body-sm" className="font-body text-body-sm text-light-on-primary">
                 <span className="md:hidden">
-                  Book a studio video call to view natural-light weave sheen and border proportions.
+                  Connect on WhatsApp for pricing, natural-light videos, and personal styling.
                 </span>
                 <span className="hidden md:inline">
-                  Book a private studio video call to view natural-light weave sheen, border proportions, and custom dyeing options.
+                  Connect on WhatsApp for pricing, private video previews in natural light, and custom colour guidance.
                 </span>
               </p>
             </div>
@@ -86,7 +86,7 @@ export function HeritageSection() {
           >
             <WhatsAppIcon />
             <span data-design-text-token="label-lg" className="font-label text-label-lg text-light-on-surface">
-              Request Bridal &amp; Custom Tailoring
+              Enquire for Bridal &amp; Trousseau
             </span>
           </a>
         </div>
