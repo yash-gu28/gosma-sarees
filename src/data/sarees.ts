@@ -863,11 +863,6 @@ const RAW_SAREES: RawSareeSeed[] = [
       "Sleek mist-grey Diamond Chiffon accented with sinuous snake motifs in moti and kerdana — bold contemporary craft with timeless poise.",
     priceNum: 16500,
     swatchHexes: ["#85888D"],
-    image: "/images/rangreza-party/IMG_8812.webp",
-    angles: [
-      { label: "Full Drape", src: "/images/rangreza-party/IMG_8812.webp" },
-      { label: "Back Drape", src: "/images/rangreza-party/IMG_8811.webp" },
-    ],
     displayOrder: 25,
   },
   {
