@@ -846,10 +846,7 @@ const RAW_SAREES: RawSareeSeed[] = [
     priceNum: 16500,
     swatchHexes: ["#F7F5F0"],
     image: "/images/rangreza-party/IMG_8813.webp",
-    angles: [
-      { label: "Full Drape", src: "/images/rangreza-party/IMG_8813.webp" },
-      { label: "Duo View", src: "/images/rangreza-party/IMG_8814.webp" },
-    ],
+    angles: [{ label: "Full Drape", src: "/images/rangreza-party/IMG_8813.webp" }],
     displayOrder: 24,
   },
   {
@@ -998,7 +995,6 @@ const RAW_SAREES: RawSareeSeed[] = [
     angles: [
       { label: "Full Drape", src: "/images/rangreza-party/IMG_8816.webp" },
       { label: "Deer Motif Detail", src: "/images/rangreza-party/IMG_8815.webp" },
-      { label: "Duo View", src: "/images/rangreza-party/IMG_8814.webp" },
     ],
     displayOrder: 31,
   },
